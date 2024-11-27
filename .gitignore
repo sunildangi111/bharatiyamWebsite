@@ -1,0 +1,8 @@
+
+# NODE MODULES
+/client/node_modules
+/server/node_modules
+
+# ENV
+/client/.env
+/server/.env
