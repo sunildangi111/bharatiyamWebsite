@@ -1,6 +1,7 @@
 # Bhartiyam Website 2024-25👾
 
 **Repository for the official website of Bhartiyam**
+- The website is being built to manage and showcase Bharatiyam 25, your college fest. It will serve as a central platform for participants, organizers, and visitors to access information, register, and stay updated.
 
 ## Contribution Rules📚:
 
