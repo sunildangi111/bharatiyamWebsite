@@ -4,10 +4,10 @@
 
 ## Contribution Rules📚:
 
-- You are allowed to make pull requests that break the rules.
-- Create a feauture branch and work on it on your locally setup codebase.
+- You are not allowed to make pull requests that break the rules.
+- Create a feature branch and work on it on your locally setup codebase.
 - Do NOT remove other content.
-- Make sure to get an issue asigned before working on it.
+- Make sure to get an issue assigned before working on it.
 
 ## Tech Stack🚀
 - Frontend: React.js, HTML, CSS, JS, Bootstrap
@@ -23,13 +23,13 @@
 - Clone it on your local machine
 
 ```terminal
-git clone https://github.com/fineanmol/Hacktoberfest2024.git
+git clone https://github.com/007AnupamSharma/bharatiyamWebsite.git
 ```
 
 - Navigate to the project directory.
 
 ```terminal
-cd BharatiyamWebsite
+cd bharatiyamWebsite
 ```
 
 **Backend Setup**
