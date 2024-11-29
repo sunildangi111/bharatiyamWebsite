@@ -1,128 +1,151 @@
-# Bhartiyam Website 2024-25👾
+# **Bhartiyam Website 2024-25** 👾
 
-**Repository for the official website of Bhartiyam**
-- The website is being built to manage and showcase Bharatiyam 25, your college fest. It will serve as a central platform for participants, organizers, and visitors to access information, register, and stay updated.
+Welcome to the official repository for **Bhartiyam 2024-25**—the flagship college fest of BVDUCOEP! This website will serve as a centralized platform for participants, organizers, and visitors to access event details, register for activities, and stay updated.
 
-## Contribution Rules📚:
+---
 
-- You are not allowed to make pull requests that break the rules.
-- Create a feature branch and work on it on your locally setup codebase.
-- Do NOT remove other content.
-- Make sure to get an issue assigned before working on it.
+## **Contribution Guidelines** 📚
 
-## Tech Stack🚀
-- Frontend: React.js, HTML, CSS, JS, Bootstrap
-- Backend: Node.js, Express.js
-- Database: MongoDB
-- Other Tools: Axios, JWT, CORS
+Please adhere to the following rules while contributing:
 
+1. **Feature Branch:**  
+   Always create a feature branch before making changes.  
+   **Example:**  
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
 
-## Getting Started🤩🤗:
+2. **Issue Assignment:**  
+   Ensure you are assigned to an issue before working on it.
 
-**Project Setup**
+3. **Content Preservation:**  
+   Do **NOT** remove or alter existing content unless instructed.
 
-- Clone it on your local machine
+4. **Pull Requests:**  
+   Only submit pull requests that comply with the project guidelines and do not break the codebase.
 
-```terminal
-git clone https://github.com/007AnupamSharma/bharatiyamWebsite.git
-```
+---
 
-- Navigate to the project directory.
+## **Tech Stack** 🚀
 
-```terminal
-cd bharatiyamWebsite
-```
+- **Frontend:** React.js, HTML, CSS, JavaScript, Bootstrap  
+- **Backend:** Node.js, Express.js  
+- **Database:** MongoDB  
+- **Other Tools:** Axios, JWT, CORS
 
-**Backend Setup**
+---
 
-- Create a .env file using .env.example and populate the environment variables(MONGODB URI)
+## **Getting Started** 🤩
 
-  Navigate to sever directory
-```terminal
-cd server
-```
+### **Project Setup**
 
-  Install dependencies
-```terminal
-npm install
-```
+1. **Clone the Repository:**  
+   ```bash
+   git clone https://github.com/Bharatiyam25/bharatiyamWebsite.git
+   ```
 
-  Start the server
-```terminal
-npm run start
-```
+2. **Navigate to the Project Directory:**  
+   ```bash
+   cd bharatiyamWebsite
+   ```
 
-- The backend server will be hosted on 'https://localhost:3000'
+---
 
-**Frontend Setup**
+### **Backend Setup**
 
-  Navigate to client directory
-```terminal
-cd client
-```
+1. Navigate to the server directory:  
+   ```bash
+   cd server
+   ```
 
-  Install dependencies
-```terminal
-npm install
-```
+2. Create a `.env` file using `.env.example` and populate the environment variables (e.g., `MONGODB_URI`).
 
-  Start the server
-```terminal
-npm run dev
-```
+3. Install the required dependencies:  
+   ```bash
+   npm install
+   ```
 
-- The frontend server will be hosted on 'https://localhost:5173'
+4. Start the backend server:  
+   ```bash
+   npm run start
+   ```
 
-<br>
+   The backend server will be available at:  
+   `http://localhost:3000`
 
-## Contribute💻
+---
 
-- Create a new branch
+### **Frontend Setup**
 
-```markdown
-git checkout -b my-new-branch
-```
+1. Navigate to the client directory:  
+   ```bash
+   cd client
+   ```
 
-```markdown
-git add .
-```
+2. Install the required dependencies:  
+   ```bash
+   npm install
+   ```
 
-- Commit your changes.
+3. Start the frontend server:  
+   ```bash
+   npm run dev
+   ```
 
-```markdown
-git commit -m "Relevant message"
-```
+   The frontend server will be available at:  
+   `http://localhost:5173`
 
-- Then push
+---
 
-```markdown
-git push origin my-new-branch
-```
+## **How to Contribute** 💻
 
-- Create a new pull request from your forked repository
+1. **Create a New Branch:**  
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
 
-<br>
+2. **Add Changes:**  
+   ```bash
+   git add .
+   ```
 
-## Avoid Conflicts {Syncing your fork}
+3. **Commit Changes:**  
+   ```bash
+   git commit -m "Your commit message"
+   ```
 
-An easy way to avoid conflicts is to add an 'upstream' for your git repo, as other PRs may be merged while you're working on your branch/fork.   
+4. **Push to GitHub:**  
+   ```bash
+   git push origin feature/your-feature-name
+   ```
 
-```terminal
-git remote add upstream https://github.com/007AnupamSharma/bharatiyamWebsite
-```
+5. **Create a Pull Request:**  
+   Submit a pull request from your forked repository to the main repository.
 
-You can verify that the new remote has been added by typing:
+---
 
-```terminal
-git remote -v
-```
+## **Syncing Your Fork to Avoid Conflicts** 🔄
 
-To pull any new changes from your parent repo, simply run:
+To keep your fork updated with the parent repository and avoid merge conflicts:
 
-```terminal
-git merge upstream/master
-```
+1. **Add Upstream:**  
+   ```bash
+   git remote add upstream https://github.com/Bharatiyam25/bharatiyamWebsite
+   ```
 
-This will give you any eventual conflicts and allow you to easily solve them in your repo. It's a good idea to use it frequently in between your own commits to make sure that your repo is up to date with its parent.
+2. **Verify the Upstream Remote:**  
+   ```bash
+   git remote -v
+   ```
 
-# Happy Coding ❤️💻
+3. **Merge Changes from Upstream:**  
+   ```bash
+   git merge upstream/master
+   ```
+
+By frequently syncing with the upstream repository, you can minimize conflicts and ensure your branch is up to date.
+
+---
+
+### **Happy Coding!** ❤️💻  
+We appreciate your contributions and look forward to building something amazing together! 🎉
