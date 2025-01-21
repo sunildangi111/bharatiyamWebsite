@@ -1,15 +1,14 @@
-// src/redux/userAuthSlice.js
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    isProfile: false, // Will hold user data like email or phone
+    isProfile: false,
 };
 
 const profileSlice = createSlice({
     name: 'profile',
     initialState,
     reducers: {
-        setProfile: (state, action) => {
+        setProfile: (state) => {
             state.isProfile = true;
         },
         deleteProfile: (state) => {
