@@ -7,6 +7,7 @@ import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import AuthComponent from './components/AuthComponent';
 import ProfilePage from './components/ProfilePage';
 import UserProfile from './components/UserProfile'; // Ensure this is imported
+import { useSelector } from 'react-redux';
 
 // ProtectedRoute for the profile page
 const ProtectedProfileRoute = () => {
