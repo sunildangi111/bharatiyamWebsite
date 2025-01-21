@@ -142,9 +142,20 @@ const AuthComponent = () => {
                 <h2 className="text-xl font-bold mb-4">
                     Welcome, {session.user.email || session.user.phone}
                 </h2>
-                <button onClick={handleSignOut} className="bg-red-500 text-white px-4 py-2 rounded">
-                    Sign out
-                </button>
+                <div className="space-x-4">
+                    <button 
+                        onClick={() => navigate('/user-profile')} 
+                        className="bg-blue-500 text-white px-4 py-2 rounded"
+                    >
+                        View Profile
+                    </button>
+                    <button 
+                        onClick={handleSignOut} 
+                        className="bg-red-500 text-white px-4 py-2 rounded"
+                    >
+                        Sign out
+                    </button>
+                </div>
             </div>
         );
     }
