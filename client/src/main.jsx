@@ -7,6 +7,13 @@ import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import AuthComponent from './components/AuthComponent';
 import ProfilePage from './components/ProfilePage';
 import UserProfile from './components/UserProfile'; // Ensure this is imported
+import UserDetails from './components/UserDetails';
+import Dashboard from './components/Dashboard';
+// import { createClient } from '@supabase/supabase-js'
+
+// const supabase_url = process.env.VITE_SUPABASE_URL
+// const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY
+// const supabase = createClient(supabase_url, supabaseKey)
 
 // ProtectedRoute for the profile page
 const ProtectedProfileRoute = () => {
@@ -44,6 +51,14 @@ const router = createBrowserRouter([
         path: '/user-profile',
         element: <UserProfile />, // Public or restricted user profile page
       },
+      {
+        path: '/user-details',
+        element: <UserDetails />
+      },
+      {
+        path: '/user-dashboard',
+        element: <Dashboard />
+      }
     ],
   },
 ]);
