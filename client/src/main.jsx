@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { Provider } from 'react-redux';
+import { Provider, useSelector } from 'react-redux';
 import App from './App';
 import store from './store/store';
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
