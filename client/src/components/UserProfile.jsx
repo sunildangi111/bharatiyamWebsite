@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 import { supabase } from "../supabase/supabaseClient";
 import { useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
-import loading_indicator from '../assets/animation/loading-indicator.json'
+import loading_indicator from '../assets/animation/loading-indicator.json';
 
 const UserProfile = () => {
   const navigate = useNavigate();
@@ -21,58 +21,14 @@ const UserProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [updateLoading, setUpdateLoading] = useState(false);
   const user = useSelector((state) => state.userAuth.user);
-  const [photoUrl, setPhotoUrl] = useState("");
   const [message, setMessage] = useState("");
-
-  const fetchUserData = async () => {
-    console.log("Fetched user", user);
-    if (!user) return;
-
-    try {
-      const {
-        data: { user: fetchedUser },
-        error: authError,
-      } = await supabase.auth.getUser();
-      console.log("Retrieved dashboard user: ", fetchedUser);
-      return fetchedUser;
-    } catch (err) {
-      console.error("Error fetching user profile:", err.message);
-    }
-  };
-
-  const [formData, setFormData] = useState({
-    full_name: "",
-    bio: "",
-    phone_number: "",
-    college_name: "",
-    address: "",
-    tickets: "",
-  });
-
-  useEffect(() => {
-    if (user) {
-      fetchProfileData();
-    }
-  }, [user]);
-
-  useEffect(() => {
-    setFormData({
-      full_name: profileData.full_name || "",
-      bio: profileData.bio || "",
-      phone_number: profileData.phone_number || "",
-      college_name: profileData.college_name || "",
-      address: profileData.address || "",
-      tickets: profileData.tickets || "",
-    });
-  }, [profileData]);
 
   const fetchProfileData = async () => {
     try {
-      console.log("Hey: ", user);
       const { data, error } = await supabase
         .from("userprofile")
         .select("*")
-        .eq("user_id", user.user_id)
+        .eq("user_id", user.id)
         .single();
 
       if (error) throw error;
@@ -94,6 +50,32 @@ const UserProfile = () => {
     }
   };
 
+  useEffect(() => {
+    if (user) {
+      fetchProfileData();
+    }
+  }, [user]);
+
+  const [formData, setFormData] = useState({
+    full_name: "",
+    bio: "",
+    phone_number: "",
+    college_name: "",
+    address: "",
+    tickets: "",
+  });
+
+  useEffect(() => {
+    setFormData({
+      full_name: profileData.full_name || "",
+      bio: profileData.bio || "",
+      phone_number: profileData.phone_number || "",
+      college_name: profileData.college_name || "",
+      address: profileData.address || "",
+      tickets: profileData.tickets || "",
+    });
+  }, [profileData]);
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -102,23 +84,43 @@ const UserProfile = () => {
     }));
   };
 
-  const handleImageUpload2 = async (e) => {
-    try {
-      const file = e.target.files[0];
-      if (!file) {
-        alert("Please select a file to upload.");
-        return;
-      }
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) {
+      setMessage("No file selected.");
+      return;
+    }
 
+    // Check if the file size exceeds 4MB
+    if (file.size > 4 * 1024 * 1024) {
+      setMessage("File size must be less than 4MB.");
+      return;
+    }
+
+    try {
       setUpdateLoading(true);
 
-      // Create a unique file name using timestamp
+      // Check if the user already has a profile photo
+      const { data: existingFiles, error: listError } = await supabase.storage
+        .from("profile-photo")
+        .list(`${user.id}`);
+
+      if (listError) throw listError;
+
+      // Delete the existing photo if it exists
+      if (existingFiles && existingFiles.length > 0) {
+        const { error: deleteError } = await supabase.storage
+          .from("profile-photo")
+          .remove(existingFiles.map((file) => `${user.id}/${file.name}`));
+
+        if (deleteError) throw deleteError;
+      }
+
+      // Upload the new photo
       const fileExt = file.name.split(".").pop();
       const fileName = `${Date.now()}.${fileExt}`;
-    //   const filePath = `${user.id}/${fileName}`;
-      const filePath = fileName
+      const filePath = `${user.id}/${fileName}`;
 
-      // Upload image
       const { error: uploadError } = await supabase.storage
         .from("profile-photo")
         .upload(filePath, file, {
@@ -128,12 +130,12 @@ const UserProfile = () => {
 
       if (uploadError) throw uploadError;
 
-      // Get the public URL
+      // Get the public URL of the uploaded photo
       const { data: publicUrl } = supabase.storage
         .from("profile-photo")
         .getPublicUrl(filePath);
 
-      // Update profile with the new photo URL
+      // Update the profile with the new photo URL
       const { error: updateError } = await supabase
         .from("userprofile")
         .update({ photo_url: publicUrl.publicUrl })
@@ -147,58 +149,11 @@ const UserProfile = () => {
         photo_url: publicUrl.publicUrl,
       }));
 
-      // Refresh profile data
-      await fetchProfileData();
-    } catch (error) {
-      console.error("Error uploading image:", error.message);
-      alert(`Error uploading image: ${error.message}`);
-    } finally {
-      setUpdateLoading(false);
-    }
-  };
-
-  const handleImageUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) {
-      setMessage("No file selected.");
-      return;
-    }
-
-    try {
-      setUpdateLoading(true);
-
-      // Use FileReader to convert image to base64
-      const reader = new FileReader();
-      reader.onloadend = async () => {
-        const base64Image = reader.result;
-        
-        // Update the user profile with the new photo URL
-        const { error: updateError } = await supabase
-          .from("userprofile")
-          .update({ photo_url: base64Image })
-          .eq("user_id", user.user_id);
-
-        if (updateError) throw updateError;
-
-        // Update the local state
-        setProfileData(prev => ({
-          ...prev,
-          photo_url: base64Image
-        }));
-
-        setMessage("Profile photo updated successfully!");
-        setUpdateLoading(false);
-      };
-
-      reader.onerror = () => {
-        setMessage("Error reading file.");
-        setUpdateLoading(false);
-      };
-
-      reader.readAsDataURL(file);
+      setMessage("Profile photo updated successfully!");
     } catch (error) {
       console.error("Error uploading image:", error.message);
       setMessage(`Error uploading image: ${error.message}`);
+    } finally {
       setUpdateLoading(false);
     }
   };
@@ -216,7 +171,7 @@ const UserProfile = () => {
       const { error } = await supabase
         .from("userprofile")
         .update(updatedData)
-        .eq("user_id", user.user_id);
+        .eq("user_id", user.id);
 
       if (error) throw error;
 
@@ -232,10 +187,10 @@ const UserProfile = () => {
 
   if (loading) {
     return (
-        <div className="flex items-center justify-center min-h-screen">
-            <Lottie animationData={loading_indicator} loop={true} style={{ width: 200, height: 200 }} />
-        </div>
-    )
+      <div className="flex items-center justify-center min-h-screen">
+        <Lottie animationData={loading_indicator} loop={true} style={{ width: 200, height: 200 }} />
+      </div>
+    );
   }
 
   if (error) {
@@ -273,9 +228,7 @@ const UserProfile = () => {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-gray-600">
-                Additional Details
-              </h3>
+              <h3 className="font-semibold text-gray-600">Additional Details</h3>
               <p>
                 <span className="font-medium">College:</span>{" "}
                 {profileData.college_name}
@@ -341,6 +294,7 @@ const UserProfile = () => {
                                     file:bg-blue-50 file:text-blue-700
                                     hover:file:bg-blue-100"
               />
+              {message && <p className="text-sm text-gray-600">{message}</p>}
             </div>
           </div>
 

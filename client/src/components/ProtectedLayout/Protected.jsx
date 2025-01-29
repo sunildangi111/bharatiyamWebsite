@@ -1,0 +1,31 @@
+import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+export default function Protected({ children, authentication = true }) {
+    const navigate = useNavigate();
+    const authStatus = useSelector((state) => state.userAuth?.isAuthenticated);
+    const loading = useSelector((state) => state.userAuth?.loading); // Get loading state from Redux
+    const [initialLoad, setInitialLoad] = useState(true);
+    console.log("authStatus: ", authStatus);
+    
+    useEffect(() => {
+        if (loading) {
+            return; // Wait until Redux state is initialized
+        }
+
+        if (authentication && !authStatus) {
+            navigate("/login"); // Redirect to login if not authenticated
+        } else if (!authentication && authStatus) {
+            navigate("/"); // Redirect home if already authenticated
+        }
+
+        setInitialLoad(false); // Mark initial load as complete
+    }, [authStatus, authentication, navigate, loading]);
+
+    if (loading || initialLoad) {
+        return <h1>Loading...</h1>; // Show loading spinner until Redux state is ready
+    }
+
+    return <>{children}</>;
+}

@@ -42,12 +42,12 @@ const AuthComponent = () => {
     const signInWithGoogle = async () => {
         try {
             const { user, error } = await authService.signInWithGoogle();
-            
+
             if (error) {
                 setMessage(error.message);
                 return;
             }
-            
+
             dispatch(setUser(user))
             setMessage("Successfully signed in with Google");
         } catch (error) {
@@ -55,21 +55,6 @@ const AuthComponent = () => {
         }
     };
 
-    const signInWithEmail = async (e) => {
-        e.preventDefault();
-        setLoading(true);
-        
-        try {
-            const { user, error } = await authService.signInWithEmail(email);
-            if (error) {
-                setMessage(error.message);
-                return;
-            }
-            setMessage("Check your email for the login link!");
-        } catch (error) {
-            setMessage(error.message);
-        }
-    };
 
     const handleSignOut = async () => {
         try {
@@ -155,69 +140,26 @@ const AuthComponent = () => {
 
     return (
         <>
-        {loading ? 
-        (
-            <div className="flex items-center justify-center min-h-screen">
-                <Lottie animationData={loading_indicator} loop={true} style={{ width: 200, height: 200 }} />
-            </div>
-        )
-        : 
-        (<div className="min-h-screen bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center p-4">
-            <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md">
-                {authMode === "select" && (
-                    <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
-                            Authentication
-                        </h2>
-                        <button 
-                            onClick={signInWithGoogle} 
-                            className="w-full bg-white border border-gray-300 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-100 transition-all"
-                        >
-                            Sign in with Google
-                        </button>
-                        <button 
-                            onClick={() => setAuthMode("email")} 
-                            className="w-full bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-all"
-                        >
-                            Sign in with Email
-                        </button>
-                        <button 
-                            className="w-full bg-purple-500 text-white px-6 py-3 rounded-lg hover:bg-purple-600 transition-all"
-                        >
-                            Sign in with Phone
-                        </button>
-                        <button onClick={() => setAuthMode("signup")}
-                            className="w-full bg-purple-500 text-white px-6 py-3 rounded-lg hover:bg-purple-600 transition-all"
-                        >
-                            Sign Up
-                        </button>
+            {loading ?
+                (
+                    <div className="flex items-center justify-center min-h-screen">
+                        <Lottie animationData={loading_indicator} loop={true} style={{ width: 200, height: 200 }} />
                     </div>
-                )}
-
-            {authMode === "email" && (
-                    <form onSubmit={signInWithEmail} className="space-y-4">
-                        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
-                            SignIn with Email
-                        </h2>
-                        <input 
-                            type="email" 
-                            placeholder="Your email" 
-                            value={email} 
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            required
-                        />
-                        <button 
-                            type="submit" 
-                            className="w-full bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition-all"
+                )
+                :
+                (<div className="min-h-screen  flex items-center justify-center p-4">
+                    {authMode === "select" && (
+                        <button
+                            onClick={signInWithGoogle}
+                            className="max-w-50 bg-white border border-gray-300 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-100 transition-all"
                         >
-                            Send magic link
+                            Sign In
                         </button>
-                    </form>
-                )}
 
-            </div>
-        </div>)}
+                    )}
+
+
+                </div>)}
         </>
     );
 };

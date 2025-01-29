@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setProfile } from "../store/profileSlice";
 import { useNavigate } from 'react-router-dom';
+import { supabase } from "../supabase/supabaseClient"; // Import your Supabase client
 
 const UserDetails = () => {
     const [profileId, setProfileId] = useState("");
@@ -16,7 +17,7 @@ const UserDetails = () => {
     const [photoUrl, setPhotoUrl] = useState("");
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
-    const [showModal, setShowModal] = useState(false); // Added state for modal visibility
+    const [showModal, setShowModal] = useState(false);
     const location = useLocation();
     const { profile_id } = location.state || {};
     const user = useSelector((state) => state.userAuth.user);
@@ -26,23 +27,40 @@ const UserDetails = () => {
     const handleProfilePictureUpload = async (e) => {
         const file = e.target.files[0];
         if (!file) return setMessage("No file selected.");
-    
-        // Check if the file size is greater than 2MB (2 * 1024 * 1024 bytes)
-        if (file.size > 2 * 1024 * 1024) {
-            return setMessage("File size must be less than 2MB.");
+
+        // Check if the file size is greater than 4MB
+        if (file.size > 4 * 1024 * 1024) {
+            return setMessage("File size must be less than 4MB.");
         }
-    
+
         try {
             const reader = new FileReader();
-            reader.onloadend = () => {
+            reader.onloadend = async () => {
                 setPhotoUrl(reader.result);
                 setMessage("Profile Photo Uploaded Successfully!");
-                setShowModal(true); // Show modal after image is uploaded
+                setShowModal(true);
+
+                // Upload to Supabase Storage
+                const { data, error } = await supabase.storage
+                    .from('profile-photo')
+                    .upload(`${user.id}/${file.name}`, file, {
+                        cacheControl: '3600',
+                        upsert: true
+                    });
+
+                if (error) throw error;
+
+                // Get the public URL
+                const { data: { publicUrl } } = supabase.storage
+                    .from('profile-photo')
+                    .getPublicUrl(`${user.id}/${file.name}`);
+
+                setPhotoUrl(publicUrl);
             };
             reader.readAsDataURL(file);
         } catch (err) {
             setMessage("Unexpected error during upload.");
-            setShowModal(true); // Show modal with error message
+            setShowModal(true);
         }
     };
 
@@ -77,7 +95,7 @@ const UserDetails = () => {
             setMessage("Profile created successfully!");
             dispatch(setProfile());
             navigate("/");
-        
+
         } catch (error) {
             setMessage(error.message);
         } finally {
@@ -85,7 +103,7 @@ const UserDetails = () => {
         }
     };
 
-    const closeModal = () => setShowModal(false); // Close modal function
+    const closeModal = () => setShowModal(false);
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center p-4">
@@ -99,9 +117,9 @@ const UserDetails = () => {
                         <label htmlFor="photoUrl" className="block text-gray-600 font-medium mb-2">Profile Picture</label>
                         <div className="relative w-32 h-32 mx-auto group">
                             {photoUrl ? (
-                                <img 
-                                    src={photoUrl} 
-                                    alt="Profile" 
+                                <img
+                                    src={photoUrl}
+                                    alt="Profile"
                                     className="w-full h-full rounded-full object-cover border-4 border-blue-300"
                                 />
                             ) : (
@@ -177,11 +195,10 @@ const UserDetails = () => {
                     </div>
 
                     {message && (
-                        <div className={`p-3 rounded-lg text-center ${
-                            message.includes('Successfully') 
-                                ? 'bg-green-100 text-green-700' 
+                        <div className={`p-3 rounded-lg text-center ${message.includes('Successfully')
+                                ? 'bg-green-100 text-green-700'
                                 : 'bg-red-100 text-red-700'
-                        }`}>
+                            }`}>
                             {message}
                         </div>
                     )}
@@ -196,7 +213,6 @@ const UserDetails = () => {
                 </form>
             </div>
 
-            {/* Modal for showing the upload status */}
             {showModal && (
                 <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
                     <div className="bg-white p-6 rounded-lg shadow-lg max-w-sm w-full">
@@ -204,8 +220,8 @@ const UserDetails = () => {
                             <p className="text-lg">{message}</p>
                         </div>
                         <div className="flex justify-end mt-4">
-                            <button 
-                                onClick={closeModal} 
+                            <button
+                                onClick={closeModal}
                                 className="bg-blue-500 text-white px-4 py-2 rounded-lg"
                             >
                                 Close

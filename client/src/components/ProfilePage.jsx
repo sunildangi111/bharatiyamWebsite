@@ -10,7 +10,41 @@ const ProfilePage = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [isCheckingAvailability, setIsCheckingAvailability] = useState(false);
     const [message, setMessage] = useState("");
+    const [isProfileFetched, setIsProfileFetched] = useState(false); // State to track if profile is fetched
     const navigate = useNavigate();
+
+    const checkUserProfileExistence = async () => {
+        setIsLoading(true); // Show loader when fetching profile
+        try {
+            const user = await userService.getAuthenticatedUser(); // Assuming this function gets the current authenticated user
+            console.log("user: ", user);
+
+            if (user) {
+                // Fetch user profile from the database
+                const data = await userService.getUserProfile(user.id);
+                console.log(data); // Should be an object now
+                console.log(data ? data.user_id : "No profile found");
+
+                if (data) {
+                    // Profile exists, redirect to home page
+                    console.log("Profile exists, redirecting to home...");
+                    navigate("/");
+                } else {
+                    console.log("Profile does not exist or no data returned");
+                }
+            }
+        } catch (error) {
+            console.error("Error checking user profile existence:", error);
+        } finally {
+            setIsLoading(false); // Hide loader after fetching
+            setIsProfileFetched(true); // Set profile as fetched
+        }
+    };
+
+    // Checking for profile existence when the component mounts
+    useEffect(() => {
+        checkUserProfileExistence();
+    }, []);
 
     const checkProfileIdAvailability = useCallback(
         debounce(async (id) => {
@@ -54,6 +88,15 @@ const ProfilePage = () => {
         }
     };
 
+    // If profile data isn't fetched yet, show the loader
+    if (!isProfileFetched) {
+        return (
+            <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
+                <Loader2 className="animate-spin text-blue-500" size={48} />
+            </div>
+        );
+    }
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center p-4">
             <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-blue-100 overflow-hidden">
@@ -61,7 +104,7 @@ const ProfilePage = () => {
                     <h1 className="text-3xl font-bold">Create Your Profile</h1>
                     <p className="text-blue-100 mt-2">Let's get you set up!</p>
                 </div>
-                
+
                 <form onSubmit={handleSubmit} className="p-6 space-y-6">
                     <div className="relative">
                         <label htmlFor="profileId" className="block text-gray-600 font-medium mb-2">
@@ -94,11 +137,10 @@ const ProfilePage = () => {
 
                     {message && (
                         <div
-                            className={`p-3 rounded-lg text-center ${
-                                message.includes("Successfully")
-                                    ? "bg-green-100 text-green-700"
-                                    : "bg-red-100 text-red-700"
-                            }`}
+                            className={`p-3 rounded-lg text-center ${message.includes("Successfully")
+                                ? "bg-green-100 text-green-700"
+                                : "bg-red-100 text-red-700"
+                                }`}
                         >
                             {message}
                         </div>
