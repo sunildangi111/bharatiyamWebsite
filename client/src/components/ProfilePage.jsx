@@ -148,11 +148,12 @@ const ProfilePage = () => {
 
                     <button
                         type="submit"
-                        disabled={isLoading || profileId.length === 0 || !isProfileIdAvailable}
+                        disabled={isLoading || profileId.length === 0 || !isProfileIdAvailable || isCheckingAvailability}
                         className="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition duration-300 ease-in-out transform hover:scale-[1.02] disabled:bg-blue-300"
                     >
                         {isLoading ? "Saving..." : "Save Profile"}
                     </button>
+
                 </form>
             </div>
         </div>
