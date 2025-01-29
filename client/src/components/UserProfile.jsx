@@ -84,6 +84,9 @@ const UserProfile = () => {
     }));
   };
 
+
+  const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
+
   const handleImageUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) {
@@ -91,70 +94,72 @@ const UserProfile = () => {
       return;
     }
 
-    // Check if the file size exceeds 4MB
-    if (file.size > 4 * 1024 * 1024) {
-      setMessage("File size must be less than 4MB.");
+    // Check file size
+    if (file.size > MAX_FILE_SIZE) {
+      setMessage("File size exceeds the limit of 2MB.");
       return;
     }
 
-    try {
-      setUpdateLoading(true);
+    const userId = user.id; // Replace with actual user ID
+    const folderPath = `${userId}/`; // Folder path for the user
+    const fileName = `${folderPath}${Date.now()}-${file.name}`; // New file name
 
-      // Check if the user already has a profile photo
+    try {
+      // Freeze the screen or show a loading modal
+      // showModal(true, "Updating...");
+
+      // List all files in the user's folder
       const { data: existingFiles, error: listError } = await supabase.storage
         .from("profile-photo")
-        .list(`${user.id}`);
+        .list(folderPath);
 
-      if (listError) throw listError;
-
-      // Delete the existing photo if it exists
-      if (existingFiles && existingFiles.length > 0) {
-        const { error: deleteError } = await supabase.storage
-          .from("profile-photo")
-          .remove(existingFiles.map((file) => `${user.id}/${file.name}`));
-
-        if (deleteError) throw deleteError;
+      if (listError) {
+        console.error("Error listing files:", listError);
+        setMessage("Error listing files: " + listError.message);
+        // showModal(false); // Hide modal on error
+        return;
       }
 
-      // Upload the new photo
-      const fileExt = file.name.split(".").pop();
-      const fileName = `${Date.now()}.${fileExt}`;
-      const filePath = `${user.id}/${fileName}`;
+      // Delete the existing file(s) in the folder
+      if (existingFiles && existingFiles.length > 0) {
+        const filePathsToDelete = existingFiles.map((f) => `${folderPath}${f.name}`);
+        const { error: deleteError } = await supabase.storage
+          .from("profile-photo")
+          .remove(filePathsToDelete);
 
-      const { error: uploadError } = await supabase.storage
+        if (deleteError) {
+          console.error("Error deleting old file:", deleteError);
+          setMessage("Error deleting old file: " + deleteError.message);
+          // showModal(false); // Hide modal on error
+          return;
+        }
+      }
+
+      // Upload the new file
+      const { data, error: uploadError } = await supabase.storage
         .from("profile-photo")
-        .upload(filePath, file, {
-          cacheControl: "3600",
-          upsert: true,
-        });
+        .upload(fileName, file);
 
-      if (uploadError) throw uploadError;
+      if (uploadError) {
+        console.error("Error uploading new file:", uploadError);
+        setMessage("Error uploading new file: " + uploadError.message);
+        // showModal(false); // Hide modal on error
+      } else {
+        const imageUrl = supabase.storage
+          .from("profile-photo")
+          .getPublicUrl(data.path);
 
-      // Get the public URL of the uploaded photo
-      const { data: publicUrl } = supabase.storage
-        .from("profile-photo")
-        .getPublicUrl(filePath);
+        setProfileData({ photo_url: imageUrl.data.publicUrl }); // Store the public URL
+        console.log("File updated successfully:", imageUrl.data.publicUrl);
 
-      // Update the profile with the new photo URL
-      const { error: updateError } = await supabase
-        .from("userprofile")
-        .update({ photo_url: publicUrl.publicUrl })
-        .eq("user_id", user.id);
-
-      if (updateError) throw updateError;
-
-      // Update local state
-      setProfileData((prev) => ({
-        ...prev,
-        photo_url: publicUrl.publicUrl,
-      }));
-
-      setMessage("Profile photo updated successfully!");
-    } catch (error) {
-      console.error("Error uploading image:", error.message);
-      setMessage(`Error uploading image: ${error.message}`);
-    } finally {
-      setUpdateLoading(false);
+        // Show success modal
+        // showModal(true, "Successfully updated!");
+        setMessage("Successfully updated!");
+      }
+    } catch (err) {
+      console.error("Unexpected error:", err);
+      setMessage("Unexpected error during update.");
+      // showModal(false); // Hide modal on error
     }
   };
 

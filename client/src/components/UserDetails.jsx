@@ -24,43 +24,52 @@ const UserDetails = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
+    const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
+
     const handleProfilePictureUpload = async (e) => {
         const file = e.target.files[0];
-        if (!file) return setMessage("No file selected.");
-
-        // Check if the file size is greater than 4MB
-        if (file.size > 4 * 1024 * 1024) {
-            return setMessage("File size must be less than 4MB.");
+        if (!file) {
+            setMessage("No file selected.");
+            return;
         }
 
+        // Check file size
+        if (file.size > MAX_FILE_SIZE) {
+            setMessage("File size exceeds the limit of 2MB.");
+            return;
+        }
+
+        const userId = user.id; // Replace with actual user ID
+        const fileName = `${userId}/${Date.now()}-${file.name}`; // Store in user-specific folder
+
         try {
-            const reader = new FileReader();
-            reader.onloadend = async () => {
-                setPhotoUrl(reader.result);
-                setMessage("Profile Photo Uploaded Successfully!");
-                setShowModal(true);
+            // Freeze the screen or show a loading modal
+            // showModal(true, "Uploading...");
 
-                // Upload to Supabase Storage
-                const { data, error } = await supabase.storage
-                    .from('profile-photo')
-                    .upload(`${user.id}/${file.name}`, file, {
-                        cacheControl: '3600',
-                        upsert: true
-                    });
+            const { data, error } = await supabase.storage
+                .from("profile-photo")
+                .upload(fileName, file);
 
-                if (error) throw error;
+            if (error) {
+                console.error("Error uploading profile picture:", error);
+                setMessage("Error uploading profile picture: " + error.message);
+                // showModal(false); // Hide modal on error
+            } else {
+                const imageUrl = supabase.storage
+                    .from("profile-photo")
+                    .getPublicUrl(data.path);
 
-                // Get the public URL
-                const { data: { publicUrl } } = supabase.storage
-                    .from('profile-photo')
-                    .getPublicUrl(`${user.id}/${file.name}`);
+                setPhotoUrl(imageUrl.data.publicUrl); // Store the public URL
+                console.log("File uploaded successfully:", imageUrl.data.publicUrl);
 
-                setPhotoUrl(publicUrl);
-            };
-            reader.readAsDataURL(file);
+                // Show success modal
+                // showModal(true, "Successfully uploaded!");
+                setMessage("Successfully uploaded!");
+            }
         } catch (err) {
+            console.error("Unexpected error:", err);
             setMessage("Unexpected error during upload.");
-            setShowModal(true);
+            // showModal(false); // Hide modal on error
         }
     };
 
@@ -113,6 +122,14 @@ const UserDetails = () => {
                     <p className="text-blue-100 mt-2">Let's get you set up!</p>
                 </div>
                 <form onSubmit={handleSubmit} className="p-6 space-y-6">
+                {message && (
+                        <div className={`p-3 rounded-lg text-center ${message.includes('Successfully')
+                            ? 'bg-green-100 text-green-700'
+                            : 'bg-red-100 text-red-700'
+                            }`}>
+                            {message}
+                        </div>
+                    )}
                     <div>
                         <label htmlFor="photoUrl" className="block text-gray-600 font-medium mb-2">Profile Picture</label>
                         <div className="relative w-32 h-32 mx-auto group">
@@ -194,14 +211,7 @@ const UserDetails = () => {
                         />
                     </div>
 
-                    {message && (
-                        <div className={`p-3 rounded-lg text-center ${message.includes('Successfully')
-                                ? 'bg-green-100 text-green-700'
-                                : 'bg-red-100 text-red-700'
-                            }`}>
-                            {message}
-                        </div>
-                    )}
+                    
 
                     <button
                         type="submit"
