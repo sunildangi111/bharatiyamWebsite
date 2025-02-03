@@ -32,44 +32,76 @@ const UserDetails = () => {
             setMessage("No file selected.");
             return;
         }
-
-        // Check file size
+    
         if (file.size > MAX_FILE_SIZE) {
             setMessage("File size exceeds the limit of 2MB.");
             return;
         }
-
-        const userId = user.id; // Replace with actual user ID
-        const fileName = `${userId}/${Date.now()}-${file.name}`; // Store in user-specific folder
-
+    
+        const userId = user.id;
+        const fileName = `${Date.now()}-${file.name}`;
+        const filePath = `${userId}/${fileName}`;
+    
         try {
             // Freeze the screen or show a loading modal
             // showModal(true, "Uploading...");
 
-            const { data, error } = await supabase.storage
+            setLoading(true);
+            
+            // First, try to list existing files
+            const { data: existingFiles, error: listError } = await supabase.storage
                 .from("profile-photo")
-                .upload(fileName, file);
-
-            if (error) {
-                console.error("Error uploading profile picture:", error);
-                setMessage("Error uploading profile picture: " + error.message);
-                // showModal(false); // Hide modal on error
-            } else {
-                const imageUrl = supabase.storage
-                    .from("profile-photo")
-                    .getPublicUrl(data.path);
-
-                setPhotoUrl(imageUrl.data.publicUrl); // Store the public URL
-                console.log("File uploaded successfully:", imageUrl.data.publicUrl);
-
-                // Show success modal
-                // showModal(true, "Successfully uploaded!");
-                setMessage("Successfully uploaded!");
+                .list(userId);
+    
+            if (listError && listError.message !== 'Not Found') {
+                console.error("Error listing files:", listError);
+                setMessage("Error accessing storage.");
+                return;
             }
+    
+            // If there are existing files, delete them
+            if (existingFiles && existingFiles.length > 0) {
+                const filesToRemove = existingFiles.map(file => `${userId}/${file.name}`);
+                const { error: removeError } = await supabase.storage
+                    .from("profile-photo")
+                    .remove(filesToRemove);
+    
+                if (removeError) {
+                    console.error("Error deleting files:", removeError);
+                    setMessage("Error deleting existing profile pictures.");
+                    return;
+                }
+            }
+    
+            // Upload the new file
+            const { data, error: uploadError } = await supabase.storage
+                .from("profile-photo")
+                .upload(filePath, file, {
+                    cacheControl: '3600',
+                    upsert: false
+                });
+    
+            if (uploadError) {
+                console.error("Error uploading profile picture:", uploadError);
+                setMessage("Error uploading profile picture: " + uploadError.message);
+                return;
+            }
+    
+            // Get the public URL
+            const { data: { publicUrl } } = supabase.storage
+                .from("profile-photo")
+                .getPublicUrl(filePath);
+    
+            setPhotoUrl(publicUrl);
+            // showModal(true, "Successfully uploaded!");
+            setMessage("Successfully uploaded!");
+
         } catch (err) {
             console.error("Unexpected error:", err);
             setMessage("Unexpected error during upload.");
             // showModal(false); // Hide modal on error
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -101,7 +133,6 @@ const UserDetails = () => {
             };
 
             await userService.createUserProfile(userProfile);
-            sessionStorage.setItem("profileChecked", "true");
             setMessage("Profile created successfully!");
             dispatch(setProfile());
             navigate("/");
@@ -134,7 +165,13 @@ const UserDetails = () => {
                     <div>
                         <label htmlFor="photoUrl" className="block text-gray-600 font-medium mb-2">Profile Picture</label>
                         <div className="relative w-32 h-32 mx-auto group">
-                            {photoUrl ? (
+                            {loading ? 
+                            (
+                                <div className="w-full h-full bg-blue-100 rounded-full flex items-center justify-center">
+                                    <Loader2 className="w-12 h-12 text-blue-500 animate-spin" />
+                                </div>
+                            )
+                             : photoUrl ? (
                                 <img
                                     src={photoUrl}
                                     alt="Profile"
