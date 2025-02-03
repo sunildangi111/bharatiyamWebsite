@@ -21,6 +21,8 @@ const UserProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [updateLoading, setUpdateLoading] = useState(false);
   const user = useSelector((state) => state.userAuth.user);
+  const [imageUploadLoading, setImageUploadLoading] = useState(false);
+
   const [message, setMessage] = useState("");
 
   const fetchProfileData = async () => {
@@ -93,73 +95,76 @@ const UserProfile = () => {
       setMessage("No file selected.");
       return;
     }
-
+  
     // Check file size
     if (file.size > MAX_FILE_SIZE) {
       setMessage("File size exceeds the limit of 2MB.");
       return;
     }
-
-    const userId = user.id; // Replace with actual user ID
-    const folderPath = `${userId}/`; // Folder path for the user
-    const fileName = `${folderPath}${Date.now()}-${file.name}`; // New file name
-
+  
+    const userId = user.id;
+    const folderPath = `${userId}/`;
+    const fileName = `${folderPath}${Date.now()}-${file.name}`;
+  
     try {
-      // Freeze the screen or show a loading modal
-      // showModal(true, "Updating...");
-
+      setImageUploadLoading(true); // Start loading
+      setMessage(""); // Clear previous messages
+  
       // List all files in the user's folder
       const { data: existingFiles, error: listError } = await supabase.storage
         .from("profile-photo")
         .list(folderPath);
-
+  
       if (listError) {
         console.error("Error listing files:", listError);
         setMessage("Error listing files: " + listError.message);
-        // showModal(false); // Hide modal on error
         return;
       }
-
+  
       // Delete the existing file(s) in the folder
       if (existingFiles && existingFiles.length > 0) {
         const filePathsToDelete = existingFiles.map((f) => `${folderPath}${f.name}`);
         const { error: deleteError } = await supabase.storage
           .from("profile-photo")
           .remove(filePathsToDelete);
-
+  
         if (deleteError) {
           console.error("Error deleting old file:", deleteError);
           setMessage("Error deleting old file: " + deleteError.message);
-          // showModal(false); // Hide modal on error
           return;
         }
       }
-
+  
       // Upload the new file
       const { data, error: uploadError } = await supabase.storage
         .from("profile-photo")
         .upload(fileName, file);
-
+  
       if (uploadError) {
         console.error("Error uploading new file:", uploadError);
         setMessage("Error uploading new file: " + uploadError.message);
-        // showModal(false); // Hide modal on error
       } else {
         const imageUrl = supabase.storage
           .from("profile-photo")
           .getPublicUrl(data.path);
-
-        setProfileData({ photo_url: imageUrl.data.publicUrl }); // Store the public URL
-        console.log("File updated successfully:", imageUrl.data.publicUrl);
-
-        // Show success modal
-        // showModal(true, "Successfully updated!");
+        
+        setProfileData({
+          full_name: formData.full_name, 
+          photo_url: imageUrl.data.publicUrl, 
+          bio: formData.bio, 
+          phone_number: formData.phone_number, 
+          college_name: formData.college_name, 
+          address: formData.address, 
+          tickets: profileData.tickets
+        });
+        
         setMessage("Successfully updated!");
       }
     } catch (err) {
       console.error("Unexpected error:", err);
       setMessage("Unexpected error during update.");
-      // showModal(false); // Hide modal on error
+    } finally {
+      setImageUploadLoading(false); // Stop loading
     }
   };
 
@@ -283,11 +288,21 @@ const UserProfile = () => {
           {/* Profile Image Upload */}
           <div className="space-y-4">
             <div className="flex flex-col items-center">
+            {imageUploadLoading ? (
+              <div className="w-32 h-32 flex items-center justify-center">
+                <Lottie 
+                  animationData={loading_indicator} 
+                  loop={true} 
+                  style={{ width: 50, height: 50 }} 
+                />
+              </div>
+            ) : (
               <img
                 src={profileData.photo_url || "https://via.placeholder.com/150"}
                 alt="Profile"
                 className="w-32 h-32 rounded-full object-cover border-4 border-gray-200 mb-4"
               />
+            )}
               <input
                 type="file"
                 accept="image/*"
