@@ -8,65 +8,20 @@ const ProfilePage = () => {
     const [profileId, setProfileId] = useState("");
     const [isProfileIdAvailable, setIsProfileIdAvailable] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
-    const [isCheckingAvailability, setIsCheckingAvailability] = useState(false);
     const [message, setMessage] = useState("");
-    const [isProfileFetched, setIsProfileFetched] = useState(false); // State to track if profile is fetched
+
     const navigate = useNavigate();
 
-    const checkUserProfileExistence = async () => {
-        setIsLoading(true); // Show loader when fetching profile
+    const checkProfileIdAvailability = debounce(async (id) => {
+        if (!id) return;
         try {
-            const user = await userService.getAuthenticatedUser(); // Assuming this function gets the current authenticated user
-            console.log("user: ", user);
-
-            if (user) {
-                // Fetch user profile from the database
-                const data = await userService.getUserProfile(user.id);
-                console.log(data); // Should be an object now
-                console.log(data ? data.user_id : "No profile found");
-
-                if (data) {
-                    // Profile exists, redirect to home page
-                    console.log("Profile exists, redirecting to home...");
-                    navigate("/");
-                } else {
-                    console.log("Profile does not exist or no data returned");
-                }
-            }
-        } catch (error) {
-            console.error("Error checking user profile existence:", error);
-        } finally {
-            setIsLoading(false); // Hide loader after fetching
-            setIsProfileFetched(true); // Set profile as fetched
+            const users_list = await userService.listAllUsers();
+            const isAvailable = !users_list.find((user) => user.profile_id === id);
+            setIsProfileIdAvailable(isAvailable);
+        } catch (err) {
+            console.error("Error checking profile ID:", err);
         }
-    };
-
-    // Checking for profile existence when the component mounts
-    useEffect(() => {
-        checkUserProfileExistence();
-    }, []);
-
-    const checkProfileIdAvailability = useCallback(
-        debounce(async (id) => {
-            if (!id) return;
-            setIsCheckingAvailability(true);
-            try {
-                const users_list = await userService.listAllUsers();
-                const isAvailable = !users_list.find((user) => user.profile_id === id);
-                setIsProfileIdAvailable(isAvailable);
-            } catch (err) {
-                console.error("Error checking profile ID:", err);
-            } finally {
-                setIsCheckingAvailability(false);
-            }
-        }, 500),
-        []
-    );
-
-    useEffect(() => {
-        checkProfileIdAvailability(profileId);
-        return () => checkProfileIdAvailability.cancel();
-    }, [profileId, checkProfileIdAvailability]);
+    }, 500);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -80,6 +35,7 @@ const ProfilePage = () => {
         }
 
         try {
+            // Save profile logic here
             setIsLoading(false);
             navigate("/user-details", { state: { profile_id: profileId } });
         } catch (error) {
@@ -87,15 +43,6 @@ const ProfilePage = () => {
             setIsLoading(false);
         }
     };
-
-    // If profile data isn't fetched yet, show the loader
-    if (!isProfileFetched) {
-        return (
-            <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
-                <Loader2 className="animate-spin text-blue-500" size={48} />
-            </div>
-        );
-    }
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center p-4">
@@ -115,13 +62,16 @@ const ProfilePage = () => {
                             type="text"
                             id="profileId"
                             value={profileId}
-                            onChange={(e) => setProfileId(e.target.value)}
+                            onChange={(e) => {
+                                setProfileId(e.target.value);
+                                checkProfileIdAvailability(e.target.value);
+                            }}
                             className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
                             disabled={isLoading}
                         />
                         {profileId && (
                             <div className="absolute right-3 top-14 transform -translate-y-1/2">
-                                {isCheckingAvailability ? (
+                                {isLoading ? (
                                     <Loader2 className="animate-spin text-blue-500" size={24} />
                                 ) : isProfileIdAvailable ? (
                                     <Check className="text-green-500" />
@@ -148,12 +98,11 @@ const ProfilePage = () => {
 
                     <button
                         type="submit"
-                        disabled={isLoading || profileId.length === 0 || !isProfileIdAvailable || isCheckingAvailability}
+                        disabled={isLoading || profileId.length === 0 || !isProfileIdAvailable}
                         className="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition duration-300 ease-in-out transform hover:scale-[1.02] disabled:bg-blue-300"
                     >
                         {isLoading ? "Saving..." : "Save Profile"}
                     </button>
-
                 </form>
             </div>
         </div>

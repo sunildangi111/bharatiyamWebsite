@@ -7,16 +7,20 @@ export default function Protected({ children, authentication = true }) {
     const authStatus = useSelector((state) => state.userAuth?.isAuthenticated);
     const loading = useSelector((state) => state.userAuth?.loading); // Get loading state from Redux
     const [initialLoad, setInitialLoad] = useState(true);
-    console.log("authStatus: ", authStatus);
     
     useEffect(() => {
         if (loading) {
             return; // Wait until Redux state is initialized
         }
-
+        
+        console.log("authStatus: ", authStatus);
+        console.log("authentication: ", authentication);
         if (authentication && !authStatus) {
+            console.log("hey Pappu 2");
             navigate("/login"); // Redirect to login if not authenticated
         } else if (!authentication && authStatus) {
+            console.log("hey Pappu");
+            
             navigate("/"); // Redirect home if already authenticated
         }
 

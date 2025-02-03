@@ -101,6 +101,7 @@ const UserDetails = () => {
             };
 
             await userService.createUserProfile(userProfile);
+            sessionStorage.setItem("profileChecked", "true");
             setMessage("Profile created successfully!");
             dispatch(setProfile());
             navigate("/");

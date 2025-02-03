@@ -1,26 +1,55 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Outlet, Navigate } from 'react-router-dom';
+import { Outlet, Navigate, useNavigate } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import { setUser, setLoading } from './store/userAuthSlice';
+import { userService } from './supabase/userService';
 
 const App = () => {
   const { isAuthenticated } = useSelector((state) => state.userAuth);
   const user = useSelector((state) => state.userAuth.user);
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if the user is already authenticated (e.g., from localStorage)
-    const isAuthenticated = localStorage.getItem("isAuthenticated") === "true";
+    const checkProfileOnce = async () => {
+      const profileChecked = sessionStorage.getItem("profileChecked");
 
-    if (isAuthenticated) {
-      dispatch(setUser({})); // Update Redux state
-    }
+      if (isAuthenticated && user?.id && !profileChecked) {
+        try {
+          const profile = await userService.getUserProfile(user.id);
+          console.log("Profile data received:", profile);
 
-    dispatch(setLoading(false)); // Mark Redux state as initialized
-  }, [dispatch]);
+          if (!profile || (typeof profile === 'object' && Object.keys(profile).length === 0)) {
+            console.log("No profile found, redirecting to /profile...");
+            navigate("/profile");
+          } else {
+            console.log("Profile exists, no need to redirect.");
+          }
+
+          sessionStorage.setItem("profileChecked", "true");
+
+        } catch (error) {
+          console.error("Error checking user profile:", error);
+          navigate("/profile");
+        }
+      } else {
+        console.log("Conditions not met for profile check:", {
+          isAuthenticated,
+          userId: user?.id,
+          profileChecked
+        });
+      }
+    };
+
+    checkProfileOnce();
+
+  }, [isAuthenticated, user, navigate]);
+
+
+
 
 
   return (

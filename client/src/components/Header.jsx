@@ -47,40 +47,7 @@ const Navbar = () => {
   }, [dispatch]);
 
   // Trigger profile check when user state changes
-  useEffect(() => {
-    if (user?.id && !hasCheckedProfile.current && window.location.pathname !== "/profile") {
-      console.log("User authenticated, checking profile existence...");
-      hasCheckedProfile.current = true; // Mark profile check as done
-      checkUserProfileExistence(user.id);
-    }
-  }, [user]);
-
-  const checkUserProfileExistence = async (userId) => {
-    if (!userId) {
-      console.error("User ID is undefined");
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      console.log("Checking profile existence for user ID:", userId);
-
-      const profile = await userService.getUserProfile(userId);
-
-      if (profile) {
-        console.log("Profile exists, redirecting to '/'");
-        navigate("/");
-      } else {
-        console.log("Profile does not exist, redirecting to '/profile'");
-        navigate("/profile");
-      }
-    } catch (error) {
-      console.error("Error checking user profile existence:", error);
-      navigate("/profile");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  
 
   // Handle tab visibility changes
   useEffect(() => {
@@ -101,6 +68,7 @@ const Navbar = () => {
     setIsLoading(true);
     try {
       await authService.signOut();
+      sessionStorage.removeItem("profileChecked");
       dispatch(clearUser());
       navigate('/');
     } catch (error) {
@@ -111,29 +79,7 @@ const Navbar = () => {
   };
 
   const signInWithGoogle = async () => {
-    setIsLoading(true);
-    try {
-      const { data, error } = await authService.signInWithGoogle();
-      if (error) {
-        console.error("Google Sign-In Error:", error.message);
-        return;
-      }
-
-      console.log("Google Auth Response:", data);
-
-      if (!data || !data.user) {
-        console.error("Sign-in failed: User data is missing.");
-        return;
-      }
-
-      const user = data.user;
-      dispatch(setUser(user));
-      localStorage.setItem("isAuthenticated", "true");
-    } catch (error) {
-      console.error("Sign-in Error:", error.message);
-    } finally {
-      setIsLoading(false);
-    }
+    navigate("/login")
   };
 
   // const checkUserProfileExistence = async (userId) => {
@@ -197,20 +143,20 @@ const Navbar = () => {
             )}
           </div>
           <Link
-          to="/admin"
-                className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-              > Admin
-              </Link>
+            to="/admin"
+            className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          > Admin
+          </Link>
           <Link
-          to="/events"
-                className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-              > Events
-              </Link>
+            to="/events"
+            className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          > Events
+          </Link>
           <Link
-          to="/timeline"
-                className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-              > Timeline
-              </Link>
+            to="/timeline"
+            className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          > Timeline
+          </Link>
         </div>
 
         {/* Loader */}
