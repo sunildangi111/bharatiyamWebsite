@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Outlet, useNavigate } from 'react-router-dom';
-import './app.css';
+import { Outlet, Navigate, useNavigate } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import { setUser, setLoading } from './store/userAuthSlice';
 import { userService } from './supabase/userService';
 
 const App = () => {
