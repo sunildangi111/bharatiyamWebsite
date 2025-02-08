@@ -1,21 +1,20 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { Provider, useDispatch, useSelector } from 'react-redux';
+import { Provider } from 'react-redux';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import App from './App';
-import store from './store/store';
-import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
-import AuthComponent from './components/AuthComponent';
-import ProfilePage from './components/ProfilePage';
-import UserProfile from './components/UserProfile'; // Ensure this is imported
-import UserDetails from './components/UserDetails';
-import Dashboard from './components/Dashboard';
-import Home from './pages/Home';
-import AuthLayout from './components/ProtectedLayout/AuthLayout'
 import Login from './components/Login/login';
+import ProfilePage from './components/ProfilePage';
+import AuthLayout from './components/ProtectedLayout/AuthLayout';
+import UserDetails from './components/UserDetails';
+import UserProfile from './components/UserProfile'; // Ensure this is imported
 import Admin from './pages/Admin';
 import { AdminDashboard } from './pages/AdminDashboard';
+import CommunityProfiles from "./pages/CommunityProfiles";
 import Events from './pages/Events';
+import Home from './pages/Home';
 import { TimeLine } from './pages/TimeLine';
+import store from './store/store';
 
 const router = createBrowserRouter([
   {
@@ -30,6 +29,14 @@ const router = createBrowserRouter([
         path: '/events',
         element: (
           <Events />
+        ),
+      },
+      {
+        path: '/community',
+        element: (
+          <AuthLayout authentication={true}>
+            <CommunityProfiles />
+          </AuthLayout>
         ),
       },
       {
