@@ -16,6 +16,7 @@ import Admin from './pages/Admin';
 import { AdminDashboard } from './pages/AdminDashboard';
 import Events from './pages/Events';
 import { TimeLine } from './pages/TimeLine';
+import CommunityProfiles from './components/CommunityProfile/Communityprofile';
 
 const router = createBrowserRouter([
   {
@@ -30,6 +31,12 @@ const router = createBrowserRouter([
         path: '/events',
         element: (
           <Events />
+        ),
+      },
+      {
+        path: '//community-profile',
+        element: (
+          <CommunityProfiles />
         ),
       },
       {
