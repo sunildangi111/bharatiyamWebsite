@@ -16,7 +16,7 @@ import Admin from './pages/Admin';
 import { AdminDashboard } from './pages/AdminDashboard';
 import Events from './pages/Events';
 import { TimeLine } from './pages/TimeLine';
-import CommunityProfiles from './components/CommunityProfile/Communityprofile';
+import CommunityProfiles from './components/CommunityProfile/Community-profile';
 
 const router = createBrowserRouter([
   {
