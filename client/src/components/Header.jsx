@@ -1,9 +1,10 @@
-import { Menu, Search, User, X } from 'lucide-react';
-import React, { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useEffect, useState, useRef } from 'react';
+import { Menu, X, User, Search } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { clearUser, setUser } from '../store/userAuthSlice';
 import { authService } from '../supabase/authService';
+import { useDispatch, useSelector } from 'react-redux';
+import { setUser, clearUser } from '../store/userAuthSlice';
+import { userService } from '../supabase/userService';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -146,11 +147,6 @@ const Navbar = () => {
             className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           > Admin
           </Link>
-          <Link
-          to="/community"
-                className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-              > Community profiles
-              </Link>
           <Link
             to="/events"
             className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
