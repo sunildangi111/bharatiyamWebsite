@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Outlet, Navigate, useNavigate } from 'react-router-dom';
-import Footer from './components/Footer';
-import Header from './components/Header';
-import { setUser, setLoading } from './store/userAuthSlice';
-import { userService } from './supabase/userService';
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Outlet, Navigate, useNavigate } from "react-router-dom";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import { setUser, setLoading } from "./store/userAuthSlice";
+import { userService } from "./supabase/userService";
 
 const App = () => {
   const { isAuthenticated } = useSelector((state) => state.userAuth);
@@ -22,7 +22,10 @@ const App = () => {
           const profile = await userService.getUserProfile(user.id);
           console.log("Profile data received:", profile);
 
-          if (!profile || (typeof profile === 'object' && Object.keys(profile).length === 0)) {
+          if (
+            !profile ||
+            (typeof profile === "object" && Object.keys(profile).length === 0)
+          ) {
             console.log("No profile found, redirecting to /profile...");
             navigate("/profile");
           } else {
@@ -30,7 +33,6 @@ const App = () => {
           }
 
           sessionStorage.setItem("profileChecked", "true");
-
         } catch (error) {
           console.error("Error checking user profile:", error);
           navigate("/profile");
@@ -39,18 +41,13 @@ const App = () => {
         console.log("Conditions not met for profile check:", {
           isAuthenticated,
           userId: user?.id,
-          profileChecked
+          profileChecked,
         });
       }
     };
 
     checkProfileOnce();
-
   }, [isAuthenticated, user, navigate]);
-
-
-
-
 
   return (
     <div className="min-h-screen flex flex-wrap content-between bg-white">
