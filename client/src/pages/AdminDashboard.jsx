@@ -1,18 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { supabase } from '../supabase/supabaseClient';
-import { useNavigate } from 'react-router-dom';
-import { PlusCircle, Loader2, LogOut, Pencil, Trash2 } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { supabase } from "../supabase/supabaseClient";
+import { useNavigate } from "react-router-dom";
+import { PlusCircle, Loader2, LogOut, Pencil, Trash2 } from "lucide-react";
 
 export const AdminDashboard = () => {
   const [formData, setFormData] = useState({
-    title: '',
-    date: '',
-    location: '',
-    description: '',
-    image_url: '',
-    iframe_url: ''
+    title: "",
+    date: "",
+    location: "",
+    description: "",
+    image_url: "",
+    iframe_url: "",
   });
-  
+
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -21,24 +21,27 @@ export const AdminDashboard = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const token = localStorage.getItem('authToken');
+    const token = localStorage.getItem("authToken");
     if (!token) {
-      navigate('/admin');
+      navigate("/admin");
     }
 
     const handleBackButton = () => {
-      localStorage.removeItem('authToken');
-      navigate('/admin');
+      localStorage.removeItem("authToken");
+      navigate("/admin");
     };
 
-    window.addEventListener('popstate', handleBackButton);
-    return () => window.removeEventListener('popstate', handleBackButton);
+    window.addEventListener("popstate", handleBackButton);
+    return () => window.removeEventListener("popstate", handleBackButton);
   }, [navigate]);
 
   const fetchEvents = async () => {
-    const { data, error } = await supabase.from('events1').select('*').order('date', { ascending: true });
+    const { data, error } = await supabase
+      .from("events1")
+      .select("*")
+      .order("date", { ascending: true });
     if (error) {
-      setError('Error fetching events');
+      setError("Error fetching events");
       console.error(error);
     } else {
       setEvents(data);
@@ -52,14 +55,14 @@ export const AdminDashboard = () => {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.title || !formData.date || !formData.location) {
-      setError('Please fill out all required fields');
+      setError("Please fill out all required fields");
       return;
     }
 
@@ -73,49 +76,47 @@ export const AdminDashboard = () => {
       location: formData.location,
       description: formData.description,
       image_url: formData.image_url,
-      iframe_url: formData.iframe_url
+      iframe_url: formData.iframe_url,
     };
 
     if (editing) {
       const { error } = await supabase
-        .from('events1')
+        .from("events1")
         .update(eventData)
-        .eq('id', editing.id);
+        .eq("id", editing.id);
 
       if (error) {
-        setError('Error updating event');
+        setError("Error updating event");
         console.error(error);
       } else {
         setSuccess(true);
         fetchEvents();
         setEditing(null);
         setFormData({
-          title: '',
-          date: '',
-          location: '',
-          description: '',
-          image_url: '',
-          iframe_url: ''
+          title: "",
+          date: "",
+          location: "",
+          description: "",
+          image_url: "",
+          iframe_url: "",
         });
       }
     } else {
-      const { error } = await supabase
-        .from('events1')
-        .insert([eventData]);
+      const { error } = await supabase.from("events1").insert([eventData]);
 
       if (error) {
-        setError('Error creating event');
+        setError("Error creating event");
         console.error(error);
       } else {
         setSuccess(true);
         fetchEvents();
         setFormData({
-          title: '',
-          date: '',
-          location: '',
-          description: '',
-          image_url: '',
-          iframe_url: ''
+          title: "",
+          date: "",
+          location: "",
+          description: "",
+          image_url: "",
+          iframe_url: "",
         });
       }
     }
@@ -123,9 +124,9 @@ export const AdminDashboard = () => {
   };
 
   const handleDelete = async (id) => {
-    const { error } = await supabase.from('events1').delete().eq('id', id);
+    const { error } = await supabase.from("events1").delete().eq("id", id);
     if (error) {
-      setError('Error deleting event');
+      setError("Error deleting event");
       console.error(error);
     } else {
       fetchEvents();
@@ -138,15 +139,15 @@ export const AdminDashboard = () => {
       title: event.title,
       date: event.date,
       location: event.location,
-      description: event.description || '',
-      image_url: event.image_url || '',
-      iframe_url: event.iframe_url || ''
+      description: event.description || "",
+      image_url: event.image_url || "",
+      iframe_url: event.iframe_url || "",
     });
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('authToken');
-    navigate('/admin');
+    localStorage.removeItem("authToken");
+    navigate("/admin");
   };
 
   return (
@@ -165,7 +166,7 @@ export const AdminDashboard = () => {
 
         <div className="bg-white rounded-lg shadow-md p-6 mb-8">
           <h2 className="text-xl font-semibold mb-6">
-            {editing ? 'Edit Event' : 'Create New Event'}
+            {editing ? "Edit Event" : "Create New Event"}
           </h2>
 
           {error && (
@@ -173,14 +174,17 @@ export const AdminDashboard = () => {
               {error}
             </div>
           )}
-          
+
           {success && (
             <div className="mb-4 p-4 bg-green-50 border border-green-200 text-green-600 rounded-md">
-              Event {editing ? 'updated' : 'created'} successfully!
+              Event {editing ? "updated" : "created"} successfully!
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form
+            onSubmit={handleSubmit}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Event Title *
@@ -238,8 +242,7 @@ export const AdminDashboard = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Iframe URL: 
-                Contact Tech Support for Iframe URL
+                Iframe URL: Contact Tech Support for Iframe URL
               </label>
               <input
                 type="url"
@@ -274,7 +277,11 @@ export const AdminDashboard = () => {
                 ) : (
                   <PlusCircle className="w-4 h-4" />
                 )}
-                {loading ? 'Processing...' : editing ? 'Update Event' : 'Create Event'}
+                {loading
+                  ? "Processing..."
+                  : editing
+                  ? "Update Event"
+                  : "Create Event"}
               </button>
             </div>
           </form>
@@ -309,7 +316,9 @@ export const AdminDashboard = () => {
                 {events.map((event) => (
                   <tr key={event.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">{event.title}</div>
+                      <div className="text-sm font-medium text-gray-900">
+                        {event.title}
+                      </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-500">
@@ -317,7 +326,9 @@ export const AdminDashboard = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-500">{event.location}</div>
+                      <div className="text-sm text-gray-500">
+                        {event.location}
+                      </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="text-sm text-gray-500 truncate max-w-xs">
