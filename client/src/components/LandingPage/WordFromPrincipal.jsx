@@ -1,0 +1,127 @@
+import React from "react";
+
+const WordFromPrincipal = () => {
+  return (
+    <div className="w-full max-w-6xl mx-auto py-20 p-4 flex flex-col gap-10">
+
+      <div className="flex flex-col md:flex-row gap-0">
+        {/* Principal's Photo Container */}
+        <div className="w-full md:w-1/3 bg-gray-200 rounded-xl overflow-hidden">
+          <div className="h-full w-full">
+            <img
+              src="https://firebasestorage.googleapis.com/v0/b/ampplex-4d487.appspot.com/o/sponsors%2F1613977366867%202.png?alt=media&token=a76523e9-76ee-4a73-a402-edea08d67c12"
+              alt="Principal placeholder"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Message Container */}
+        <div className="w-full md:w-2/3 bg-pink-500 rounded-2xl p-6">
+          <h2 className="text-5xl font-jersey-25 mb-4 text-black">
+            Word from Principal
+          </h2>
+
+          <p className="text-black mb-6">
+            Lorem ipsum dolor sit amet consectetur. Pellentesque ridiculus felis
+            facilisis nisl viverra cursus lobortis. Vel pellentesque sit non
+            egestas lobortis. Fermentum leo faucibus fringilla nulla enim
+            viverra. Euismod vulputate lectus sagittis felis tellus vehicula mi.
+            Phasellus lectus mauris nibh donec venenatis amet diam pellentesque.
+            At et amet pharetra amet cursus eu. Quam sed diam semper gravida sed
+            enim imperdiet gravida. Etiam ullamcorper phasellus dolor est in
+            elementum gravida id.
+          </p>
+
+          <div className="text-right">
+            <p className="text-black font-medium">From</p>
+            <p className="text-black font-medium">Principal</p>
+            <p className="text-black font-medium">Principal Name</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Word From Vice Principal 1 */}
+
+      <div className="flex flex-col md:flex-row gap-0">
+
+        {/* Message Container */}
+        <div className="w-full md:w-2/3 bg-[#03c0ff] rounded-2xl p-6">
+          <h2 className="text-5xl font-jersey-25 mb-4 text-black">
+            Word from Vice Principal
+          </h2>
+
+          <p className="text-black mb-6">
+            Lorem ipsum dolor sit amet consectetur. Pellentesque ridiculus felis
+            facilisis nisl viverra cursus lobortis. Vel pellentesque sit non
+            egestas lobortis. Fermentum leo faucibus fringilla nulla enim
+            viverra. Euismod vulputate lectus sagittis felis tellus vehicula mi.
+            Phasellus lectus mauris nibh donec venenatis amet diam pellentesque.
+            At et amet pharetra amet cursus eu. Quam sed diam semper gravida sed
+            enim imperdiet gravida. Etiam ullamcorper phasellus dolor est in
+            elementum gravida id.
+          </p>
+
+          <div className="text-right">
+            <p className="text-black font-medium">From</p>
+            <p className="text-black font-medium">Principal</p>
+            <p className="text-black font-medium">Principal Name</p>
+          </div>
+        </div>
+
+        {/* Principal's Photo Container */}
+        <div className="w-full md:w-1/3 bg-gray-200 rounded-xl overflow-hidden">
+          <div className="aspect-[4/3]">
+            <img
+              src="/api/placeholder/400/300"
+              alt="Principal placeholder"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+    {/* Word from Vice Principal 2 */}
+
+    <div className="flex flex-col md:flex-row gap-0">
+        {/* Principal's Photo Container */}
+        <div className="w-full md:w-1/3 bg-gray-200 rounded-2xl overflow-hidden">
+          <div className="h-full w-full">
+            <img
+              src="https://firebasestorage.googleapis.com/v0/b/ampplex-4d487.appspot.com/o/sponsors%2F1736095874679.png?alt=media&token=e7a1e618-5a64-488f-a88a-aea8df6063ec"
+              alt="Principal placeholder"
+              className="w-full h-full object-cover scale-125"
+            />
+          </div>
+        </div>
+
+        {/* Message Container */}
+        <div className="w-full md:w-2/3 bg-[#ff6d1f] rounded-2xl p-6">
+          <h2 className="text-5xl font-jersey-25 mb-4 text-black">
+            Word from Vice Principal
+          </h2>
+
+          <p className="text-black mb-6">
+            Lorem ipsum dolor sit amet consectetur. Pellentesque ridiculus felis
+            facilisis nisl viverra cursus lobortis. Vel pellentesque sit non
+            egestas lobortis. Fermentum leo faucibus fringilla nulla enim
+            viverra. Euismod vulputate lectus sagittis felis tellus vehicula mi.
+            Phasellus lectus mauris nibh donec venenatis amet diam pellentesque.
+            At et amet pharetra amet cursus eu. Quam sed diam semper gravida sed
+            enim imperdiet gravida. Etiam ullamcorper phasellus dolor est in
+            elementum gravida id.
+          </p>
+
+          <div className="text-right">
+            <p className="text-black font-medium">From</p>
+            <p className="text-black font-medium">Principal</p>
+            <p className="text-black font-medium">Principal Name</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+};
+
+export default WordFromPrincipal;
