@@ -12,7 +12,8 @@ import Theme_reveal from "../components/LandingPage/Theme_reveal";
 import WordFromPrincipal from "../components/LandingPage/WordFromPrincipal";
 import NewSponsors from "../components/LandingPage/NewSponsors";
 import PastSponsors from "../components/LandingPage/PastSponsors";
-
+import TeamPage from "../components/LandingPage/TeamPage";
+import ContactPage from "../components/LandingPage/ContactPage";
 const Home = () => {
   const handleNavClick = (path) => {
     console.log(`Navigating to ${path}`);
@@ -93,6 +94,9 @@ const Home = () => {
           <WordFromPrincipal />
           <NewSponsors />
           <PastSponsors />
+          <TeamPage/>
+          <ContactPage/>
+
         </div>
       </div>
     </div>

@@ -94,9 +94,9 @@ const Header = () => {
   )
 
   return (
-    <div className="bg-black">
+    <div className="bg-transparent fixed top-0 left-0 right-0 z-50  mt-2">
       {/* Mobile Navbar */}
-      <div className="md:hidden w-full px-4 py-2">
+      <div className="md:hidden w-full px-4 py-2 ">
         <div className="bg-[#C33873] rounded-full flex justify-between items-center h-16">
           <div className="px-4">
             <img
@@ -140,24 +140,27 @@ const Header = () => {
           <Link to="/clubs" className="text-white font-semibold hover:underline">
             Clubs
           </Link>
-        </div>
-
-        <div className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-1/2 px-2 py-1 rounded-md sm:px-7">
-          <img className="w-[8vw] h-auto object-contain" src={logo || "/placeholder.svg"} alt="Navbar Logo" />
-        </div>
-
-        <div className="hidden md:flex h-full right-14 space-x-6 absolute pl-32 justify-evenly items-center w-1/2">
           <Link to="/sponsor" className="text-white font-semibold hover:underline">
             Sponsor
           </Link>
+        </div>
+
+        <Link to="/" className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-1/2 px-2 mt-3 rounded-md sm:px-7">
+          <img className="w-[8vw] h-auto object-contain" src={logo || "/placeholder.svg"} alt="Navbar Logo" />
+        </Link>
+
+        <div className="hidden md:flex h-full right-14 space-x-6 absolute pl-32 justify-evenly items-center w-1/2">
           <Link to="/team" className="text-white font-semibold hover:underline">
             Team
           </Link>
           <Link to="/schedule" className="text-white font-semibold hover:underline">
             Schedule
           </Link>
+          <Link to="/community-profile" className="text-white font-semibold hover:underline">
+            Bhartiyans
+          </Link>
           <Link to="/user-profile" className="text-white font-semibold hover:underline">
-            <User size={24} className="inline-block mr-2" />
+            <User size={20} className="inline-block mr-2" />
             Profile
           </Link>
           {user ? (
