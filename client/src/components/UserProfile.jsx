@@ -4,7 +4,7 @@ import { supabase } from "../supabase/supabaseClient";
 import { useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
 import loading_indicator from "../assets/animation/loading-indicator.json";
-import bg from "../assets/bg.png";
+import bg from "../assets/images/UserProfile/bg.png";
 
 const User_profile = () => {
   const navigate = useNavigate();
@@ -211,7 +211,7 @@ const User_profile = () => {
       style={{ backgroundImage: `url(${bg})` }}
     >
       <div className="w-full flex items-center justify-center mt-4">
-        <h1 className="text-6xl font-jersey-25 text-white mt-20">User Profile</h1>
+        <h1 className="text-6xl font-jersey-25 text-white mb-10">User Profile</h1>
       </div>
 
       {!isEditing ? (
