@@ -1,201 +1,252 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { Menu, X, User, Search } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
-import { authService } from '../supabase/authService';
-import { useDispatch, useSelector } from 'react-redux';
-import { setUser, clearUser } from '../store/userAuthSlice';
-import { userService } from '../supabase/userService';
+"use client"
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const hasCheckedProfile = useRef(false); // Track if profile check has run
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const user = useSelector((state) => state.userAuth.user);
+import { useEffect, useState, useRef } from "react"
+import { Link, useNavigate } from "react-router-dom"
+import { authService } from "../supabase/authService"
+import { useDispatch, useSelector } from "react-redux"
+import { setUser, clearUser } from "../store/userAuthSlice"
+import logo from "../assets/pinkLogoBhartiyam.png"
+import logo1 from "../assets/Nav.png"
+import { User } from "lucide-react"
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const hasCheckedProfile = useRef(false)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const user = useSelector((state) => state.userAuth.user)
 
   useEffect(() => {
     const fetchSession = async () => {
-      setIsLoading(true);
+      setIsLoading(true)
       try {
-        const session = await authService.getSession();
+        const session = await authService.getSession()
         if (session) {
-          dispatch(setUser(session.user));
+          dispatch(setUser(session.user))
         } else {
-          dispatch(clearUser());
+          dispatch(clearUser())
         }
       } catch (error) {
-        console.error("Error fetching session:", error);
+        console.error("Error fetching session:", error)
       } finally {
-        setIsLoading(false);
+        setIsLoading(false)
       }
-    };
+    }
 
-    fetchSession();
+    fetchSession()
 
     const { data: authListener } = authService.onAuthStateChange((_event, session) => {
       if (session) {
-        dispatch(setUser(session.user));
+        dispatch(setUser(session.user))
       } else {
-        dispatch(clearUser());
+        dispatch(clearUser())
       }
-    });
+    })
 
     return () => {
-      authListener?.subscription?.unsubscribe();
-    };
-  }, [dispatch]);
+      authListener?.subscription?.unsubscribe()
+    }
+  }, [dispatch])
 
-  // Trigger profile check when user state changes
-  
-
-  // Handle tab visibility changes
   useEffect(() => {
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        console.log("Tab is focused, but not running profile check again.");
+      if (document.visibilityState === "visible") {
+        console.log("Tab is focused, but not running profile check again.")
       }
-    };
+    }
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange)
 
     return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, []);
+      document.removeEventListener("visibilitychange", handleVisibilityChange)
+    }
+  }, [])
 
   const handleLogout = async () => {
-    setIsLoading(true);
+    setIsLoading(true)
     try {
-      await authService.signOut();
-      sessionStorage.removeItem("profileChecked");
-      dispatch(clearUser());
-      navigate('/');
+      await authService.signOut()
+      sessionStorage.removeItem("profileChecked")
+      dispatch(clearUser())
+      navigate("/")
     } catch (error) {
-      console.error("Error during logout:", error);
+      console.error("Error during logout:", error)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   const signInWithGoogle = async () => {
     navigate("/login")
-  };
+  }
 
-  // const checkUserProfileExistence = async (userId) => {
-  //   setIsLoading(true);
-  //   try {
-  //     console.log("Checking profile existence for user ID:", userId);
+  const MenuIcon = () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M3 12h18M3 6h18M3 18h18" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
 
-  //     const profile = await userService.getUserProfile(userId);
-
-  //     if (profile) {
-  //       console.log("Profile exists, redirecting to '/'");
-  //       navigate("/");
-  //     } else {
-  //       console.log("Profile does not exist, redirecting to '/profile'");
-  //       navigate("/profile");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error checking user profile existence:", error);
-  //     navigate("/profile");
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
+  const CloseIcon = () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
 
   return (
-    <nav className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg max-h-40">
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center relative max-h-40">
-        <a href="/" className="text-2xl font-bold tracking-wider hover:text-gray-200 transition-colors duration-300">
-          Bhartiyam2025
-        </a>
-
-        <div className="flex items-center space-x-4">
-          <div className="hidden md:block">
-            <User size={28} className="text-white hover:text-gray-200 cursor-pointer transition-colors" onClick={() => navigate('/user-profile')} />
+    <div className="bg-black">
+      {/* Mobile Navbar */}
+      <div className="md:hidden w-full px-4 py-2">
+        <div className="bg-[#C33873] rounded-full flex justify-between items-center h-16">
+          <div className="px-4">
+            <img
+              className="w-[30vw] sm:w-[25vw] h-auto object-contain"
+              src={logo1 || "/placeholder.svg"}
+              alt="Navbar Logo"
+            />
           </div>
-
-          <div className="md:hidden">
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-white focus:outline-none">
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+          <div className="px-4 text-white cursor-pointer" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <MenuIcon />
           </div>
+        </div>
+      </div>
 
-          <div className="hidden md:flex items-center space-x-4">
-            <a href="/" className="px-3 py-2 rounded-md hover:bg-indigo-500 transition-colors">Dashboard</a>
-            {user ? (
-              <button
-                onClick={handleLogout}
-                disabled={isLoading}
-                className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isLoading ? "Logging out..." : "Logout"}
-              </button>
-            ) : (
-              <button
-                onClick={signInWithGoogle}
-                disabled={isLoading}
-                className="bg-white border border-gray-300 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isLoading ? "Signing In..." : "Sign In"}
-              </button>
-            )}
-          </div>
-          <Link
-            to="/admin"
-            className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-          > Admin
+      {/* Desktop Navbar */}
+      <div className="hidden md:block w-full px-10 relative md:flex flex-row justify-between items-center sm:w-full md:w-auto">
+        <svg
+          className="relative"
+          xmlns="http://www.w3.org/2000/svg"
+          width="100%"
+          height="100%"
+          viewBox="0 0 1800 100"
+          fill="none"
+        >
+          <path
+            d="M0 20C0 8.9543 8.95431 0 20 0H1780C1791.05 0 1800 8.95431 1800 20V80C1800 91.0457 1791.05 100 1780 100H1014.92C1003.87 100 994.915 91.0457 994.915 80V59.0988C994.915 48.0531 985.961 39.0988 974.915 39.0988H825.085C814.039 39.0988 805.085 48.0531 805.085 59.0988V80C805.085 91.0457 796.13 100 785.085 100H20C8.95434 100 0 91.0457 0 80V20Z"
+            fill="#C33873"
+          />
+        </svg>
+
+        <div className="hidden md:flex h-min-full left-14 absolute items-center pr-32 justify-evenly w-[50%]">
+          <Link to="/about" className="text-white font-semibold hover:underline">
+            About
           </Link>
-          <Link
-            to="/community-profile"
-            className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-          > Community Profile
+          <Link to="/events" className="text-white font-semibold hover:underline">
+            Events
           </Link>
-          <Link
-            to="/events"
-            className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-          > Events
+          <Link to="/departments" className="text-white font-semibold hover:underline">
+            Departments
           </Link>
-          <Link
-            to="/timeline"
-            className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-          > Timeline
+          <Link to="/clubs" className="text-white font-semibold hover:underline">
+            Clubs
           </Link>
         </div>
 
-        {/* Loader */}
-        {isLoading && (
-          <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
-          </div>
-        )}
+        <div className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-1/2 px-2 py-1 rounded-md sm:px-7">
+          <img className="w-[8vw] h-auto object-contain" src={logo || "/placeholder.svg"} alt="Navbar Logo" />
+        </div>
 
-        {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-gradient-to-r from-indigo-600 to-purple-600 py-4 shadow-lg z-50">
-            <div className="container mx-auto flex flex-col space-y-4 px-4">
-              <a href="/search" className="text-white hover:text-gray-200 transition-colors flex items-center">
-                <Search size={24} className="mr-2" /> Search
-              </a>
-              <a href="/user-profile" className="text-white hover:text-gray-200 transition-colors flex items-center">
-                <User size={24} className="mr-2" /> Profile
-              </a>
-              <a href="/dashboard" className="text-white hover:text-gray-200 transition-colors">Dashboard</a>
-              {user && (
-                <button
-                  onClick={handleLogout}
-                  disabled={isLoading}
-                  className="bg-white text-indigo-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 w-full text-left disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isLoading ? "Logging out..." : "Logout"}
-                </button>
-              )}
-            </div>
+        <div className="hidden md:flex h-full right-14 space-x-6 absolute pl-32 justify-evenly items-center w-1/2">
+          <Link to="/sponsor" className="text-white font-semibold hover:underline">
+            Sponsor
+          </Link>
+          <Link to="/team" className="text-white font-semibold hover:underline">
+            Team
+          </Link>
+          <Link to="/schedule" className="text-white font-semibold hover:underline">
+            Schedule
+          </Link>
+          <Link to="/user-profile" className="text-white font-semibold hover:underline">
+            <User size={24} className="inline-block mr-2" />
+            Profile
+          </Link>
+          {user ? (
+            <button
+              onClick={handleLogout}
+              disabled={isLoading}
+              className="bg-white text-[#C33873] px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isLoading ? "Logging out..." : "Logout"}
+            </button>
+          ) : (
+            <button
+              onClick={signInWithGoogle}
+              disabled={isLoading}
+              className="bg-white text-[#C33873] px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isLoading ? "Signing In..." : "Sign In"}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      <div
+        className={`fixed top-0 left-0 w-full h-screen bg-[#C33873] flex flex-col items-center justify-center space-y-6 text-white text-xl font-semibold transition-transform duration-300 z-50 ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
+        <div className="absolute top-4 w-full px-6 flex justify-between items-center">
+          <img
+            className="w-[30vw] sm:w-[25vw] h-auto object-contain"
+            src={logo1 || "/placeholder.svg"}
+            alt="Navbar Logo"
+          />
+          <div className="text-3xl cursor-pointer" onClick={() => setIsMenuOpen(false)}>
+            <CloseIcon />
           </div>
+        </div>
+
+        <Link to="/about" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          About
+        </Link>
+        <Link to="/events" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          Events
+        </Link>
+        <Link to="/departments" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          Departments
+        </Link>
+        <Link to="/clubs" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          Clubs
+        </Link>
+        <Link to="/sponsor" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          Sponsor
+        </Link>
+        <Link to="/team" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          Team
+        </Link>
+        <Link to="/schedule" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          Schedule
+        </Link>
+        <Link to="/user-profile" className="hover:underline flex items-center" onClick={() => setIsMenuOpen(false)}>
+          <User size={24} className="inline-block mr-2" />
+          Profile
+        </Link>
+        {user ? (
+          <button
+            onClick={handleLogout}
+            disabled={isLoading}
+            className="bg-white text-[#C33873] px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isLoading ? "Logging out..." : "Logout"}
+          </button>
+        ) : (
+          <button
+            onClick={signInWithGoogle}
+            disabled={isLoading}
+            className="bg-white text-[#C33873] px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isLoading ? "Signing In..." : "Sign In"}
+          </button>
         )}
       </div>
-    </nav>
-  );
-};
 
-export default Navbar;
+      {/* Loader */}
+      {isLoading && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default Header

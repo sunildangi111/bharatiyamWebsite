@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import about_bhartiyam from "../../assets/landing_page/about_bhartiyam.png";
-import View_more from "../../assets/landing_page/view_more.png";
+import View_more from "../../assets/landing_page/View_more.png";
 import Cards from "../EvenCard";
 
 function Events() {
