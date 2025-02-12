@@ -17,7 +17,7 @@ const Team = () => {
                 backgroundPosition: "center",
             }}
         >
-            <div className="flex p-16 items-center flex-col w-full">
+            <div className="flex p-16 items-center flex-col w-full mt-10">
                 <div className='w-80 h-50 mb-16'>
                     <img src={group121} alt="" className='h-full w-full object-cover' />
                 </div>

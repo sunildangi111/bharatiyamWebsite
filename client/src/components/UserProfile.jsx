@@ -210,7 +210,7 @@ const User_profile = () => {
       className="min-h-screen bg-cover bg-fixed overflow-y-auto bg-center flex flex-col"
       style={{ backgroundImage: `url(${bg})` }}
     >
-      <div className="w-full flex items-center justify-center mt-4">
+      <div className="w-full flex items-center justify-center mt-20">
         <h1 className="text-6xl font-jersey-25 text-white mb-10">User Profile</h1>
       </div>
 
