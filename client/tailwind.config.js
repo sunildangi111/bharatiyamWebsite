@@ -25,6 +25,7 @@ module.exports = {
       },
       fontFamily: {
         'jersey-25': ['"Jersey 25"', 'sans-serif'],
+        'inter': ["inter", 'sans-serif'],
       },
     },
   },
