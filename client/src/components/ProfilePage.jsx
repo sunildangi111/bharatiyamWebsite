@@ -105,12 +105,13 @@ const ProfilePage = () => {
 
     return (
         <div className="min-h-screen bg-gradient-to-b from-[#560087] to-[#a802ab] flex items-center justify-center p-4">
-            {/* Error Message at the Top Right Corner */}
+            {/* Error Message at the Top Right Corner  */}
             {message && (
                 <div className="fixed top-20 mt-5 right-4 bg-red-500 text-white p-3 rounded-md shadow-lg animate-slide-down">
                     {message}
                 </div>
             )}
+
 
             <div className="relative w-full max-w-4xl flex flex-col items-center">
                 {/* Image Container */}
