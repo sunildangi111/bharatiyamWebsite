@@ -7,7 +7,7 @@ const Cards = ({ pinkPrimary, text_1, description, image_src, insta_link }) => {
   const hoverColor = pinkPrimary ? '#FFFFFF' : '#f9a8d4';
 
   let text_box_1 = text_1 || "About Bharatiyam";
-  let description_box = description || "Design Team";
+  let description_box = description || "Event Description";
   let image_src_box = image_src || Bhartiyam_logo;
   let insta_link_box = insta_link || "https://www.linkedin.com/in/ricky-kapoor-538818314/";
 
@@ -32,14 +32,6 @@ const Cards = ({ pinkPrimary, text_1, description, image_src, insta_link }) => {
             <h2 className="text-2xl font-jersey text-gray-900 mb-2">{text_box_1}</h2>
             <p className="text-gray-600 text-sm mb-4">{description_box}</p>
             <div className="flex justify-between items-center">
-              <div className="flex justify-start space-x-3">
-                <a href={insta_link_box}>
-                  <Instagram className="w-6 h-6 text-pink-500 cursor-pointer hover:text-pink-700 transition" />
-                </a>
-                <Instagram className="w-6 h-6 text-pink-500 cursor-pointer hover:text-pink-700 transition" />
-                <Instagram className="w-6 h-6 text-pink-500 cursor-pointer hover:text-pink-700 transition" />
-                <Instagram className="w-6 h-6 text-pink-500 cursor-pointer hover:text-pink-700 transition" />
-              </div>
               <div className="w-6 h-6">
                 {/* Additional content can be added here */}
               </div>
