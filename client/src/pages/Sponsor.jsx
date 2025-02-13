@@ -31,8 +31,8 @@ const SponsorsPage = () => {
 
       <div className="grid grid-cols-4 gap-4 px-4 py-8 mt-16">
         {sponsors.map((sponsor) => (
-          <div key={sponsor.id} className="flex flex-col items-center mt-6">
-            <div className="w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center p-2">
+          <div key={sponsor.id} className="flex flex-col items-center mt-6 flex-wrap ">
+            <div className="w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center p-2 flex-wrap overflow-hidden">
               <img
                 src={sponsor.image}
                 alt={sponsor.name}

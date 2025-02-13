@@ -17,7 +17,7 @@ const Cards = ({ pinkPrimary, member_name, designation, image_src, insta_link, l
         {/* Main card */}
         <div className={`w-[260px] h-[380px] ${mainColor} border-2 overflow-hidden transform transition-all duration-300 ease-in-out group-hover:-translate-x-2 group-hover:-translate-y-2 relative`}>
           {/* Image Section */}
-          <div className="flex justify-center align-center h-[200px] p-2 w-full">
+          <div className="flex justify-center align-center h-[250px] p-2 w-full">
             <div className="w-[250px] h-full">
               <img
                 src={image_src}
@@ -29,7 +29,7 @@ const Cards = ({ pinkPrimary, member_name, designation, image_src, insta_link, l
           
           {/* Content Section */}
           <div className="p-4 text-left">
-            <h2 className="text-2xl font-jersey text-gray-900 mb-2">{member_name}</h2>
+            <h2 className="text-2xl font-jersey text-gray-900 ">{member_name}</h2>
             <p className="text-gray-600 text-sm mb-4">{designation}</p>
             <div className="flex justify-between items-center">
               <div className="flex justify-start space-x-3">

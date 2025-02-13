@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import React, { useEffect, useState } from 'react';
+import group74 from "../assets/images/TeamPage/Group 74.png";
 
 const supabase = createClient(
     import.meta.env.VITE_SUPABASE_URL,
@@ -119,6 +120,13 @@ const DepartmentEvents = () => {
                         )
                     ))}
                 </div>
+            </div>
+            <div className="flex justify-center mt-[-10%]">
+                <img
+                    src={group74}
+                    alt="Above Footer Image"
+                    className="w-full h-full object-cover mb-[-7%]"
+                />
             </div>
         </div>
     );

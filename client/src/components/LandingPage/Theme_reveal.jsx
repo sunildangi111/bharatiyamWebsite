@@ -1,5 +1,5 @@
 import React from "react";
-import theme_reveal from "../../assets/landing_page/theme_reveal.png";
+import theme_reveal from "../../assets/landing_page/theme.png";
 
 function Theme_reveal() {
   return (

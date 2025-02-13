@@ -9,13 +9,7 @@ import anupam_sharma from '../../assets/team/anupam_sharma_cse.jpg'
 import NimishMittal from '../../assets/team/NimishMittal_IT.jpg'
 
   const data = [
-    {
-      image_src: Ajay_patidar,
-      member_name: "Ajay Patidar",
-      designation: "Team manager",
-      insta_link: "https://www.instagram.com/ajay_.patidar/",
-      linkedin_link: "https://www.linkedin.com/in/ajay-patidarit/",
-    },
+    
     {
       image_src: anupam_sharma,
       member_name: "Anupam Sharma",
@@ -30,6 +24,13 @@ import NimishMittal from '../../assets/team/NimishMittal_IT.jpg'
       designation: "CO-HEAD",
       insta_link: "https://www.instagram.com/dev.nimishmittal/",
       linkedin_link: "https://www.linkedin.com/in/nimishmittaldev/",
+    },
+    {
+      image_src: Ajay_patidar,
+      member_name: "Ajay Patidar",
+      designation: "Team manager",
+      insta_link: "https://www.instagram.com/ajay_.patidar/",
+      linkedin_link: "https://www.linkedin.com/in/ajay-patidarit/",
     },
   ];
 

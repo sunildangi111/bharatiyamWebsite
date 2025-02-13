@@ -28,13 +28,7 @@ const Team = () => {
   };
 
   const data = [
-    {
-      image_src: Ajay_patidar,
-      member_name: "Ajay Patidar",
-      designation: "Team manager",
-      insta_link: "https://www.instagram.com/ajay_.patidar/",
-      linkedin_link: "https://www.linkedin.com/in/ajay-patidarit/",
-    },
+
     {
       image_src: anupam_sharma,
       member_name: "Anupam Sharma",
@@ -50,6 +44,13 @@ const Team = () => {
       insta_link: "https://www.instagram.com/dev.nimishmittal/",
       linkedin_link: "https://www.linkedin.com/in/nimishmittaldev/",
     },
+    {
+      image_src: Ajay_patidar,
+      member_name: "Ajay Patidar",
+      designation: "Team manager",
+      insta_link: "https://www.instagram.com/ajay_.patidar/",
+      linkedin_link: "https://www.linkedin.com/in/ajay-patidarit/",
+    },
   ];
 
 
@@ -63,17 +64,9 @@ const Team = () => {
         backgroundPosition: "center",
       }}
     >
+
       <div className="flex p-16 items-center flex-col w-full">
-        <div className="w-80 h-50 mb-16">
-          <img src={group121} alt="" className="h-full w-full object-cover" />
-        </div>
-        <div className="flex flex-wrap justify-evenly w-full">
-          <Link to="/Register">
-            <Event_Cards />
-          </Link>
-          <Event_Cards />
-        </div>
-        <div className="w-80 h-50 mb-10 mt-32">
+      <div className="w-80 h-50 mb-10 mt-20">
           <img
             src={Group120}
             alt="team leads"
@@ -99,6 +92,18 @@ const Team = () => {
               />
             </motion.div>
           ))}
+        </div>
+
+
+        
+        <div className="w-80 h-50 mb-16 mt-20">
+          <img src={group121} alt="" className="h-full w-full object-cover" />
+        </div>
+        <div className="flex flex-wrap justify-evenly w-full">
+          <Link to="/Register">
+            <Event_Cards />
+          </Link>
+          <Event_Cards />
         </div>
       </div>
 
