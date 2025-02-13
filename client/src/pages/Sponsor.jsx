@@ -20,13 +20,13 @@ const SponsorsPage = () => {
     <div
       className="relative min-h-screen bg-cover"
       style={{
-        backgroundImage: "url('images/Sponsorbg.png')",
+        backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/Sponsorbg.png')",
         backgroundSize: "100% 100%",
         backgroundRepeat: "no-repeat",
       }}
     >
       <div className="text-center pt-8 pt-20">
-        <h1 className="text-4xl font-jersey-25 font-bold text-white uppercase">Sponsors</h1>
+        <h1 className="text-4xl font-jersey-25 font-bold text-white uppercase mt-16">Sponsors</h1>
       </div>
 
       <div className="grid grid-cols-4 gap-4 px-4 py-8 mt-16">
