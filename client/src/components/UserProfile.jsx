@@ -5,8 +5,8 @@ import { useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
 import loading_indicator from "../assets/animation/loading-indicator.json";
 import bg from "../assets/images/UserProfile/bg.png";
-import { Download } from "lucide-react";
 import Loading from "./Loading";
+import { Download, Camera } from "lucide-react";
 
 const User_profile = () => {
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ const User_profile = () => {
   const [imageUploadLoading, setImageUploadLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  // Add this after other async functions
+  // Fetch user tickets
   const fetchUserTickets = async () => {
     try {
       const { data: tickets, error } = await supabase
@@ -44,6 +44,7 @@ const User_profile = () => {
     }
   };
 
+  // Fetch profile data
   const fetchProfileData = async () => {
     try {
       const { data, error } = await supabase
@@ -216,346 +217,281 @@ const User_profile = () => {
     );
 
   if (error) {
-    return <div className="text-center p-4 text-red-600">Error: {error}</div>;
+    return (
+      <div className="text-center p-4 text-red-600 font-jersey-25">
+        Error: {error}
+      </div>
+    );
   }
 
   return (
-    <div
-      className="min-h-screen bg-cover bg-fixed overflow-y-auto bg-center flex flex-col"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
-      <div className="w-full flex items-center justify-center mt-4">
-        <h1 className="text-6xl font-jersey-25 text-white mb-10">
-          User Profile
-        </h1>
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img src={bg} alt="Background" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/60"></div>
       </div>
 
-      {!isEditing ? (
-        <div className="flex flex-col items-center justify-center w-full p-4">
-          <div className="flex items-center justify-center">
-            <div className="w-52 h-52 rounded-full mb-6 bg-gradient-to-t from-pink-200 to-pink-200 border-4 border-pink-500 flex items-center justify-center">
-              <img
-                src={profileData.photo_url || ""}
-                alt=""
-                className="rounded-full object-cover w-full h-full"
-              />
-            </div>
-          </div>
+      {/* Content */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 py-8 w-full">
+        <h1 className="text-6xl font-jersey-25 text-white text-center mb-12 mt-20 py-10">
+          User Profile
+        </h1>
 
-          <div className="flex flex-row items-start p-5 justify-between w-full">
-            <div className="flex flex-col w-1/2">
-              <div className="w-full mb-4">
-                <label
-                  htmlFor="username"
-                  className="block text-white font-medium font-jersey text-xl md:text-2xl mb-2"
-                >
-                  Username
-                </label>
-                <input
-                  disabled
-                  value={profileData.profile_id}
-                  type="text"
-                  id="fullName"
-                  className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
+        {!isEditing ? (
+          <div className="rounded-lg p-8">
+            <div className="flex flex-col items-center mb-8">
+              <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-pink-500 mb-4">
+                <img
+                  src={profileData.photo_url || ""}
+                  alt="Profile"
+                  className="w-full h-full object-cover"
                 />
               </div>
-
-              <div className="w-full mb-4">
-                <label
-                  htmlFor="fullName"
-                  className="block text-white font-medium font-jersey text-xl md:text-2xl mb-2"
-                >
-                  Full Name
-                </label>
-                <input
-                  disabled
-                  value={profileData.full_name}
-                  type="text"
-                  id="fullName"
-                  className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
-                />
-              </div>
-
-              <div className="w-full mb-4">
-                <label
-                  htmlFor="phone"
-                  className="block text-white font-medium font-jersey text-xl md:text-2xl mb-2"
-                >
-                  Phone
-                </label>
-                <input
-                  disabled
-                  value={profileData.phone_number}
-                  type="text"
-                  id="phone"
-                  className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
-                />
-              </div>
-
-              <div className="w-full mb-4">
-                <label
-                  htmlFor="collegeName"
-                  className="block text-white font-medium font-jersey text-xl md:text-2xl mb-2"
-                >
-                  College Name
-                </label>
-                <input
-                  disabled
-                  type="text"
-                  id="collegeName"
-                  value={profileData.college_name}
-                  className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
-                />
-              </div>
+              <h2 className="text-2xl font-jersey-25 text-white">
+                {profileData.profile_id}
+              </h2>
             </div>
 
-            <div className="flex flex-col items-center justify-center w-1/2">
-              <label
-                htmlFor="tickets"
-                className="block text-white font-bold font-jersey text-xl md:text-2xl mb-2"
-              >
-                Tickets
-              </label>
-              <div className="w-full p-2 bg-pink-300 border-4 overflow-y-auto border-pink-500 flex items-center justify-center">
-                <div className="w-full max-h-96 overflow-y-auto">
-                  {userTickets.length === 0 ? (
-                    <p className="text-gray-500 text-center font-jersey text-xl">
-                      No tickets purchased yet
-                    </p>
-                  ) : (
-                    userTickets.map((ticket, index) => (
-                      <div
-                        key={index}
-                        className="mb-4 p-4 bg-white rounded-lg shadow flex justify-between items-center"
-                      >
-                        <span className="font-jersey text-lg">
-                          {ticket.ticket_name}
-                        </span>
-                        <a
-                          href={ticket.ticket_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600 transition-colors"
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-pink-300/10 rounded-lg p-6">
+                  <div className="space-y-4">
+                    <div className="mb-4">
+                      <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                        Full Name
+                      </label>
+                      <input
+                        disabled
+                        value={profileData.full_name}
+                        className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                      />
+                    </div>
+                    <div className="mb-4">
+                      <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                        Phone
+                      </label>
+                      <input
+                        disabled
+                        value={profileData.phone_number}
+                        className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                      />
+                    </div>
+                    <div className="mb-4">
+                      <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                        College Name
+                      </label>
+                      <input
+                        disabled
+                        value={profileData.college_name}
+                        className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                <div className="bg-pink-300/10 rounded-lg p-6">
+                  <h3 className="text-2xl font-jersey-25 text-white mb-4">
+                    Your Tickets
+                  </h3>
+                  <div className="max-h-96 overflow-y-auto space-y-4">
+                    {userTickets.length === 0 ? (
+                      <p className="text-gray-300 text-center font-jersey-25 text-xl">
+                        No tickets purchased yet
+                      </p>
+                    ) : (
+                      userTickets.map((ticket, index) => (
+                        <div
+                          key={index}
+                          className="bg-white rounded-lg p-4 flex justify-between items-center"
                         >
-                          <Download className="w-4 h-4 mr-2" />
-                          Download
-                        </a>
-                      </div>
-                    ))
-                  )}
+                          <span className="font-jersey-25 text-lg">
+                            {ticket.ticket_name}
+                          </span>
+                          <a
+                            href={ticket.ticket_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600 transition-colors"
+                          >
+                            <Download className="w-4 h-4 mr-2" />
+                            Download
+                          </a>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="flex flex-col items-start p-5 justify-between w-full">
-            {profileData.bio && (
-              <div className="w-full mb-4">
-                <div className="">
-                  <label
-                    htmlFor="bio"
-                    className="block text-white font-bold font-jersey text-2xl md:text-4xl mb-2"
-                  >
-                    BIO
-                  </label>
-                </div>
+            <div className="mt-8">
+              <div className="mb-4">
+                <label className="block text-white font-bold font-jersey-25 text-2xl mb-2">
+                  Bio
+                </label>
                 <input
+                  disabled
                   value={profileData.bio}
-                  type="text"
-                  id="bio"
-                  className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
+                  className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
                 />
               </div>
-            )}
 
-            <div className="w-full mb-4">
-              <div className="">
-                <label
-                  htmlFor="address"
-                  className="block text-white font-bold font-jersey text-2xl md:text-4xl mb-2"
-                >
+              <div className="mb-4">
+                <label className="block text-white font-bold font-jersey-25 text-2xl mb-2">
                   Address
                 </label>
+                <input
+                  disabled
+                  value={profileData.address}
+                  className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                />
               </div>
-              <input
-                value={profileData.address}
-                type="text"
-                id="address"
-                className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
-              />
             </div>
 
-            <div className="flex justify-center align-middle w-full mt-5">
+            <div className="flex justify-center gap-4 mt-8">
               <button
                 onClick={() => setIsEditing(true)}
-                className="w-36 text-xl md:text-2xl font-jersey bg-white border-2 border-pink-500 hover:bg-pink-500 hover:border-white hover:ease-in-out hover:text-white hover:duration-300"
+                className="px-6 py-3 bg-white text-pink-500 font-jersey-25 text-xl rounded hover:bg-pink-500 hover:text-white transition-colors"
               >
                 Update Profile
               </button>
-            </div>
-
-            <div className="flex justify-center align-middle w-full mt-5">
               <button
                 onClick={() => navigate("/")}
-                className="w-56 text-xl md:text-2xl font-jersey bg-white border-2 border-pink-500 hover:bg-pink-500 hover:border-white hover:ease-in-out hover:text-white hover:duration-300"
+                className="px-6 py-3 bg-white text-pink-500 font-jersey-25 text-xl rounded hover:bg-pink-500 hover:text-white transition-colors"
               >
                 View Dashboard
               </button>
             </div>
           </div>
-        </div>
-      ) : (
-        <div>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-4">
-              <div className="flex flex-col items-center">
+        ) : (
+          <div className="rounded-lg p-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="flex flex-col items-center mb-8">
                 {imageUploadLoading ? (
-                  <div className="w-32 h-32 flex items-center justify-center">
+                  <div className="w-48 h-48 flex items-center justify-center">
                     <Lottie
                       animationData={loading_indicator}
                       loop={true}
-                      style={{ width: 50, height: 50 }}
+                      style={{ width: 70, height: 70 }}
                     />
                   </div>
                 ) : (
-                  <img
-                    src={
-                      profileData.photo_url || "https://via.placeholder.com/150"
-                    }
-                    alt="Profile"
-                    className="w-32 h-32 rounded-full object-cover border-4 border-gray-200 mb-4"
-                  />
+                  <div className="relative inline-block">
+                    <img
+                      src={
+                        profileData.photo_url ||
+                        "https://via.placeholder.com/150"
+                      }
+                      alt="Profile"
+                      className="w-48 h-48 rounded-full object-cover border-4 border-pink-500"
+                    />
+                    {/* Camera button positioned inside the image */}
+                    <label className="absolute bottom-3 right-3 w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center cursor-pointer hover:bg-pink-600 transition-colors shadow-lg">
+                      <Camera className="w-5 h-5 text-white" />
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
                 )}
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                  className="block w-full max-w-xs text-sm text-gray-500
-                                    file:mr-4 file:py-2 file:px-4
-                                    file:rounded-full file:border-0
-                                    file:text-sm file:font-semibold
-                                    file:bg-blue-50 file:text-blue-700
-                                    hover:file:bg-blue-100"
-                />
-                {message && <p className="text-sm text-gray-600">{message}</p>}
+                {message && (
+                  <p className="mt-2 text-sm text-white font-jersey-25">
+                    {message}
+                  </p>
+                )}
               </div>
-            </div>
 
-            <div className="flex flex-row items-start p-5 justify-between w-full">
-              <div className="flex flex-col w-1/2">
-                <div className="w-full mb-4">
-                  <label
-                    htmlFor="fullName"
-                    className="block text-white font-medium font-jersey text-xl md:text-2xl mb-2"
-                  >
-                    Full Name
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <div className="mb-4">
+                    <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                      Full Name
+                    </label>
+                    <input
+                      name="full_name"
+                      value={formData.full_name}
+                      onChange={handleInputChange}
+                      className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                    />
+                  </div>
+                  <div className="mb-4">
+                    <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                      Phone
+                    </label>
+                    <input
+                      name="phone_number"
+                      value={formData.phone_number}
+                      onChange={handleInputChange}
+                      maxLength={12}
+                      className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                    />
+                  </div>
+                  <div className="mb-4">
+                    <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                      College Name
+                    </label>
+                    <input
+                      name="college_name"
+                      value={formData.college_name}
+                      onChange={handleInputChange}
+                      className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="mb-4">
+                  <label className="block text-white font-bold font-jersey-25 text-2xl mb-2">
+                    Bio
                   </label>
                   <input
-                    name="full_name"
-                    value={formData.full_name}
+                    name="bio"
+                    value={formData.bio}
                     onChange={handleInputChange}
-                    type="text"
-                    id="fullName"
-                    className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
+                    className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
                   />
                 </div>
 
-                <div className="w-full mb-4">
-                  <label
-                    htmlFor="phone"
-                    className="block text-white font-medium font-jersey text-xl md:text-2xl mb-2"
-                  >
-                    Phone
-                  </label>
-                  <input
-                    name="phone_number"
-                    value={formData.phone_number}
-                    onChange={handleInputChange}
-                    type="text"
-                    id="phone"
-                    className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
-                  />
-                </div>
-
-                <div className="w-full mb-4">
-                  <label
-                    htmlFor="collegeName"
-                    className="block text-white font-medium font-jersey text-xl md:text-2xl mb-2"
-                  >
-                    College Name
-                  </label>
-                  <input
-                    name="college_name"
-                    value={formData.college_name}
-                    onChange={handleInputChange}
-                    type="text"
-                    id="collegeName"
-                    className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-start p-5 justify-between w-full">
-              <div className="w-full mb-4">
-                <div className="">
-                  <label
-                    htmlFor="bio"
-                    className="block text-white font-bold font-jersey text-2xl md:text-4xl mb-2"
-                  >
-                    BIO
-                  </label>
-                </div>
-                <input
-                  name="bio"
-                  value={formData.bio}
-                  onChange={handleInputChange}
-                  type="text"
-                  id="bio"
-                  className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
-                />
-              </div>
-
-              <div className="w-full mb-4">
-                <div className="">
-                  <label
-                    htmlFor="address"
-                    className="block text-white font-bold font-jersey text-2xl md:text-4xl mb-2"
-                  >
+                <div className="mb-4">
+                  <label className="block text-white font-bold font-jersey-25 text-2xl mb-2">
                     Address
                   </label>
+                  <input
+                    name="address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                    className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                  />
                 </div>
-                <input
-                  name="address"
-                  value={formData.address}
-                  onChange={handleInputChange}
-                  type="text"
-                  id="address"
-                  className="w-full p-3 bg-pink-300 border-4 text-gray-500 border-pink-500 text-lg md:text-2xl font-jersey focus:outline-none focus:ring-2 hover:ring-blue-300 hover:ring-2 focus:ring-blue-500 transition font-bold"
-                />
               </div>
 
-              <div className="flex space-x-4">
+              <div className="flex justify-center gap-4">
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="w-36 text-xl md:text-2xl font-jersey bg-white border-2 border-pink-500 hover:bg-pink-500 hover:border-white hover:ease-in-out hover:text-white hover:duration-300"
+                  className="px-6 py-3 bg-gray-500 text-white font-jersey-25 text-xl rounded hover:bg-gray-600 transition-colors"
                 >
                   Cancel
                 </button>
-
                 <button
                   type="submit"
                   disabled={updateLoading}
-                  className="w-36 text-xl md:text-2xl font-jersey bg-white border-2 border-pink-500 hover:bg-pink-500 hover:border-white hover:ease-in-out hover:text-white hover:duration-300"
+                  className="px-6 py-3 bg-pink-500 text-white font-jersey-25 text-xl rounded hover:bg-pink-600 transition-colors"
                 >
                   {updateLoading ? "Saving..." : "Save Changes"}
                 </button>
               </div>
-            </div>
-          </form>
-        </div>
-      )}
+            </form>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
