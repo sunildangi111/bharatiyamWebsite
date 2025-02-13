@@ -23,14 +23,11 @@ const WordFromPrincipal = () => {
           </h2>
 
           <p className="text-black mb-6">
-            Lorem ipsum dolor sit amet consectetur. Pellentesque ridiculus felis
-            facilisis nisl viverra cursus lobortis. Vel pellentesque sit non
-            egestas lobortis. Fermentum leo faucibus fringilla nulla enim
-            viverra. Euismod vulputate lectus sagittis felis tellus vehicula mi.
-            Phasellus lectus mauris nibh donec venenatis amet diam pellentesque.
-            At et amet pharetra amet cursus eu. Quam sed diam semper gravida sed
-            enim imperdiet gravida. Etiam ullamcorper phasellus dolor est in
-            elementum gravida id.
+            "Education is not just about acquiring knowledge; it’s about building character, fostering creativity, and shaping the future."
+            At Bhartiyam, we strive to create an environment where students grow academically, socially, and emotionally. Our aim is to nurture young minds into confident individuals who contribute positively to society. We believe that events like Bhartiyam foster teamwork, leadership, and creativity among students.
+            Let this celebration be a reminder that learning can be fun, and growth happens beyond the classrooms.
+
+            Wishing everyone an exciting and successful Bhartiyam!
           </p>
 
           <div className="text-right">
@@ -44,6 +41,7 @@ const WordFromPrincipal = () => {
       {/* Word From Vice Principal 1 */}
 
       <div className="flex flex-col md:flex-row gap-0">
+        
 
         {/* Message Container */}
         <div className="w-full md:w-2/3 bg-[#03c0ff] rounded-2xl p-6">
@@ -52,14 +50,11 @@ const WordFromPrincipal = () => {
           </h2>
 
           <p className="text-black mb-6">
-            Lorem ipsum dolor sit amet consectetur. Pellentesque ridiculus felis
-            facilisis nisl viverra cursus lobortis. Vel pellentesque sit non
-            egestas lobortis. Fermentum leo faucibus fringilla nulla enim
-            viverra. Euismod vulputate lectus sagittis felis tellus vehicula mi.
-            Phasellus lectus mauris nibh donec venenatis amet diam pellentesque.
-            At et amet pharetra amet cursus eu. Quam sed diam semper gravida sed
-            enim imperdiet gravida. Etiam ullamcorper phasellus dolor est in
-            elementum gravida id.
+            "Every step you take today builds the path to your future."
+            Bhartiyam is not just an event; it is a vibrant celebration of talent, unity, and culture. It provides a platform for students to express themselves, explore their creativity, and learn valuable life skills. I encourage each one of you to participate wholeheartedly and make the most of this opportunity.
+            Together, let’s create memories that will last a lifetime.
+
+            Best wishes to all participants!
           </p>
 
           <div className="text-right">
@@ -71,9 +66,9 @@ const WordFromPrincipal = () => {
 
         {/* Principal's Photo Container */}
         <div className="w-full md:w-1/3 bg-gray-200 rounded-xl overflow-hidden">
-          <div className="aspect-[4/3]">
+          <div className="aspect-[3/4]">
             <img
-              src="/api/placeholder/400/300"
+              src="/images/viceprincipal/vice.png"
               alt="Principal placeholder"
               className="w-full h-full object-cover"
             />
@@ -81,9 +76,9 @@ const WordFromPrincipal = () => {
         </div>
       </div>
 
-    {/* Word from Vice Principal 2 */}
+      {/* Word from Vice Principal 2 */}
 
-    <div className="flex flex-col md:flex-row gap-0">
+      <div className="flex flex-col md:flex-row gap-0">
         {/* Principal's Photo Container */}
         <div className="w-full md:w-1/3 bg-gray-200 rounded-2xl overflow-hidden">
           <div className="h-full w-full">
@@ -102,14 +97,11 @@ const WordFromPrincipal = () => {
           </h2>
 
           <p className="text-black mb-6">
-            Lorem ipsum dolor sit amet consectetur. Pellentesque ridiculus felis
-            facilisis nisl viverra cursus lobortis. Vel pellentesque sit non
-            egestas lobortis. Fermentum leo faucibus fringilla nulla enim
-            viverra. Euismod vulputate lectus sagittis felis tellus vehicula mi.
-            Phasellus lectus mauris nibh donec venenatis amet diam pellentesque.
-            At et amet pharetra amet cursus eu. Quam sed diam semper gravida sed
-            enim imperdiet gravida. Etiam ullamcorper phasellus dolor est in
-            elementum gravida id.
+            "Great achievements are the result of passion, hard work, and teamwork."
+            Bhartiyam is a celebration of diversity, talent, and the spirit of togetherness. It is an opportunity for our students to step out of their comfort zones, showcase their creativity, and build lifelong memories.
+            I encourage every student to actively participate, support one another, and experience the joy of working as a team. Let this event inspire you to dream big and strive for excellence in every aspect of life.
+
+            Wishing you all an unforgettable Bhartiyam!
           </p>
 
           <div className="text-right">

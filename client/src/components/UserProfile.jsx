@@ -4,10 +4,13 @@ import { supabase } from "../supabase/supabaseClient";
 import { useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
 import loading_indicator from "../assets/animation/loading-indicator.json";
-import bg from "../assets/bg.png";
+import bg from "../assets/images/UserProfile/bg.png";
+import { Download } from "lucide-react";
+import Loading from "./Loading";
 
 const User_profile = () => {
   const navigate = useNavigate();
+  const [userTickets, setUserTickets] = useState([]);
   const [profileData, setProfileData] = useState({
     full_name: "",
     bio: "",
@@ -25,6 +28,21 @@ const User_profile = () => {
   const user = useSelector((state) => state.userAuth.user);
   const [imageUploadLoading, setImageUploadLoading] = useState(false);
   const [message, setMessage] = useState("");
+
+  // Add this after other async functions
+  const fetchUserTickets = async () => {
+    try {
+      const { data: tickets, error } = await supabase
+        .from("tickets")
+        .select("*")
+        .eq("email", user.email);
+
+      if (error) throw error;
+      setUserTickets(tickets || []);
+    } catch (error) {
+      console.error("Error fetching tickets:", error);
+    }
+  };
 
   const fetchProfileData = async () => {
     try {
@@ -57,6 +75,7 @@ const User_profile = () => {
   useEffect(() => {
     if (user) {
       fetchProfileData();
+      fetchUserTickets();
     }
   }, [user]);
 
@@ -83,10 +102,10 @@ const User_profile = () => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
-        ...prev,
-        [name]: value,
+      ...prev,
+      [name]: value,
     }));
-};
+  };
 
   const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
 
@@ -189,17 +208,12 @@ const User_profile = () => {
     }
   };
 
-  if (loading) {
+  if (loading)
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <Lottie
-          animationData={loading_indicator}
-          loop={true}
-          style={{ width: 200, height: 200 }}
-        />
+      <div className="min-h-screen flex items-center justify-center bg-[#0f0f17]">
+        <Loading />
       </div>
     );
-  }
 
   if (error) {
     return <div className="text-center p-4 text-red-600">Error: {error}</div>;
@@ -211,7 +225,9 @@ const User_profile = () => {
       style={{ backgroundImage: `url(${bg})` }}
     >
       <div className="w-full flex items-center justify-center mt-4">
-        <h1 className="text-6xl font-jersey-25 text-white mt-20">User Profile</h1>
+        <h1 className="text-6xl font-jersey-25 text-white mb-10">
+          User Profile
+        </h1>
       </div>
 
       {!isEditing ? (
@@ -228,7 +244,7 @@ const User_profile = () => {
 
           <div className="flex flex-row items-start p-5 justify-between w-full">
             <div className="flex flex-col w-1/2">
-            <div className="w-full mb-4">
+              <div className="w-full mb-4">
                 <label
                   htmlFor="username"
                   className="block text-white font-medium font-jersey text-xl md:text-2xl mb-2"
@@ -301,7 +317,33 @@ const User_profile = () => {
                 Tickets
               </label>
               <div className="w-full p-2 bg-pink-300 border-4 overflow-y-auto border-pink-500 flex items-center justify-center">
-                {/* <Tickets /> */}
+                <div className="w-full max-h-96 overflow-y-auto">
+                  {userTickets.length === 0 ? (
+                    <p className="text-gray-500 text-center font-jersey text-xl">
+                      No tickets purchased yet
+                    </p>
+                  ) : (
+                    userTickets.map((ticket, index) => (
+                      <div
+                        key={index}
+                        className="mb-4 p-4 bg-white rounded-lg shadow flex justify-between items-center"
+                      >
+                        <span className="font-jersey text-lg">
+                          {ticket.ticket_name}
+                        </span>
+                        <a
+                          href={ticket.ticket_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600 transition-colors"
+                        >
+                          <Download className="w-4 h-4 mr-2" />
+                          Download
+                        </a>
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
             </div>
           </div>

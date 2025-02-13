@@ -1,11 +1,11 @@
 import React from "react";
-import theme_reveal from "../../assets/landing_page/theme_reveal.png";
+import theme_reveal from "../../assets/landing_page/theme.png";
 
 function Theme_reveal() {
   return (
     <div
       className="w-full text-white relative flex justify-center items-center 
-                    py-8 sm:py-12 md:py-16 lg:py-20 px-4 sm:px-6 md:px-8 mb-15"
+                    py-8 sm:py-12 md:py-16 lg:py-40 px-4 sm:px-6 md:px-8 mb-15"
     >
       <img
         src={theme_reveal}

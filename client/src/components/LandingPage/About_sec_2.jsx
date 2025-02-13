@@ -9,7 +9,7 @@ const About = () => {
           {/* Left Text Box */}
           <div className="w-full lg:w-1/2 bg-[#03ffff] rounded-2xl sm:rounded-3xl p-7 order-2 lg:order-1">
             <div className="text-black">
-              <p className="text-xs sm:text-sm md:text-sm tracking-tighter sm:tracking-normal leading-relaxed">
+              <p className="text-xs py-2 sm:text-sm md:text-sm tracking-tighter sm:tracking-tighter leading-relaxed">
                 Bharati Vidyapeeth (Deemed to be University) College of Engineering, Pune [BV(DU)COE, Pune]
                 established in 1983, is a constituent unit of Bharati Vidyapeeth (Deemed to be University),
                 Pune which is accredited to Grade A+ by NAAC in 2017 in its third cycle of accreditation.
@@ -35,8 +35,8 @@ const About = () => {
           </div>
 
           {/* Right Image Box */}
-          <div className="w-full lg:w-1/2 bg-[#ff4ac0] rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 order-1 lg:order-2 mb-4 lg:mb-0">
-            <h1 className="font-jersey-25 tracking-wide text-4xl sm:text-5xl lg:text-6xl mb-4 lg:mb-6 text-black">
+          <div className="w-full lg:w-1/2 bg-[#ff4ac0] rounded-2xl sm:rounded-3xl p-7 order-2 lg:order-1">
+            <h1 className="font-jersey-25 tracking-wide text-3xl sm:text-5xl lg:text-6xl mb-4 lg:mb-6 text-black">
               About bvucoep
             </h1>
             <div className="overflow-hidden bg-black p-4 sm:p-8 md:p-10 lg:p-20">

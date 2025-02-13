@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from "react-redux";
+import Loading from '../Loading';
 
 const supabase = createClient(
     import.meta.env.VITE_SUPABASE_URL,
@@ -38,7 +39,7 @@ const CommunityProfiles = () => {
 
     if (!user) return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-[#0d0c1d] via-[#3c3b60] to-[#170e34]">
-            <div className="text-pink-500 p-8 bg-[#1a1a2e] rounded-lg shadow-2xl text-center border border-pink-600">
+            <div className="text-pink-500 p-8 bg-[#1a1a2e] rounded-lg shadow-2xl text-center border border-pink-600 ">
                 <h2 className="text-3xl font-bold mb-4 text-neon-pink drop-shadow-glow">Please log in to see community profiles</h2>
                 <a href="/login" className="text-cyan-300 hover:text-cyan-200 underline text-lg">
                     Go to Login
@@ -49,7 +50,7 @@ const CommunityProfiles = () => {
 
     if (loading) return (
         <div className="min-h-screen flex items-center justify-center bg-[#0f0f17]">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-neon-blue"></div>
+            <Loading />
         </div>
     );
 
@@ -62,8 +63,8 @@ const CommunityProfiles = () => {
     );
 
     return (
-        <div className="min-h-screen bg-gradient-to-r from-[#0d0c1d] via-[#3c3b60] to-[#170e34] py-12 px-6 md:px-12">
-            <div className="max-w-7xl mx-auto">
+        <div className="min-h-screen bg-gradient-to-r from-[#0d0c1d] via-[#3c3b60] to-[#170e34] py-12 px-6 md:px-12 ">
+            <div className="max-w-7xl mx-auto mt-10">
                 {/* Title */}
                 <h1 className="text-5xl text-white font-bold text-center mb-12 text-neon-pink drop-shadow-glow">
                     Our Users...

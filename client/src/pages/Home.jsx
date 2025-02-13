@@ -14,6 +14,7 @@ import NewSponsors from "../components/LandingPage/NewSponsors";
 import PastSponsors from "../components/LandingPage/PastSponsors";
 import TeamPage from "../components/LandingPage/TeamPage";
 import ContactPage from "../components/LandingPage/ContactPage";
+import group74 from "../assets/images/TeamPage/Group 74.png";
 const Home = () => {
   const handleNavClick = (path) => {
     console.log(`Navigating to ${path}`);
@@ -47,10 +48,10 @@ const Home = () => {
           {/* Astronaut (Right) */}
           <div className="absolute right-0 w-1/3 sm:w-1/4 md:w-1/3 z-10 mt-10 animate-slideInFromRight block 
                         opacity-50 sm:opacity-100 scale-75 sm:scale-100 -mr-6 sm:mr-0">
-            <img 
-              src={astronaut_final} 
-              alt="Astronaut" 
-              className="w-full" 
+            <img
+              src={astronaut_final}
+              alt="Astronaut"
+              className="w-full"
             />
           </div>
         </div>
@@ -94,10 +95,17 @@ const Home = () => {
           <WordFromPrincipal />
           <NewSponsors />
           <PastSponsors />
-          <TeamPage/>
-          <ContactPage/>
+          <TeamPage />
+          <ContactPage />
 
         </div>
+      </div>
+      <div className="flex justify-center mt-[-20%]">
+        <img
+          src={group74}
+          alt="Above Footer Image"
+          className="w-full h-full object-cover mb-[-2%]"
+        />
       </div>
     </div>
   );
