@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from "react-redux";
+import Loading from '../Loading';
 
 const supabase = createClient(
     import.meta.env.VITE_SUPABASE_URL,
@@ -49,7 +50,7 @@ const CommunityProfiles = () => {
 
     if (loading) return (
         <div className="min-h-screen flex items-center justify-center bg-[#0f0f17]">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-neon-blue"></div>
+            <Loading />
         </div>
     );
 
