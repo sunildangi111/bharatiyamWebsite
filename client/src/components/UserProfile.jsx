@@ -5,9 +5,11 @@ import { useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
 import loading_indicator from "../assets/animation/loading-indicator.json";
 import bg from "../assets/images/UserProfile/bg.png";
+import { Download } from 'lucide-react';
 
 const User_profile = () => {
   const navigate = useNavigate();
+  const [userTickets, setUserTickets] = useState([]);
   const [profileData, setProfileData] = useState({
     full_name: "",
     bio: "",
@@ -25,6 +27,21 @@ const User_profile = () => {
   const user = useSelector((state) => state.userAuth.user);
   const [imageUploadLoading, setImageUploadLoading] = useState(false);
   const [message, setMessage] = useState("");
+
+  // Add this after other async functions
+  const fetchUserTickets = async () => {
+    try {
+      const { data: tickets, error } = await supabase
+        .from('tickets')
+        .select('*')
+        .eq('email', user.email);
+      
+      if (error) throw error;
+      setUserTickets(tickets || []);
+    } catch (error) {
+      console.error('Error fetching tickets:', error);
+    }
+  };
 
   const fetchProfileData = async () => {
     try {
@@ -57,6 +74,7 @@ const User_profile = () => {
   useEffect(() => {
     if (user) {
       fetchProfileData();
+      fetchUserTickets();
     }
   }, [user]);
 
@@ -301,7 +319,26 @@ const User_profile = () => {
                 Tickets
               </label>
               <div className="w-full p-2 bg-pink-300 border-4 overflow-y-auto border-pink-500 flex items-center justify-center">
-                {/* <Tickets /> */}
+              <div className="w-full max-h-96 overflow-y-auto">
+                {userTickets.length === 0 ? (
+                <p className="text-gray-500 text-center font-jersey text-xl">No tickets purchased yet</p>
+                ) : (
+                userTickets.map((ticket, index) => (
+                <div key={index} className="mb-4 p-4 bg-white rounded-lg shadow flex justify-between items-center">
+                <span className="font-jersey text-lg">{ticket.ticket_name}</span>
+                <a 
+                href={ticket.ticket_url} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex items-center bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600 transition-colors"
+                >
+                <Download className="w-4 h-4 mr-2" />
+                Download
+                </a>
+                </div>
+                ))
+                )}
+                </div>
               </div>
             </div>
           </div>

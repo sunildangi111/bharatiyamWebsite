@@ -52,6 +52,7 @@ const Team = () => {
     },
   ];
 
+
   return (
     <div
       className="min-h-screen bg-cover bg-center flex flex-col"
