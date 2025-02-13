@@ -17,6 +17,12 @@ import { AdminDashboard } from './pages/AdminDashboard';
 import Events from './pages/Events';
 import { TimeLine } from './pages/TimeLine';
 import CommunityProfiles from './components/CommunityProfile/Community-profile';
+import Schedule from './pages/Schedule';
+import Team from './pages/Team';
+import About from './pages/About';
+import Sponsor from './pages/Sponsor';
+import Department from './pages/Department';
+import Clubs from './pages/Clubs';
 
 const router = createBrowserRouter([
   {
@@ -34,15 +40,45 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '//community-profile',
+        path: '/community-profile',
         element: (
           <CommunityProfiles />
         ),
       },
       {
-        path: '/timeline',
+        path: '/schedule',
         element: (
-          <TimeLine />
+          <Schedule />
+        ),
+      },
+      {
+        path: '/team',
+        element: (
+          <Team />
+        ),
+      },
+      {
+        path: '/about',
+        element: (
+          <About />
+        ),
+      },
+      {
+        path: '/sponsor',
+        element: (
+          <Sponsor />
+        ),
+      },
+      {
+        path: '/departments',
+        element: (
+          <Department />
+        ),
+      },
+      {
+        path: '/clubs',
+        element: (
+          <Clubs />
         ),
       },
       {

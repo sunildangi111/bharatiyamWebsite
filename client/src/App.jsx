@@ -53,7 +53,7 @@ const App = () => {
 
 
   return (
-    <div className="min-h-screen flex flex-wrap content-between bg-white">
+    <div className="min-h-screen flex flex-wrap content-between">
       <div className="w-full block">
         <Header />
         <main>
