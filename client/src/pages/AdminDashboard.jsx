@@ -1,149 +1,140 @@
-import React, { useEffect, useState } from 'react';
-import { supabase } from '../supabase/supabaseClient';
-import { useNavigate } from 'react-router-dom';
-import { PlusCircle, Loader2, LogOut, Pencil, Trash2 } from 'lucide-react';
+"use client"
+
+import { useEffect, useState } from "react"
+import { supabase } from "../supabase/supabaseClient"
+import { useNavigate } from "react-router-dom"
+import { PlusCircle, Loader2, LogOut, Pencil, Trash2 } from "lucide-react"
 
 export const AdminDashboard = () => {
   const [formData, setFormData] = useState({
-    title: '',
-    date: '',
-    time: '',
-    location: '',
-    events: '',
-    description: '',
-    image_url: '',
-    iframe_url: '',
-    logo_url: '',
-    poster_url: '',
-    dept_or_club: 'Department',
-    dept_or_club_name: '',
-  });
+    title: "",
+    date: "",
+    time: "",
+    location: "",
+    description: "",
+    image_url: "",
+    banner_url: "",
+    iframe_url: "",
+    dept_or_club: "Department",
+    dept_or_club_name: "",
+  })
 
-  const [events, setEvents] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(null);
-  const [editing, setEditing] = useState(null);
-  const [logoFile, setLogoFile] = useState(null);
-  const [posterFile, setPosterFile] = useState(null);
+  const [events, setEvents] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [success, setSuccess] = useState(false)
+  const [error, setError] = useState(null)
+  const [editing, setEditing] = useState(null)
+  const [logoFile, setLogoFile] = useState(null)
+  const [bannerFile, setBannerFile] = useState(null)
 
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   useEffect(() => {
-    const token = localStorage.getItem('authToken');
+    const token = localStorage.getItem("authToken")
     if (!token) {
-      navigate('/admin');
+      navigate("/admin")
     }
 
     const handleBackButton = () => {
-      localStorage.removeItem('authToken');
-      navigate('/admin');
-    };
+      localStorage.removeItem("authToken")
+      navigate("/admin")
+    }
 
-    window.addEventListener('popstate', handleBackButton);
-    return () => window.removeEventListener('popstate', handleBackButton);
-  }, [navigate]);
+    window.addEventListener("popstate", handleBackButton)
+    return () => window.removeEventListener("popstate", handleBackButton)
+  }, [navigate])
 
   const fetchEvents = async () => {
-    const { data, error } = await supabase.from('events1').select('*').order('date', { ascending: true });
+    const { data, error } = await supabase.from("events1").select("*").order("date", { ascending: true })
     if (error) {
-      setError('Error fetching events');
-      console.error(error);
+      setError("Error fetching events")
+      console.error(error)
     } else {
-      setEvents(data);
+      setEvents(data)
     }
-  };
+  }
 
   useEffect(() => {
-    fetchEvents();
-  }, []);
+    fetchEvents()
+  }, [])
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+      [e.target.name]: e.target.value,
+    })
+  }
 
   const handleFileChange = (e) => {
-    if (e.target.name === 'logo') {
-      setLogoFile(e.target.files[0]);
-    } else if (e.target.name === 'poster') {
-      setPosterFile(e.target.files[0]);
+    if (e.target.name === "logo") {
+      setLogoFile(e.target.files[0])
+    } else if (e.target.name === "banner") {
+      setBannerFile(e.target.files[0])
     }
-  };
-
+  }
 
   const uploadFileToStorage = async (file, folder) => {
     if (!file) {
-      console.log(`${ folder } file is missing.`);
-      return null;
+      console.log(`${folder} file is missing.`)
+      return null
     }
 
     try {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${ folder }/${Date.now()}.${fileExt}`;
-      const { data, error } = await supabase.storage
-        .from('event-images')
-        .upload(fileName, file);
+      const fileExt = file.name.split(".").pop()
+      const fileName = `${folder}/${Date.now()}.${fileExt}`
+      const { data, error } = await supabase.storage.from("event-images").upload(fileName, file)
 
       if (error) {
-        console.error('Error uploading file:', error);
-        return null;
+        console.error("Error uploading file:", error)
+        return null
       }
 
-      console.log('File uploaded successfully:', data);
+      console.log("File uploaded successfully:", data)
 
-
-      const { data: publicUrlData, error: urlError } = supabase.storage
-        .from('event-images')
-        .getPublicUrl(fileName);
+      const { data: publicUrlData, error: urlError } = supabase.storage.from("event-images").getPublicUrl(fileName)
 
       if (urlError) {
-        console.error('Error generating public URL:', urlError);
-        return null;
+        console.error("Error generating public URL:", urlError)
+        return null
       }
 
-      const publicURL = publicUrlData.publicUrl;
-      console.log('Generated public URL:', publicURL);
-      return publicURL;
+      const publicURL = publicUrlData.publicUrl
+      console.log("Generated public URL:", publicURL)
+      return publicURL
     } catch (err) {
-      console.error('Unexpected error during file upload:', err);
-      return null;
+      console.error("Unexpected error during file upload:", err)
+      return null
     }
-  };
-
-
+  }
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault()
     if (!formData.title || !formData.date || !formData.location) {
-      setError('Please fill out all required fields');
-      return;
+      setError("Please fill out all required fields")
+      return
     }
 
-    setLoading(true);
-    setError(null);
-    setSuccess(false);
+    setLoading(true)
+    setError(null)
+    setSuccess(false)
 
-
-    let logo_url = formData.logo_url;
-    let poster_url = formData.poster_url;
+    let image_url = formData.image_url
+    let banner_url = formData.banner_url
 
     if (logoFile) {
-      logo_url = await uploadFileToStorage(logoFile, 'logos');
-      console.log('Logo URL:', logo_url);
+      image_url = await uploadFileToStorage(logoFile, "logos")
+      console.log("Logo URL:", image_url)
     }
 
-    if (posterFile) {
-      poster_url = await uploadFileToStorage(posterFile, 'posters');
-      console.log('Poster URL:', poster_url);
+    if (bannerFile) {
+      banner_url = await uploadFileToStorage(bannerFile, "banners")
+      console.log("Banner URL:", banner_url)
     }
 
-    if (!logo_url || !poster_url) {
-      setError('Error uploading logo or poster. Please try again.');
-      setLoading(false);
-      return;
+    if (!image_url || !banner_url) {
+      setError("Error uploading logo or banner. Please try again.")
+      setLoading(false)
+      return
     }
 
     const eventData = {
@@ -151,102 +142,88 @@ export const AdminDashboard = () => {
       date: formData.date,
       time: formData.time,
       location: formData.location,
-      events: formData.dept_or_club,
       description: formData.description,
-      image_url: formData.image_url,
+      image_url,
+      banner_url,
       iframe_url: formData.iframe_url,
-      logo_url,
-      poster_url,
-      department: formData.dept_or_club === 'Department' ? formData.dept_or_club_name : null,
-      club: formData.dept_or_club === 'Club' ? formData.dept_or_club_name : null,
-
-    };
-
+      events: formData.dept_or_club.toLowerCase(),
+      [formData.dept_or_club.toLowerCase()]: formData.dept_or_club_name,
+    }
 
     if (editing) {
-      const { error } = await supabase
-        .from('events1')
-        .update(eventData)
-        .eq('id', editing.id);
+      const { error } = await supabase.from("events1").update(eventData).eq("id", editing.id)
 
       if (error) {
-        setError('Error updating event');
-        console.error(error);
+        setError("Error updating event")
+        console.error(error)
       } else {
-        setSuccess(true);
-        fetchEvents();
-        setEditing(null);
-        resetFormData();
+        setSuccess(true)
+        fetchEvents()
+        setEditing(null)
+        resetFormData()
       }
     } else {
-      const { error } = await supabase
-        .from('events1')
-        .insert([eventData]);
+      const { error } = await supabase.from("events1").insert([eventData])
 
       if (error) {
-        setError('Error creating event');
-        console.error(error);
+        setError("Error creating event")
+        console.error(error)
       } else {
-        setSuccess(true);
-        fetchEvents();
-        resetFormData();
+        setSuccess(true)
+        fetchEvents()
+        resetFormData()
       }
     }
-    setLoading(false);
-  };
+    setLoading(false)
+  }
 
   const resetFormData = () => {
     setFormData({
-      title: '',
-      date: '',
-      time: '',
-      location: '',
-      events: '',
-      description: '',
-      image_url: '',
-      iframe_url: '',
-      logo_url: '',
-      poster_url: '',
-      dept_or_club: 'Department',
-      dept_or_club_name: '',
-    });
-    setLogoFile(null);
-    setPosterFile(null);
-  };
-
+      title: "",
+      date: "",
+      time: "",
+      location: "",
+      description: "",
+      image_url: "",
+      banner_url: "",
+      iframe_url: "",
+      dept_or_club: "Department",
+      dept_or_club_name: "",
+    })
+    setLogoFile(null)
+    setBannerFile(null)
+  }
 
   const handleDelete = async (id) => {
-    const { error } = await supabase.from('events1').delete().eq('id', id);
+    const { error } = await supabase.from("events1").delete().eq("id", id)
     if (error) {
-      setError('Error deleting event');
-      console.error(error);
+      setError("Error deleting event")
+      console.error(error)
     } else {
-      fetchEvents();
+      fetchEvents()
     }
-  };
+  }
 
   const handleEdit = (event) => {
-    setEditing(event);
+    setEditing(event)
     setFormData({
       title: event.title,
       date: event.date,
       time: event.time,
       location: event.location,
-      events: event.dept_or_club,
-      description: event.description || '',
-      image_url: event.image_url || '',
-      iframe_url: event.iframe_url || '',
-      logo_url: event.logo_url || '',
-      poster_url: event.poster_url || '',
-      dept_or_club: event.department ? 'Department' : 'Club',
-      dept_or_club_name: event.department || event.club || '',
-    });
-  };
+      description: event.description || "",
+      image_url: event.image_url || "",
+      banner_url: event.banner_url || "",
+      iframe_url: event.iframe_url || "",
+      dept_or_club: event.events === "dept" ? "Department" : "Club",
+      dept_or_club_name: event.department || event.club || "",
+    })
+  }
 
   const handleLogout = () => {
-    localStorage.removeItem('authToken');
-    navigate('/admin');
-  };
+    localStorage.removeItem("authToken")
+    navigate("/admin")
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -263,27 +240,19 @@ export const AdminDashboard = () => {
         </div>
 
         <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-          <h2 className="text-xl font-semibold mb-6">
-            {editing ? 'Edit Event' : 'Create New Event'}
-          </h2>
+          <h2 className="text-xl font-semibold mb-6">{editing ? "Edit Event" : "Create New Event"}</h2>
 
-          {error && (
-            <div className="mb-4 p-4 bg-red-50 border border-red-200 text-red-600 rounded-md">
-              {error}
-            </div>
-          )}
+          {error && <div className="mb-4 p-4 bg-red-50 border border-red-200 text-red-600 rounded-md">{error}</div>}
 
           {success && (
             <div className="mb-4 p-4 bg-green-50 border border-green-200 text-green-600 rounded-md">
-              Event {editing ? 'updated' : 'created'} successfully!
+              Event {editing ? "updated" : "created"} successfully!
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Event Title *
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Event Title *</label>
               <input
                 type="text"
                 name="title"
@@ -295,9 +264,7 @@ export const AdminDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Event Date *
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Event Date *</label>
               <input
                 type="date"
                 name="date"
@@ -309,9 +276,7 @@ export const AdminDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Event Time *
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Event Time *</label>
               <input
                 type="text"
                 name="time"
@@ -323,9 +288,7 @@ export const AdminDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Location *
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Location *</label>
               <input
                 type="text"
                 name="location"
@@ -337,9 +300,7 @@ export const AdminDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Description
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
               <textarea
                 name="description"
                 value={formData.description}
@@ -349,22 +310,27 @@ export const AdminDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Image URL
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Upload Logo</label>
               <input
-                type="url"
-                name="image_url"
-                value={formData.image_url}
-                onChange={handleChange}
+                type="file"
+                name="logo"
+                onChange={handleFileChange}
                 className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Iframe URL
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Upload Banner</label>
+              <input
+                type="file"
+                name="banner"
+                onChange={handleFileChange}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Iframe Link URL</label>
               <input
                 type="url"
                 name="iframe_url"
@@ -375,25 +341,41 @@ export const AdminDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Select Department or Club *
-              </label>
-              <select
-                name="dept_or_club"
-                value={formData.dept_or_club}
-                onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
-                required
-              >
-                <option value="Department">Department</option>
-                <option value="Club">Club</option>
-              </select>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Department/Club *</label>
+              <div className="flex gap-4">
+                <label className="inline-flex items-center">
+                  <input
+                    type="radio"
+                    name="dept_or_club"
+                    value="Department"
+                    checked={formData.dept_or_club === "Department"}
+                    onChange={(e) => {
+                      handleChange(e)
+                      setFormData((prev) => ({ ...prev, dept_or_club_name: "" }))
+                    }}
+                    className="form-radio"
+                  />
+                  <span className="ml-2">Department</span>
+                </label>
+                <label className="inline-flex items-center">
+                  <input
+                    type="radio"
+                    name="dept_or_club"
+                    value="Club"
+                    checked={formData.dept_or_club === "Club"}
+                    onChange={(e) => {
+                      handleChange(e)
+                      setFormData((prev) => ({ ...prev, dept_or_club_name: "" }))
+                    }}
+                    className="form-radio"
+                  />
+                  <span className="ml-2">Club</span>
+                </label>
+              </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                {formData.dept_or_club} Name *
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{formData.dept_or_club} Name *</label>
               <input
                 type="text"
                 name="dept_or_club_name"
@@ -404,30 +386,6 @@ export const AdminDashboard = () => {
               />
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Logo
-              </label>
-              <input
-                type="file"
-                name="logo"
-                onChange={handleFileChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Poster
-              </label>
-              <input
-                type="file"
-                name="poster"
-                onChange={handleFileChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
-
             <div className="col-span-1 md:col-span-2 flex justify-end">
               <button
                 type="submit"
@@ -435,7 +393,7 @@ export const AdminDashboard = () => {
                 disabled={loading}
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <PlusCircle className="w-5 h-5" />}
-                {editing ? 'Update Event' : 'Create Event'}
+                {editing ? "Update Event" : "Create Event"}
               </button>
             </div>
           </form>
@@ -471,5 +429,5 @@ export const AdminDashboard = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
