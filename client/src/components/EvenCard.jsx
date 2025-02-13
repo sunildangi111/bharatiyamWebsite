@@ -2,14 +2,14 @@ import React from 'react';
 import { Instagram } from 'lucide-react';
 import Bhartiyam_logo from '../assets/landing_page/Bhartiyam_logo.png';
 
-const Cards = ({ pinkPrimary, text_1, description, image_src, insta_link }) => {
+const Cards = ({ pinkPrimary, title, description, img_url, date, location }) => {
   const mainColor = pinkPrimary ? 'bg-pink-300' : 'bg-white';
   const hoverColor = pinkPrimary ? '#FFFFFF' : '#f9a8d4';
 
-  let text_box_1 = text_1 || "About Bharatiyam";
-  let description_box = description || "Event Description";
-  let image_src_box = image_src || Bhartiyam_logo;
-  let insta_link_box = insta_link || "https://www.linkedin.com/in/ricky-kapoor-538818314/";
+  // let text_box_1 = text_1 || "About Bharatiyam";
+  // let description_box = description || "Event Description";
+  // let image_src_box = image_src || Bhartiyam_logo;
+  // let insta_link_box = insta_link || "https://www.linkedin.com/in/ricky-kapoor-538818314/";
 
   return (
     <div className={`relative hover:transition duration-300 ease-in-out border-black border-l-2`} style={{ backgroundColor: hoverColor }}>
@@ -20,17 +20,21 @@ const Cards = ({ pinkPrimary, text_1, description, image_src, insta_link }) => {
           <div className="flex justify-center align-center h-[200px] p-2 w-full">
             <div className="w-[250px] h-full">
               <img
-                src={image_src_box}
-                alt="Bharatiyam Logo"
+                src={img_url}
+                alt="Bharatiyam event Logo"
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
+
+
           
           {/* Content Section */}
           <div className="p-4 text-left">
-            <h2 className="text-2xl font-jersey text-gray-900 mb-2">{text_box_1}</h2>
-            <p className="text-gray-600 text-sm mb-4">{description_box}</p>
+            <h2 className="text-2xl font-jersey-25 text-gray-900 mb-2">{title}</h2>
+            <p className="text-black text-sm mb-4">{description}</p>
+            <p className="text-gray-600 text-sm mb-4">{date}</p>
+            <p className="text-gray-600 text-sm mb-4">Venue: {location}</p>
             <div className="flex justify-between items-center">
               <div className="w-6 h-6">
                 {/* Additional content can be added here */}
