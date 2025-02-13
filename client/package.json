@@ -14,7 +14,7 @@
     "@supabase/auth-ui-react": "^0.4.7",
     "@supabase/auth-ui-shared": "^0.1.8",
     "@supabase/supabase-js": "^2.47.10",
-    "framer-motion": "^12.4.1",
+    "framer-motion": "^12.4.2",
     "gsap": "^3.12.7",
     "lodash": "^4.17.21",
     "lottie-react": "^2.4.1",
