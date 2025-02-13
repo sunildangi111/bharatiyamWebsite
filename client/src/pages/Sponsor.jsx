@@ -18,15 +18,15 @@ const sponsors = [
 const SponsorsPage = () => {
   return (
     <div
-      className="relative min-h-screen bg-cover pt-10"
+      className="relative min-h-screen bg-cover"
       style={{
         backgroundImage: "url('images/Sponsorbg.png')",
         backgroundSize: "100% 100%",
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="text-center pt-14 ">
-        <h1 className="text-4xl font-bold font-jersey-25 text-white uppercase">Sponsors</h1>
+      <div className="text-center pt-8 pt-20">
+        <h1 className="text-4xl font-jersey-25 font-bold text-white uppercase">Sponsors</h1>
       </div>
 
       <div className="grid grid-cols-4 gap-4 px-4 py-8 mt-16">
