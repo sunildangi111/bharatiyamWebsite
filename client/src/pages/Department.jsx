@@ -124,7 +124,7 @@ const DepartmentEvents = () => {
         <img
           src={group74 || "/placeholder.svg"}
           alt="Above Footer Image"
-          className="w-full h-full object-cover mb-[-7%]"
+          className="w-full h-full object-cover mb-[-20%] sm:mb-[-7%]"
         />
       </div>
     </div>

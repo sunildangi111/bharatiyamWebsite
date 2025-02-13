@@ -98,13 +98,13 @@ const Header = () => {
       {/* Mobile Navbar */}
       <div className="md:hidden w-full px-4 py-2 ">
         <div className="bg-[#C33873] rounded-full flex justify-between items-center h-16">
-          <div className="px-4">
+          <Link to="/" className="px-4">
             <img
               className="w-[30vw] sm:w-[25vw] h-auto object-contain"
               src={logo1 || "/placeholder.svg"}
               alt="Navbar Logo"
             />
-          </div>
+          </Link>
           <div className="px-4 text-white cursor-pointer" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             <MenuIcon />
           </div>
@@ -145,7 +145,7 @@ const Header = () => {
           </Link>
         </div>
 
-        <Link to="/" className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-1/2 px-2 mt-3 rounded-md sm:px-7">
+        <Link to="/" className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-1/2 px-2 mt-3 rounded-md sm:px-7 z-30">
           <img className="w-[8vw] h-auto object-contain" src={logo || "/placeholder.svg"} alt="Navbar Logo" />
         </Link>
 

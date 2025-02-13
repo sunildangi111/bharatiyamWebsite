@@ -39,7 +39,7 @@ const About = () => {
             <h1 className="font-jersey-25 tracking-wide text-3xl sm:text-5xl lg:text-6xl mb-4 lg:mb-6 text-black">
               About bvucoep
             </h1>
-            <div className="overflow-hidden bg-black p-4 sm:p-8 md:p-10 lg:p-20">
+            <div className="overflow-hidden p-2 sm:p-8 md:p-10 lg:p-20">
               <img
                 src={bvp}
                 alt="Bhartiyam Logo"

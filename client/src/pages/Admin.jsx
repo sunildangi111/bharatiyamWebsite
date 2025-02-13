@@ -70,7 +70,7 @@ const AdminLogin = () => {
         
         {/* Toast Notification */}
         {showToast && (
-          <div className="fixed top-4 right-4 max-w-md animate-slide-left">
+          <div className="fixed top-20 right-4 max-w-md animate-slide-left">
             <div className="bg-red-100 text-red-700 p-4 rounded-md shadow-lg flex items-start">
               <span className="flex-grow">{error}</span>
               <button 

@@ -17,7 +17,7 @@ const Cards = ({ pinkPrimary, title, description, img_url, date, location }) => 
         {/* Main card */}
         <div className={`w-[260px] h-[380px] ${mainColor} border-2 overflow-hidden transform transition-all duration-300 ease-in-out group-hover:-translate-x-2 group-hover:-translate-y-2 relative`}>
           {/* Image Section */}
-          <div className="flex justify-center align-center h-[200px] p-2 w-full">
+          <div className="flex justify-center align-center h-[300px] p-2 w-full">
             <div className="w-[250px] h-full">
               <img
                 src={img_url}
@@ -34,7 +34,7 @@ const Cards = ({ pinkPrimary, title, description, img_url, date, location }) => 
             <h2 className="text-2xl font-jersey-25 text-gray-900 mb-2">{title}</h2>
             <p className="text-black text-sm mb-4">{description}</p>
             <p className="text-gray-600 text-sm mb-4">{date}</p>
-            <p className="text-gray-600 text-sm mb-4">Venue: {location}</p>
+            {/* <p className="text-gray-600 text-sm mb-4">Venue: {location}</p> */}
             <div className="flex justify-between items-center">
               <div className="w-6 h-6">
                 {/* Additional content can be added here */}

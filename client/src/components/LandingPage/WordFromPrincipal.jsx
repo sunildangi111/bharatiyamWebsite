@@ -33,7 +33,7 @@ const WordFromPrincipal = () => {
           <div className="text-right">
             <p className="text-black font-medium">From</p>
             <p className="text-black font-medium">Principal</p>
-            <p className="text-black font-medium">Principal Name</p>
+            <p className="text-black font-jersey-25 font-medium text-xl">Dr. Rajesh Prasad</p>
           </div>
         </div>
       </div>
@@ -59,16 +59,17 @@ const WordFromPrincipal = () => {
 
           <div className="text-right">
             <p className="text-black font-medium">From</p>
-            <p className="text-black font-medium">Principal</p>
-            <p className="text-black font-medium">Principal Name</p>
+            <p className="text-black font-medium">Vice-Principal</p>
+            <p className="text-black font-jersey-25 font-medium text-xl">Dr. Sachin Chavan 
+            </p>
           </div>
         </div>
 
         {/* Principal's Photo Container */}
         <div className="w-full md:w-1/3 bg-gray-200 rounded-xl overflow-hidden">
-          <div className="aspect-[3/4]">
+          <div className="aspect-[3/3]">
             <img
-              src="/images/viceprincipal/vice.png"
+              src="/images/viceprincipal/sachin.jpg"
               alt="Principal placeholder"
               className="w-full h-full object-cover"
             />
@@ -106,8 +107,8 @@ const WordFromPrincipal = () => {
 
           <div className="text-right">
             <p className="text-black font-medium">From</p>
-            <p className="text-black font-medium">Principal</p>
-            <p className="text-black font-medium">Principal Name</p>
+            <p className="text-black font-medium">Vice-Principal</p>
+            <p className="text-black font-jersey-25 font-medium text-xl">Dr. Sunita Jadhav</p>
           </div>
         </div>
       </div>
