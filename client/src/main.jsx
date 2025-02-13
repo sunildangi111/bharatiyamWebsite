@@ -16,6 +16,7 @@ import Admin from './pages/Admin';
 import { AdminDashboard } from './pages/AdminDashboard';
 import Events from './pages/Events';
 import { TimeLine } from './pages/TimeLine';
+import DepartmentEvents from './components/DepartmentEventPage/DepartmentEvents';
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,12 @@ const router = createBrowserRouter([
       {
         path: '/',
         element: <Home />, // Public landing page (login)
+      },
+      {
+        path: '/deptevents',
+        element: (
+          <DepartmentEvents />
+        ),
       },
       {
         path: '/events',

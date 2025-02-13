@@ -1,0 +1,32 @@
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .mini-img {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  #arcade-video {
+    transition: filter 1s ease-in-out;
+  }
+  
+  #preloader {
+    transition: transform 1.5s ease-in-out;
+  }
+  
+  

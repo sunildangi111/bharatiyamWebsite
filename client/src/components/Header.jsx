@@ -105,7 +105,7 @@ const Navbar = () => {
   // };
 
   return (
-    <nav className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg max-h-40">
+    <nav className="bg-black text-white shadow-lg max-h-40">
       <div className="container mx-auto px-4 py-3 flex justify-between items-center relative max-h-40">
         <a href="/" className="text-2xl font-bold tracking-wider hover:text-gray-200 transition-colors duration-300">
           Bhartiyam2025
@@ -123,7 +123,7 @@ const Navbar = () => {
           </div>
 
           <div className="hidden md:flex items-center space-x-4">
-            <a href="/" className="px-3 py-2 rounded-md hover:bg-indigo-500 transition-colors">Dashboard</a>
+            <Link to="/" className="px-3 py-2 rounded-md hover:bg-indigo-500 transition-colors">Dashboard</Link>
             {user ? (
               <button
                 onClick={handleLogout}

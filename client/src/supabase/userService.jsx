@@ -53,14 +53,22 @@ class UserService {
     }
 
 
-    async listAllUsers() {
-        const { data, error } = await supabase
-            .from("userprofile")
-            .select("*");
-
-        if (error) throw new Error(error.message);
-        return data;
-    }
+   async listAllUsers() {
+        try {
+            const { data, error } = await supabase
+                .from("userprofile")
+                .select("*");
+    
+            if (error) {
+                console.error("Supabase error:", error);
+                throw new Error(error.message);
+            }
+            console.log("Fetched data:", data);
+            return data;
+        } catch (error) {
+            console.error("Error in listAllUsers:", error);
+        }
+    };
 
     async updateUserProfile(userId, updates) {
         const { data, error } = await supabase
