@@ -6,6 +6,19 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+<<<<<<< HEAD
+=======
+}
+
+html, body {
+  overflow-x: hidden;
+}
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+>>>>>>> df20e7cdb17e8e9482fe00d98f69186bf39af74a
 }
 
 html, body {

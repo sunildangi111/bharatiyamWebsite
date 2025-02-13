@@ -46,9 +46,9 @@ const App = () => {
 
 
   return (
-    <div className="min-h-screen flex flex-wrap content-between bg-black">
+    <div className="min-h-screen flex flex-wrap content-between">
       <div className="w-full block">
-        {/* <Header /> */}
+        <Header />
         {/* <Navbar/> */}
         <main>
           <Outlet />

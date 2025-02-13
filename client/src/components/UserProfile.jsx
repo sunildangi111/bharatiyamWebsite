@@ -3,10 +3,14 @@ import { useSelector } from "react-redux";
 import { supabase } from "../supabase/supabaseClient";
 import { useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
-import loading_indicator from '../assets/animation/loading-indicator.json';
+import loading_indicator from "../assets/animation/loading-indicator.json";
+import bg from "../assets/images/UserProfile/bg.png";
+import Loading from "./Loading";
+import { Download, Camera } from "lucide-react";
 
-const UserProfile = () => {
+const User_profile = () => {
   const navigate = useNavigate();
+  const [userTickets, setUserTickets] = useState([]);
   const [profileData, setProfileData] = useState({
     full_name: "",
     bio: "",
@@ -15,6 +19,7 @@ const UserProfile = () => {
     address: "",
     tickets: "",
     photo_url: "",
+    profile_id: "",
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -22,9 +27,24 @@ const UserProfile = () => {
   const [updateLoading, setUpdateLoading] = useState(false);
   const user = useSelector((state) => state.userAuth.user);
   const [imageUploadLoading, setImageUploadLoading] = useState(false);
-
   const [message, setMessage] = useState("");
 
+  // Fetch user tickets
+  const fetchUserTickets = async () => {
+    try {
+      const { data: tickets, error } = await supabase
+        .from("tickets")
+        .select("*")
+        .eq("email", user.email);
+
+      if (error) throw error;
+      setUserTickets(tickets || []);
+    } catch (error) {
+      console.error("Error fetching tickets:", error);
+    }
+  };
+
+  // Fetch profile data
   const fetchProfileData = async () => {
     try {
       const { data, error } = await supabase
@@ -43,6 +63,7 @@ const UserProfile = () => {
         address: data?.address || "",
         tickets: data?.tickets || "",
         photo_url: data?.photo_url || "",
+        profile_id: data?.profile_id || "",
       });
     } catch (error) {
       console.error("Error fetching profile:", error);
@@ -55,6 +76,7 @@ const UserProfile = () => {
   useEffect(() => {
     if (user) {
       fetchProfileData();
+      fetchUserTickets();
     }
   }, [user]);
 
@@ -86,7 +108,6 @@ const UserProfile = () => {
     }));
   };
 
-
   const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
 
   const handleImageUpload = async (e) => {
@@ -95,51 +116,49 @@ const UserProfile = () => {
       setMessage("No file selected.");
       return;
     }
-  
-    // Check file size
+
     if (file.size > MAX_FILE_SIZE) {
       setMessage("File size exceeds the limit of 2MB.");
       return;
     }
-  
+
     const userId = user.id;
     const folderPath = `${userId}/`;
     const fileName = `${folderPath}${Date.now()}-${file.name}`;
-  
+
     try {
-      setImageUploadLoading(true); // Start loading
-      setMessage(""); // Clear previous messages
-  
-      // List all files in the user's folder
+      setImageUploadLoading(true);
+      setMessage("");
+
       const { data: existingFiles, error: listError } = await supabase.storage
         .from("profile-photo")
         .list(folderPath);
-  
+
       if (listError) {
         console.error("Error listing files:", listError);
         setMessage("Error listing files: " + listError.message);
         return;
       }
-  
-      // Delete the existing file(s) in the folder
+
       if (existingFiles && existingFiles.length > 0) {
-        const filePathsToDelete = existingFiles.map((f) => `${folderPath}${f.name}`);
+        const filePathsToDelete = existingFiles.map(
+          (f) => `${folderPath}${f.name}`
+        );
         const { error: deleteError } = await supabase.storage
           .from("profile-photo")
           .remove(filePathsToDelete);
-  
+
         if (deleteError) {
           console.error("Error deleting old file:", deleteError);
           setMessage("Error deleting old file: " + deleteError.message);
           return;
         }
       }
-  
-      // Upload the new file
+
       const { data, error: uploadError } = await supabase.storage
         .from("profile-photo")
         .upload(fileName, file);
-  
+
       if (uploadError) {
         console.error("Error uploading new file:", uploadError);
         setMessage("Error uploading new file: " + uploadError.message);
@@ -147,24 +166,19 @@ const UserProfile = () => {
         const imageUrl = supabase.storage
           .from("profile-photo")
           .getPublicUrl(data.path);
-        
-        setProfileData({
-          full_name: formData.full_name, 
-          photo_url: imageUrl.data.publicUrl, 
-          bio: formData.bio, 
-          phone_number: formData.phone_number, 
-          college_name: formData.college_name, 
-          address: formData.address, 
-          tickets: profileData.tickets
-        });
-        
+
+        setProfileData((prev) => ({
+          ...prev,
+          photo_url: imageUrl.data.publicUrl,
+        }));
+
         setMessage("Successfully updated!");
       }
     } catch (err) {
       console.error("Unexpected error:", err);
       setMessage("Unexpected error during update.");
     } finally {
-      setImageUploadLoading(false); // Stop loading
+      setImageUploadLoading(false);
     }
   };
 
@@ -195,231 +209,291 @@ const UserProfile = () => {
     }
   };
 
-  if (loading) {
+  if (loading)
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <Lottie animationData={loading_indicator} loop={true} style={{ width: 200, height: 200 }} />
+      <div className="min-h-screen flex items-center justify-center bg-[#0f0f17]">
+        <Loading />
+      </div>
+    );
+
+  if (error) {
+    return (
+      <div className="text-center p-4 text-red-600 font-jersey-25">
+        Error: {error}
       </div>
     );
   }
 
-  if (error) {
-    return <div className="text-center p-4 text-red-600">Error: {error}</div>;
-  }
-
   return (
-    <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-lg">
-      <h1 className="text-3xl font-bold mb-6 text-gray-800">User Profile</h1>
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img src={bg} alt="Background" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/60"></div>
+      </div>
 
-      {!isEditing ? (
-        // View Mode
-        <div className="space-y-6">
-          {/* Profile Image */}
-          <div className="flex justify-center">
-            <img
-              src={profileData.photo_url || "https://via.placeholder.com/150"}
-              alt="Profile"
-              className="w-32 h-32 rounded-full object-cover border-4 border-gray-200"
-            />
-          </div>
+      {/* Content */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 py-8 w-full">
+        <h1 className="text-6xl font-jersey-25 text-white text-center mb-12 mt-20 py-10">
+          User Profile
+        </h1>
 
-          {/* Profile Information */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <h3 className="font-semibold text-gray-600">Basic Information</h3>
-              <p>
-                <span className="font-medium">Full Name:</span>{" "}
-                {profileData.full_name}
-              </p>
-              <p>
-                <span className="font-medium">Phone:</span>{" "}
-                {profileData.phone_number}
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="font-semibold text-gray-600">Additional Details</h3>
-              <p>
-                <span className="font-medium">College:</span>{" "}
-                {profileData.college_name}
-              </p>
-              <p>
-                <span className="font-medium">Address:</span>{" "}
-                {profileData.address}
-              </p>
-              <p>
-                <span className="font-medium">Tickets:</span>{" "}
-                {profileData.tickets}
-              </p>
-            </div>
-          </div>
-
-          {/* Bio Section */}
-          {profileData.bio && (
-            <div className="mt-6">
-              <h3 className="font-semibold text-gray-600 mb-2">Bio</h3>
-              <p className="text-gray-700 bg-gray-50 p-4 rounded">
-                {profileData.bio}
-              </p>
-            </div>
-          )}
-
-          {/* Edit Button */}
-          <div className="mt-6">
-            <button
-              onClick={() => setIsEditing(true)}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-            >
-              Update Profile
-            </button>
-          </div>
-          <div className="space-x-4">
-            <button
-              onClick={() => navigate("/")}
-              className="bg-blue-500 text-white px-4 py-2 rounded"
-            >
-              View Dashboard
-            </button>
-          </div>
-        </div>
-      ) : (
-        // Edit Mode
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Profile Image Upload */}
-          <div className="space-y-4">
-            <div className="flex flex-col items-center">
-            {imageUploadLoading ? (
-              <div className="w-32 h-32 flex items-center justify-center">
-                <Lottie 
-                  animationData={loading_indicator} 
-                  loop={true} 
-                  style={{ width: 50, height: 50 }} 
+        {!isEditing ? (
+          <div className="rounded-lg p-8">
+            <div className="flex flex-col items-center mb-8">
+              <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-pink-500 mb-4">
+                <img
+                  src={profileData.photo_url || ""}
+                  alt="Profile"
+                  className="w-full h-full object-cover"
                 />
               </div>
-            ) : (
-              <img
-                src={profileData.photo_url || "https://via.placeholder.com/150"}
-                alt="Profile"
-                className="w-32 h-32 rounded-full object-cover border-4 border-gray-200 mb-4"
-              />
-            )}
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImageUpload}
-                className="block w-full max-w-xs text-sm text-gray-500
-                                    file:mr-4 file:py-2 file:px-4
-                                    file:rounded-full file:border-0
-                                    file:text-sm file:font-semibold
-                                    file:bg-blue-50 file:text-blue-700
-                                    hover:file:bg-blue-100"
-              />
-              {message && <p className="text-sm text-gray-600">{message}</p>}
+              <h2 className="text-2xl font-jersey-25 text-white">
+                {profileData.profile_id}
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-pink-300/10 rounded-lg p-6">
+                  <div className="space-y-4">
+                    <div className="mb-4">
+                      <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                        Full Name
+                      </label>
+                      <input
+                        disabled
+                        value={profileData.full_name}
+                        className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                      />
+                    </div>
+                    <div className="mb-4">
+                      <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                        Phone
+                      </label>
+                      <input
+                        disabled
+                        value={profileData.phone_number}
+                        className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                      />
+                    </div>
+                    <div className="mb-4">
+                      <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                        College Name
+                      </label>
+                      <input
+                        disabled
+                        value={profileData.college_name}
+                        className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                <div className="bg-pink-300/10 rounded-lg p-6">
+                  <h3 className="text-2xl font-jersey-25 text-white mb-4">
+                    Your Tickets
+                  </h3>
+                  <div className="max-h-96 overflow-y-auto space-y-4">
+                    {userTickets.length === 0 ? (
+                      <p className="text-gray-300 text-center font-jersey-25 text-xl">
+                        No tickets purchased yet
+                      </p>
+                    ) : (
+                      userTickets.map((ticket, index) => (
+                        <div
+                          key={index}
+                          className="bg-white rounded-lg p-4 flex justify-between items-center"
+                        >
+                          <span className="font-jersey-25 text-lg">
+                            {ticket.ticket_name}
+                          </span>
+                          <a
+                            href={ticket.ticket_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600 transition-colors"
+                          >
+                            <Download className="w-4 h-4 mr-2" />
+                            Download
+                          </a>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <div className="mb-4">
+                <label className="block text-white font-bold font-jersey-25 text-2xl mb-2">
+                  Bio
+                </label>
+                <input
+                  disabled
+                  value={profileData.bio}
+                  className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-white font-bold font-jersey-25 text-2xl mb-2">
+                  Address
+                </label>
+                <input
+                  disabled
+                  value={profileData.address}
+                  className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-center gap-4 mt-8">
+              <button
+                onClick={() => setIsEditing(true)}
+                className="px-6 py-3 bg-white text-pink-500 font-jersey-25 text-xl rounded hover:bg-pink-500 hover:text-white transition-colors"
+              >
+                Update Profile
+              </button>
+              <button
+                onClick={() => navigate("/")}
+                className="px-6 py-3 bg-white text-pink-500 font-jersey-25 text-xl rounded hover:bg-pink-500 hover:text-white transition-colors"
+              >
+                View Dashboard
+              </button>
             </div>
           </div>
+        ) : (
+          <div className="rounded-lg p-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="flex flex-col items-center mb-8">
+                {imageUploadLoading ? (
+                  <div className="w-48 h-48 flex items-center justify-center">
+                    <Lottie
+                      animationData={loading_indicator}
+                      loop={true}
+                      style={{ width: 70, height: 70 }}
+                    />
+                  </div>
+                ) : (
+                  <div className="relative inline-block">
+                    <img
+                      src={
+                        profileData.photo_url ||
+                        "https://via.placeholder.com/150"
+                      }
+                      alt="Profile"
+                      className="w-48 h-48 rounded-full object-cover border-4 border-pink-500"
+                    />
+                    {/* Camera button positioned inside the image */}
+                    <label className="absolute bottom-3 right-3 w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center cursor-pointer hover:bg-pink-600 transition-colors shadow-lg">
+                      <Camera className="w-5 h-5 text-white" />
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                )}
+                {message && (
+                  <p className="mt-2 text-sm text-white font-jersey-25">
+                    {message}
+                  </p>
+                )}
+              </div>
 
-          {/* Form Fields */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                Full Name
-              </label>
-              <input
-                type="text"
-                name="full_name"
-                value={formData.full_name}
-                onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-              />
-            </div>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <div className="mb-4">
+                    <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                      Full Name
+                    </label>
+                    <input
+                      name="full_name"
+                      value={formData.full_name}
+                      onChange={handleInputChange}
+                      className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                    />
+                  </div>
+                  <div className="mb-4">
+                    <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                      Phone
+                    </label>
+                    <input
+                      name="phone_number"
+                      value={formData.phone_number}
+                      onChange={handleInputChange}
+                      maxLength={12}
+                      className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                    />
+                  </div>
+                  <div className="mb-4">
+                    <label className="block text-white font-medium font-jersey-25 text-xl mb-2">
+                      College Name
+                    </label>
+                    <input
+                      name="college_name"
+                      value={formData.college_name}
+                      onChange={handleInputChange}
+                      className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                    />
+                  </div>
+                </div>
+              </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                Phone Number
-              </label>
-              <input
-                type="text"
-                name="phone_number"
-                value={formData.phone_number}
-                onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-              />
-            </div>
+              <div className="space-y-4">
+                <div className="mb-4">
+                  <label className="block text-white font-bold font-jersey-25 text-2xl mb-2">
+                    Bio
+                  </label>
+                  <input
+                    name="bio"
+                    value={formData.bio}
+                    onChange={handleInputChange}
+                    className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                  />
+                </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                College Name
-              </label>
-              <input
-                type="text"
-                name="college_name"
-                value={formData.college_name}
-                onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-              />
-            </div>
+                <div className="mb-4">
+                  <label className="block text-white font-bold font-jersey-25 text-2xl mb-2">
+                    Address
+                  </label>
+                  <input
+                    name="address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                    className="w-full p-3 bg-pink-300 border-4 text-gray-700 border-pink-500 text-lg font-jersey-25"
+                  />
+                </div>
+              </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                Tickets
-              </label>
-              <input
-                type="text"
-                name="tickets"
-                value={formData.tickets}
-                onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-              />
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700">
-                Address
-              </label>
-              <input
-                type="text"
-                name="address"
-                value={formData.address}
-                onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-              />
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700">
-                Bio
-              </label>
-              <textarea
-                name="bio"
-                value={formData.bio}
-                onChange={handleInputChange}
-                rows="4"
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-              />
-            </div>
+              <div className="flex justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setIsEditing(false)}
+                  className="px-6 py-3 bg-gray-500 text-white font-jersey-25 text-xl rounded hover:bg-gray-600 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={updateLoading}
+                  className="px-6 py-3 bg-pink-500 text-white font-jersey-25 text-xl rounded hover:bg-pink-600 transition-colors"
+                >
+                  {updateLoading ? "Saving..." : "Save Changes"}
+                </button>
+              </div>
+            </form>
           </div>
-
-          {/* Submit and Cancel Buttons */}
-          <div className="flex space-x-4">
-            <button
-              type="submit"
-              disabled={updateLoading}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:bg-blue-300"
-            >
-              {updateLoading ? "Saving..." : "Save Changes"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsEditing(false)}
-              className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600"
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      )}
+        )}
+      </div>
     </div>
   );
 };
 
-export default UserProfile;
+export default User_profile;

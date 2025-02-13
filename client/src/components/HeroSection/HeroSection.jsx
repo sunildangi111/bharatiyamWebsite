@@ -76,7 +76,6 @@ const ArcadeAnimation = () => {
                 end: "top -150%",
                 scrub: 2,
                 pin: true,
-                markers: true,
             },
         });
 
@@ -200,7 +199,7 @@ const ArcadeAnimation = () => {
                         id="img4"
                         className="min-w-[150vw] min-h-[70vh] absolute top-[60%] sm:top-[90%] left-[50%] transform -translate-x-1/2 -translate-y-1/2"
                     >
-                        <p className="absolute text-white transform -translate-x-1/2 -translate-y-1/2 top-1/3 left-[51%] font-fantasy text-[4vw]">
+                        <p className="absolute text-white transform -translate-x-1/2 -translate-y-1/2 top-1/3 left-[51%] font-jersey-25 text-[4vw]">
                             Click to Experience the Music🎵
                         </p>
                         <img src={arcade || "/placeholder.svg"} alt="" className="w-full h-full object-cover" />
