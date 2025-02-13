@@ -1,36 +1,38 @@
 import React from "react";
 import { motion } from "framer-motion";
 import about_bhartiyam from "../../assets/landing_page/about_bhartiyam.png";
-import View_more from "../../assets/landing_page/View_more.png";
+import View_more from "../../assets/landing_page/viewmore.png";
 import Cards from "../Card";
 import { Link } from "react-router-dom";
 import Ajay_patidar from '../../assets/team/Ajay_Patidar_IT (1).jpg'
 import anupam_sharma from '../../assets/team/anupam_sharma_cse.jpg'
 import NimishMittal from '../../assets/team/NimishMittal_IT.jpg'
+import shaleen from '../../assets/team/shaleen.jpg'
+import rishika from '../../assets/team/rishika.jpg'
+import mayuresh from '../../assets/team/mayur.jpg'
 
   const data = [
     
     {
-      image_src: anupam_sharma,
-      member_name: "Anupam Sharma",
-      designation: "Head",
+      image_src: shaleen,
+      member_name: "Shaleen Chakraborty",
+      designation: "Joint Secretary, Art Circle",
       insta_link:
-        "https://www.instagram.com/the_anupamsharma7?igsh=M29wNHE0eDJkZXM1",
-      linkedin_link: "https://www.linkedin.com/in/anupam-sharma7/ ",
+        "https://www.linkedin.com/in/shaleen-chakraborty/",
+      linkedin_link: "https://www.instagram.com/shaleen_chakraborty794/ ",
     },
     {
-      image_src: NimishMittal,
-      member_name: "Nimish Mittal",
-      designation: "CO-HEAD",
-      insta_link: "https://www.instagram.com/dev.nimishmittal/",
-      linkedin_link: "https://www.linkedin.com/in/nimishmittaldev/",
+      image_src: rishika,
+      member_name: "Rishika Jain",
+      designation: "Treasurer (Art Circle )",
+      insta_link: "https://www.instagram.com/rishik_a_15?igsh=Njg3aDkweDhqeXZz",
     },
     {
-      image_src: Ajay_patidar,
-      member_name: "Ajay Patidar",
-      designation: "Team manager",
-      insta_link: "https://www.instagram.com/ajay_.patidar/",
-      linkedin_link: "https://www.linkedin.com/in/ajay-patidarit/",
+      image_src: mayuresh,
+      member_name: "Mayuresh Khilari",
+      designation: "Central Treasurer",
+      insta_link: "https://www.instagram.com/mayuresh_khilari?igsh=bDNia2czdnRkano0/",
+      linkedin_link: "https://www.linkedin.com/in/mayuresh-khilari-a6770a249/",
     },
   ];
 
@@ -52,10 +54,10 @@ function Events() {
     };
 
     return (
-        <div className="text-white min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-10 relative">
+        <div className="text-white min-h-screen flex flex-col items-center justify-center p-4 md:p-6 lg:p-10 relative">
             {/* Title */}
-            <div className="w-full md:w-3/4 lg:w-2/5 px-4 md:px-6 lg:px-10 mb-5 lg:ml-40">
-                <h2 className="font-jersey-25 text-4xl md:text-5xl lg:text-7xl">Contact Page</h2>
+            <div className="w-full md:w-3/4 lg:w-2/5 px-4 md:px-6 lg:px-10 mb-10 ">
+                <h2 className="font-jersey-25 text-4xl md:text-5xl lg:text-7xl">Contact Us</h2>
             </div>
 
             {/* Grid Container for Images */}

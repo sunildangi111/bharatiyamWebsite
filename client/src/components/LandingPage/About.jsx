@@ -1,5 +1,5 @@
 import React from 'react';
-import Bhartiyam_logo from "../../assets/landing_page/Bhartiyam_logo.png";
+import Bhartiyam_logo from "../../assets/images/Logo/logo-1.png";
 
 const About = () => {
   return (
@@ -15,7 +15,7 @@ const About = () => {
               <img
                 src={Bhartiyam_logo}
                 alt="Bhartiyam Logo"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain p-4"
               />
             </div>
           </div>

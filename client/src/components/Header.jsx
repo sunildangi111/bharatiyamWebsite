@@ -145,7 +145,7 @@ const Header = () => {
           </Link>
         </div>
 
-        <Link to="/" className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-1/2 px-2 mt-3 rounded-md sm:px-7">
+        <Link to="/" className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-1/2 px-2 mt-3 rounded-md sm:px-7 z-30">
           <img className="w-[8vw] h-auto object-contain" src={logo || "/placeholder.svg"} alt="Navbar Logo" />
         </Link>
 
