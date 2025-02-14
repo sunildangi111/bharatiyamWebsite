@@ -4,12 +4,12 @@
 import { createClient } from "@supabase/supabase-js"
 import { useEffect, useState } from "react"
 import group74 from "../assets/images/TeamPage/Group 74.png"
-
+import Loading from '../components/Loading';
 const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
 
 const DepartmentEvents = () => {
   const [departmentEvents, setDepartmentEvents] = useState({})
-
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const fetchEvents = async () => {
       try {
@@ -34,6 +34,8 @@ const DepartmentEvents = () => {
         setDepartmentEvents(eventsByDepartment)
       } catch (error) {
         console.error("Error fetching events:", error.message)
+      } finally {
+        setLoading(false);
       }
     }
     fetchEvents()
@@ -42,6 +44,13 @@ const DepartmentEvents = () => {
   const getDummyImage = () => {
     return "/api/placeholder/80/80"
   }
+
+  if (loading) return (
+    <div className="min-h-screen flex items-center justify-center bg-[#0f0f17]">
+      <Loading />
+    </div>
+  );
+
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-purple-900 via-purple-800 to-pink-800 py-16">
@@ -81,6 +90,7 @@ const DepartmentEvents = () => {
                       onError={(e) => {
                         e.target.src = "/api/placeholder/80/80"
                       }}
+                      lazy="loading"
                     />
                   </div>
 
