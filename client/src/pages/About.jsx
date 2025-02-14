@@ -9,8 +9,8 @@ import group74 from "../assets/images/TeamPage/Group 74.png";
 
 const About = () => {
     return (
-        <div className='text-center text-2xl bg-gradient-to-b from-[#000] via-[#551991] to-[#c73c6a] min-h-screen w-full text-white relative'>
-            <h1 className='font-jersey-25 text-5xl pt-40'>About</h1>
+        <div className=' text-left text-sm bg-gradient-to-b from-[#000] via-[#551991] to-[#c73c6a] min-h-screen w-full text-white relative'>
+            <h1 className='font-jersey-25 text-6xl text-center pt-40'>About</h1>
             <div className="space-y-2 w-full">
                 <About_sec_2 />
                 <About_sec_3 />
@@ -22,6 +22,7 @@ const About = () => {
                     src={group74}
                     alt="Above Footer Image "
                     className="w-full h-full object-cover mb-[-2%]"
+                    lazy="loading"
                 />
             </div>
         </div>

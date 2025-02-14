@@ -29,13 +29,13 @@ const Header = () => {
           >
             {index === 0 && (
               <div className="h-full flex items-center justify-center cursor-pointer">
-                <span className="text-sm sm:text-2xl lg:text-3xl font-jersey-25 text-white">COMPETITION</span>
+                <span className="text-[2.5vw] sm:text-xl lg:text-3xl font-jersey-25 text-white">COMPETITION</span>
               </div>
             )}
             
             {index === 1 && (
               <div className="h-full flex items-center justify-center cursor-pointer">
-                <span className="text-sm sm:text-2xl lg:text-3xl font-jersey-25 text-white">CONCERTS</span>
+                <span className="text-[2.5vw] sm:text-xl lg:text-3xl font-jersey-25 text-white">CONCERTS</span>
               </div>
             )}
             

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import about_bhartiyam from "../../assets/landing_page/about_bhartiyam.png";
 import View_more from "../../assets/landing_page/View_more.png";
 import Cards from "../EvenCard";
-import event1 from "../../assets/events/event1.jpg"
+import event1 from "../../assets/events/cultural.webp"
 import event2 from "../../assets/events/jam.jpg"
 import event3 from "../../assets/events/mizija.jpg"
 import event4 from "../../assets/events/rhap.jpg"
@@ -33,7 +33,7 @@ function Events() {
 
   const event_data = [
     {
-      title: "Concert",
+      title: "Cultural Night",
       date: "Feb 28, 2025",
       location: "Location 1",
       image: event1,
@@ -80,7 +80,7 @@ function Events() {
     <div className="text-white min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-10 relative">
       {/* Title */}
       <div className="w-full md:w-3/4 lg:w-2/5 px-4 md:px-6 lg:px-10 mb-5 lg:ml-40">
-        <h2 className="font-jersey-25 text-4xl md:text-5xl lg:text-7xl">Events</h2>
+        <h2 className="font-jersey-25 text-4xl md:text-5xl lg:text-7xl text-center">Events</h2>
       </div>
 
       {/* Grid Container for Images */}

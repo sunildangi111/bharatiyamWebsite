@@ -18,7 +18,7 @@ function NewSponsors() {
 
   return (
     <div className="flex flex-col items-center py-10 space-y-20">
-      <h2 className="text-white text-6xl font-jersey-25 mb-8">NEW SPONSORS</h2>
+      <h2 className="text-white text-6xl font-jersey-25 mb-8 text-center">NEW SPONSORS</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 w-full max-w-6xl px-4">
         {sponsors.map((sponsor, index) => (
           <div key={index} className="bg-white rounded-lg shadow-md flex justify-center items-center p-2">

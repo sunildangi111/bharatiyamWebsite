@@ -22,6 +22,8 @@ import Sunil_Dangi from "../assets/team/sunil_cse.jpg"
 import Vansh_Tuli from "../assets/team/VanshTuli_CE.jpeg"
 import Jainam_Oswal from "../assets/team/Jainam_Oswal_IT.jpg"
 import Aadarsh_Shekhar from "../assets/team/aadarsh.jpg"
+import palak from "../assets/team/PalakMishra_CE.jpg"
+import ayush from "../assets/team/Ayush_Kumar_IT.png"
 import { motion } from "framer-motion"; // Correct
 
 const Team = () => {
@@ -98,7 +100,7 @@ const Team = () => {
       linkedin_link: "https://www.linkedin.com/in/ankeshkumar09",
     },
     {
-      // image_src: Ayush_Kumar,
+      image_src: ayush,
       member_name: "Ayush Kumar",
       designation: "Front-end",
       insta_link: "https://www.instagram.com//",
@@ -119,7 +121,7 @@ const Team = () => {
       linkedin_link: "https://www.linkedin.com/in/ricky-kapoor-538818314/",
     },
     {
-      // image_src: Palak_Mishra,
+      image_src: palak,
       member_name: "Palak Mishra",
       designation: " Front-end",
       insta_link: "https://www.instagram.com/https.paalak/",
@@ -193,7 +195,7 @@ const Team = () => {
             className="h-full w-full object-cover"
           />
         </div>
-        <div className="flex flex-wrap justify-evenly w-full">
+        <div className="flex flex-wrap justify-evenly gap-6 w-full">
           {data.map((_, index) => (
             <motion.div
               key={index}

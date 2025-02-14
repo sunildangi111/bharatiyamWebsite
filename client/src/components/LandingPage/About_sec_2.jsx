@@ -5,39 +5,27 @@ const About = () => {
   return (
     <div className="w-full text-white p-4 sm:p-6 md:p-8 lg:p-10">
       <div className="container mx-auto max-w-5xl flex justify-center">
-        <div className="flex flex-col lg:flex-row gap-0 items-center justify-center w-full">
+        <div className="flex flex-col lg:flex-row gap-0 items-center justify-center w-full h-min-90">
           {/* Left Text Box */}
-          <div className="w-full lg:w-1/2 bg-[#03ffff] rounded-2xl sm:rounded-3xl p-7 order-2 lg:order-1">
+          <div className="w-full h-full lg:w-1/2 bg-[#03ffff] rounded-2xl sm:rounded-3xl p-7 order-2 lg:order-1">
             <div className="text-black">
               <p className="text-xs py-2 sm:text-sm md:text-sm tracking-tighter sm:tracking-tighter leading-relaxed">
-                Bharati Vidyapeeth (Deemed to be University) College of Engineering, Pune [BV(DU)COE, Pune]
-                established in 1983, is a constituent unit of Bharati Vidyapeeth (Deemed to be University),
-                Pune which is accredited to Grade A+ by NAAC in 2017 in its third cycle of accreditation.
-                It has also been granted 'A' Grade University Status by MHRD, GOI, New Delhi and Ranked
-                Among Top 100 Universities of India successively for 8 Years by NIRF, GOI (Ranked between
-                band 151-200 in NIRF 24).
+              BV(DU) COE, Pune, established in 1983, is a constituent unit of Bharati Vidyapeeth (Deemed to be University). It holds an A+ grade accreditation by NAAC (2017) and 'A' Grade University status from MHRD, GOI. It has been ranked among the Top 100 Universities in India for 8 consecutive years by NIRF and is currently in the 151-200 band in NIRF 2024.
               </p>
               <p className="text-xs sm:text-sm md:text-sm leading-relaxed">
-                BV(DU) COE, Pune offers 11 Graduates, 08 Postgraduates Programmes and Doctoral Programmes
-                in 08 disciplines. B.Tech. Programmes are accredited by the National Board of Accreditation
-                (NBA) in four cycles. Institution's Innovation Council (IIC) of BV(DU) COE has secured 3.5
-                out of 5 stars and attained position in Top 150 IIC councils.
+                BV(DU) COE, Pune offers 11 UG, 8 PG, and doctoral programs across 8 disciplines. Its B.Tech. programs are NBA-accredited across four cycles. The Institution’s Innovation Council (IIC) holds a 3.5-star rating and ranks among the Top 150 IIC councils.
               </p>
               <p className="text-xs sm:text-sm md:text-sm leading-relaxed">
-                Institute has received ranking by agencies such as India Today (18th at national, 5th in
-                west zone), Times of India (34th at national), DATAQUEST (18th at national, 11th among
-                private, 3rd in west zone), Outlook (29th at national), IIRF (1st in Maharashtra, 2nd in
-                west zone), DATAQUEST T-School Employability Index Survey(12th at national, 8th among
-                private, 4th in west zone) and Awarded with Best Engineering Institute for placement by
-                The Institution of Engineers (India).
+                
+                The institute has been recognized and ranked by various reputed agencies, including India Today (18th nationally and 5th in the West Zone), Times of India (34th nationally), DATAQUEST (18th nationally, 11th among private institutions, and 3rd in the West Zone), Outlook (29th nationally), and IIRF (1st in Maharashtra and 2nd in the West Zone). Additionally, the DATAQUEST T-School Employability Index Survey ranked the institute 12th nationally, 8th among private institutions, and 4th in the West Zone. The institute has also been honored with the "Best Engineering Institute for Placement" award by The Institution of Engineers (India).
               </p>
             </div>
           </div>
 
           {/* Right Image Box */}
-          <div className="w-full lg:w-1/2 bg-[#ff4ac0] rounded-2xl sm:rounded-3xl p-7 order-2 lg:order-1">
-            <h1 className="font-jersey-25 tracking-wide text-3xl sm:text-5xl lg:text-6xl mb-4 lg:mb-6 text-black">
-              About bvucoep
+          <div className="w-full h-full lg:w-1/2 bg-[#ff4ac0] rounded-2xl sm:rounded-3xl p-7 order-2 lg:order-1">
+            <h1 className="font-jersey-25 text-center tracking-wide text-3xl sm:text-5xl lg:text-6xl mb-0 lg:mb-0 text-black">
+              About BV(DU)COEP
             </h1>
             <div className="overflow-hidden p-2 sm:p-8 md:p-10 lg:p-20">
               <img

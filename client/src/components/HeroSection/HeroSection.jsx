@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./HeroSection.css";
@@ -15,55 +15,41 @@ import loaderGifMobile from "../../assets/videos/Loader/smallLoader.gif"
 gsap.registerPlugin(ScrollTrigger);
 
 const ArcadeAnimation = () => {
-    const [loading, setLoading] = useState(true);
-    const [loadingPercent, setLoadingPercent] = useState(0);
-    const [loadingText, setLoadingText] = useState("");
-    const videoRef = useRef(null);
-    const preloaderRef = useRef(null);
-    const loaderRef = useRef(null);
+   const [loading, setLoading] = useState(true);
+  const videoRef = useRef(null);
+  const loaderRef = useRef(null);
+  const [loaderGif, setLoaderGif] = useState(
+    window.innerWidth <= 768 ? loaderGifMobile : loaderGifDesktop
+  );
 
-    const [loaderGif, setLoaderGif] = useState(loaderGifDesktop);
+  const updateLoaderGif = useCallback(() => {
+    setLoaderGif(window.innerWidth <= 768 ? loaderGifMobile : loaderGifDesktop);
+  }, []);
 
-    useEffect(() => {
-        // Detect screen size and update loader GIF
-        const updateLoaderGif = () => {
-            if (window.innerWidth <= 768) {
-                setLoaderGif(loaderGifMobile); // Mobile version
-            } else {
-                setLoaderGif(loaderGifDesktop); // Desktop version
-            }
-        };
+  useEffect(() => {
+    window.addEventListener("resize", updateLoaderGif);
+    return () => window.removeEventListener("resize", updateLoaderGif);
+  }, [updateLoaderGif]);
 
-        updateLoaderGif(); // Run initially
-        window.addEventListener("resize", updateLoaderGif); // Update on resize
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
 
-        return () => {
-            window.removeEventListener("resize", updateLoaderGif);
-        };
-    }, []);
+    const timer = setTimeout(() => {
+      setLoading(false);
+      document.body.style.overflow = "auto";
+      gsap.to(loaderRef.current, {
+        y: "-100%",
+        duration: 1,
+        ease: "power2.out",
+        onComplete: () => {
+          loaderRef.current.style.display = "none";
+          document.body.style.overflow = "hidden";
+        },
+      });
+    }, 6000);
 
-    useEffect(() => {
-        // Disable scrolling while loader is active
-        document.body.style.overflow = "hidden";
-
-        // Hide loader after 6 seconds
-        setTimeout(() => {
-            setLoading(false);
-            // document.body.classList.remove("overflow-hidden");
-            document.body.style.overflow = "auto"; // Enable scrolling
-
-            // Animate loader sliding up
-            gsap.to(loaderRef.current, {
-                y: "-100%",
-                duration: 1,
-                ease: "power2.out",
-                onComplete: () => {
-                    loaderRef.current.style.display = "none"; // Remove from DOM after animation
-                    document.body.style.overflowX = "hidden";
-                },
-            });
-        }, 6000);
-    }, []);
+    return () => clearTimeout(timer);
+  }, []);
 
 
     useEffect(() => {

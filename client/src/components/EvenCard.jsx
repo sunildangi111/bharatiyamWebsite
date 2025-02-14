@@ -23,6 +23,7 @@ const Cards = ({ pinkPrimary, title, description, img_url, date, location }) => 
                 src={img_url}
                 alt="Bharatiyam event Logo"
                 className="w-full h-full object-cover"
+                lazy="loading"
               />
             </div>
           </div>
