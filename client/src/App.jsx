@@ -6,6 +6,7 @@ import Header from './components/Header';
 import { setUser, setLoading } from './store/userAuthSlice';
 import { userService } from './supabase/userService';
 import Navbar from './components/Navbar/Navbar';
+import ScrollToTop from './ScrollToTop';
 
 const App = () => {
   const { isAuthenticated } = useSelector((state) => state.userAuth);
@@ -51,6 +52,7 @@ const App = () => {
         <Header />
         {/* <Navbar/> */}
         <main>
+          <ScrollToTop/>
           <Outlet />
         </main>
         <Footer />
