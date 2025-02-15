@@ -3,13 +3,17 @@ import React from "react";
 const mixedData = [
   { type: "club", src: "/images/events_poster/lc.jpg", link: "/clubs" }, 
   { type: "club", src: "/images/events_poster/irshaad.jpg", link: "/clubs" }, 
-  // { type: "department", src: "../../assets/dept.jpg", link: "/departments" }, 
-  // { type: "club", src: "/images/background.png", link: "/clubs" }, 
-  // { type: "department", src: "/images/dept.jpg", link: "/departments" }, 
-  // { type: "club", src: "/images/background.png", link: "/clubs" }, 
-  // { type: "department", src: "/images/dept.jpg", link: "/departments" }, 
-  // { type: "club", src: "/images/background.png", link: "/clubs" }, 
-  // { type: "department", src: "/images/dept.jpg", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/csbs_zez.png", link: "/departments" },
+  { type: "department", src: "/images/events_poster/ECSA_poster.jpg", link: "/departments" },
+  { type: "department", src: "/images/events_poster/ETSA_ciphir x.png", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/Izhaar.jpg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/irshaad.jpg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/lc_AmongThem.jpg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/lc.jpg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/Rangbhoomi.png", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/raqs_feet_and_fleet.jpg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/raqs_supernova.jpg", link: "/clubs" },
+  
 ];
 
 const Header = () => {
