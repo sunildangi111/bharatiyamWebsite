@@ -5,7 +5,7 @@ import Cards from "../components/Card";
 import Event_Cards from "../components/EvenCard";
 import Group120 from "../assets/images/TeamPage/Group 120.png";
 import { Link } from "react-router-dom";
-import Ajay_patidar from "../assets/team/Ajay_Patidar_IT (1).jpg";
+import Ajay_patidar from "../assets/team/Ajay.jpg";
 import anupam_sharma from "../assets/team/anupam_sharma_cse.jpg";
 import NimishMittal from "../assets/team/NimishMittal_IT.jpg";
 import Astha_Singh from "../assets/team/Astha_Singh_CSBS.jpg"
@@ -24,6 +24,7 @@ import Jainam_Oswal from "../assets/team/Jainam_Oswal_IT.jpg"
 import Aadarsh_Shekhar from "../assets/team/aadarsh.jpg"
 import palak from "../assets/team/PalakMishra_CE.jpg"
 import ayush from "../assets/team/Ayush_Kumar_IT.png"
+import Goutam from "../assets/team/goutamprofile.jpg"
 import { motion } from "framer-motion"; // Correct
 
 const Team = () => {
@@ -151,7 +152,7 @@ const Team = () => {
     {
       image_src: Sunil_Dangi,
       member_name: "Sunil Dangi" ,
-      designation: "Back-end",
+      designation: "Front-end & Back-end",
       insta_link: "https://www.instagram.com/sunildangi_111/",
       linkedin_link: "https://www.linkedin.com/in/sunil-dangi-02a5502b1/",
     },
@@ -166,8 +167,15 @@ const Team = () => {
       image_src: Jainam_Oswal,
       member_name: "Jainam Oswal" ,
       designation: "Frontend + Backend",
-      insta_link: "https://www.instagram.com/sunildangi_111/",
+      insta_link: "",
       linkedin_link: "https://www.linkedin.com/in/jainam-oswal/",
+    },
+    {
+      image_src: Goutam,
+      member_name: "Goutam Sahu" ,
+      designation: "Designer",
+      insta_link: "https://www.linkedin.com/in/g0utam/",
+      linkedin_link: " https://www.instagram.com/goutamsahu.in?igsh=ZWlmZG5tZzlld3dy",
     },
     
   ]

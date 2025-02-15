@@ -20,9 +20,9 @@ const Footer = () => {
                         <li className="font-semibold mb-2"><Link to="/" href="#">Home</Link></li>
                         <li className="font-semibold mb-2"><Link to="/about" href="#">About Us</Link></li>
                         <li className="font-semibold mb-2"><Link to="/events" href="#">Event</Link></li>
-                        <li className="font-semibold mb-2"><Link to="/" href="#">Department Events</Link></li>
-                        <li className="font-semibold mb-2"><Link to="/" href="#">Clubs Events</Link></li>
-                        <li className="font-semibold mb-2"><Link to="/" href="#">Developer Team</Link></li>
+                        <li className="font-semibold mb-2"><Link to="/departments" href="#">Department Events</Link></li>
+                        <li className="font-semibold mb-2"><Link to="/clubs" href="#">Clubs Events</Link></li>
+                        <li className="font-semibold mb-2"><Link to="/team" href="#">Developer Team</Link></li>
                         <li className="font-semibold mb-2"><Link to="/sponsor" href="#">Sponsor</Link></li>
                     </ul>
                 </div>
