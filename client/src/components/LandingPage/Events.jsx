@@ -4,9 +4,9 @@ import about_bhartiyam from "../../assets/landing_page/about_bhartiyam.png";
 import View_more from "../../assets/landing_page/View_more.png";
 import Cards from "../EvenCard";
 import event1 from "../../assets/events/cultural.webp"
-import event2 from "../../assets/events/jam.jpg"
-import event3 from "../../assets/events/mizija.jpg"
-import event4 from "../../assets/events/rhap.jpg"
+import event2 from "../../assets/events/euphoria.jpeg"
+import event3 from "../../assets/events/arcade.jpeg"
+import event4 from "../../assets/events/lc.jpg"
 import event5 from "../../assets/events/start.jpg"
 import event6 from "../../assets/events/think.jpg"
 import { useNavigate } from "react-router-dom";
@@ -40,21 +40,21 @@ function Events() {
       description: "Description 1",
     },
     {
-      title: "Jam",
-      date: "March 1, 2025",
+      title: "Fashion Euphoria",
+      date: "FEB 28, 2025",
       location: "Location 2",
       image: event2,
       description: "Description 2",
     },
     {
-      title: "Mizaaj",
+      title: "Arcade",
       date: "March 2, 2025",
       location: "Location 3",
       image: event3,
       description: "Description 3",
     },
     {
-      title: "Dastak",
+      title: "Bayaan",
       date: "March 3, 2025",
       location: "Location 4",
       image: event4,

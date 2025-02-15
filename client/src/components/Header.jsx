@@ -157,7 +157,7 @@ const Header = () => {
             Schedule
           </Link>
           <Link to="/community-profile" className="text-white font-semibold hover:underline">
-            Bhartiyans
+            BVPians
           </Link>
           <Link to="/user-profile" className="text-white font-semibold hover:underline">
             <User size={20} className="inline-block mr-2" />
@@ -218,6 +218,9 @@ const Header = () => {
         </Link>
         <Link to="/schedule" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
           Schedule
+        </Link>
+        <Link to="/community-profile" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          BVPians
         </Link>
         <Link to="/user-profile" className="hover:underline flex items-center" onClick={() => setIsMenuOpen(false)}>
           <User size={24} className="inline-block mr-2" />

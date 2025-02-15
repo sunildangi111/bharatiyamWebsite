@@ -4,7 +4,7 @@ import about_bhartiyam from "../../assets/landing_page/about_bhartiyam.png";
 import View_more from "../../assets/landing_page/viewmore.png";
 import Cards from "../Card";
 import { Link } from "react-router-dom";
-import Ajay_patidar from '../../assets/team/Ajay_Patidar_IT (1).jpg'
+import Ajay_patidar from '../../assets/team/Ajay.jpg'
 import anupam_sharma from '../../assets/team/anupam_sharma_cse.jpg'
 import NimishMittal from '../../assets/team/NimishMittal_IT.jpg'
 
@@ -28,7 +28,7 @@ const data = [
     {
         image_src: Ajay_patidar,
         member_name: "Ajay Patidar",
-        designation: "Team manager",
+        designation: "Team Manager",
         insta_link: "https://www.instagram.com/ajay_.patidar/",
         linkedin_link: "https://www.linkedin.com/in/ajay-patidarit/",
     },

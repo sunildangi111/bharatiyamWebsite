@@ -4,9 +4,6 @@ import about_bhartiyam from "../../assets/landing_page/about_bhartiyam.png";
 import View_more from "../../assets/landing_page/viewmore.png";
 import Cards from "../Card";
 import { Link } from "react-router-dom";
-import Ajay_patidar from '../../assets/team/Ajay_Patidar_IT (1).jpg'
-import anupam_sharma from '../../assets/team/anupam_sharma_cse.jpg'
-import NimishMittal from '../../assets/team/NimishMittal_IT.jpg'
 import shaleen from '../../assets/team/shaleen.jpg'
 import rishika from '../../assets/team/rishika.jpg'
 import mayuresh from '../../assets/team/mayur.jpg'

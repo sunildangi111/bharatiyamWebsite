@@ -1,8 +1,6 @@
 import React from "react";
 
 const mixedData = [
-  { type: "club", src: "/images/events_poster/lc.jpg", link: "/clubs" }, 
-  { type: "club", src: "/images/events_poster/irshaad.jpg", link: "/clubs" }, 
   { type: "department", src: "/images/events_poster/csbs_zez.png", link: "/departments" },
   { type: "department", src: "/images/events_poster/ECSA_poster.jpg", link: "/departments" },
   { type: "department", src: "/images/events_poster/ETSA_ciphir x.png", link: "/departments" }, 
@@ -13,6 +11,8 @@ const mixedData = [
   { type: "department", src: "/images/events_poster/Rangbhoomi.png", link: "/clubs" },
   { type: "department", src: "/images/events_poster/raqs_feet_and_fleet.jpg", link: "/clubs" },
   { type: "department", src: "/images/events_poster/raqs_supernova.jpg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/euphoria.jpeg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/arcade.jpeg", link: "/departments" }, 
   
 ];
 
@@ -39,7 +39,7 @@ const Header = () => {
             
             {index === 1 && (
               <div className="h-full flex items-center justify-center cursor-pointer">
-                <span className="text-[2.5vw] sm:text-xl lg:text-3xl font-jersey-25 text-white">CONCERTS</span>
+                <span className="text-[2.5vw] sm:text-xl lg:text-3xl font-jersey-25 text-white">HUMOR FEST</span>
               </div>
             )}
             
