@@ -12,6 +12,7 @@ const WordFromPrincipal = () => {
               src="https://firebasestorage.googleapis.com/v0/b/ampplex-4d487.appspot.com/o/sponsors%2F1613977366867%202.png?alt=media&token=a76523e9-76ee-4a73-a402-edea08d67c12"
               alt="Principal placeholder"
               className="w-full h-full object-cover"
+              lazy="loading"
             />
           </div>
         </div>
@@ -19,7 +20,7 @@ const WordFromPrincipal = () => {
         {/* Message Container */}
         <div className="w-full md:w-2/3 bg-pink-500 rounded-2xl p-6">
           <h2 className="text-5xl font-jersey-25 mb-4 text-black">
-            Word from Principal
+            A Word from the Principal
           </h2>
 
           <p className="text-black mb-6">
@@ -33,7 +34,7 @@ const WordFromPrincipal = () => {
           <div className="text-right">
             <p className="text-black font-medium">From</p>
             <p className="text-black font-medium">Principal</p>
-            <p className="text-black font-medium">Principal Name</p>
+            <p className="text-black font-jersey-25 font-medium text-xl">Dr. Rajesh Prasad</p>
           </div>
         </div>
       </div>
@@ -46,7 +47,7 @@ const WordFromPrincipal = () => {
         {/* Message Container */}
         <div className="w-full md:w-2/3 bg-[#03c0ff] rounded-2xl p-6">
           <h2 className="text-5xl font-jersey-25 mb-4 text-black">
-            Word from Vice Principal
+            A Word from the Vice Principal
           </h2>
 
           <p className="text-black mb-6">
@@ -59,18 +60,20 @@ const WordFromPrincipal = () => {
 
           <div className="text-right">
             <p className="text-black font-medium">From</p>
-            <p className="text-black font-medium">Principal</p>
-            <p className="text-black font-medium">Principal Name</p>
+            <p className="text-black font-medium">Vice-Principal</p>
+            <p className="text-black font-jersey-25 font-medium text-xl">Dr. Sachin Chavan 
+            </p>
           </div>
         </div>
 
         {/* Principal's Photo Container */}
         <div className="w-full md:w-1/3 bg-gray-200 rounded-xl overflow-hidden">
-          <div className="aspect-[3/4]">
+          <div className="aspect-[3/3]">
             <img
-              src="/images/viceprincipal/vice.png"
+              src="/images/viceprincipal/sachin.jpg"
               alt="Principal placeholder"
               className="w-full h-full object-cover"
+              lazy="loading"
             />
           </div>
         </div>
@@ -86,6 +89,7 @@ const WordFromPrincipal = () => {
               src="https://firebasestorage.googleapis.com/v0/b/ampplex-4d487.appspot.com/o/sponsors%2F1736095874679.png?alt=media&token=e7a1e618-5a64-488f-a88a-aea8df6063ec"
               alt="Principal placeholder"
               className="w-full h-full object-cover scale-125"
+              lazy="loading"
             />
           </div>
         </div>
@@ -93,7 +97,7 @@ const WordFromPrincipal = () => {
         {/* Message Container */}
         <div className="w-full md:w-2/3 bg-[#ff6d1f] rounded-2xl p-6">
           <h2 className="text-5xl font-jersey-25 mb-4 text-black">
-            Word from Vice Principal
+            A Word from the Vice Principal
           </h2>
 
           <p className="text-black mb-6">
@@ -106,8 +110,8 @@ const WordFromPrincipal = () => {
 
           <div className="text-right">
             <p className="text-black font-medium">From</p>
-            <p className="text-black font-medium">Principal</p>
-            <p className="text-black font-medium">Principal Name</p>
+            <p className="text-black font-medium">Vice-Principal</p>
+            <p className="text-black font-jersey-25 font-medium text-xl">Dr. Sunita Jadhav</p>
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import React from 'react';
 
 function Event_Highlight() {
     return (
-        <div className="flex items-center justify-center w-1/2">
+        <div className="flex items-center justify-center w-[85vw] md:w-1/2">
             <div className="relative w-full h-0" style={{ paddingBottom: "56.25%" }}>
                 <iframe
                     className="absolute top-0 left-0 w-full h-full"

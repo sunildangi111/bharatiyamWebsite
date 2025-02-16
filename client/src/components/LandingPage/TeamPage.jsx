@@ -1,10 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
 import about_bhartiyam from "../../assets/landing_page/about_bhartiyam.png";
-import View_more from "../../assets/landing_page/View_more.png";
+import View_more from "../../assets/landing_page/viewmore.png";
 import Cards from "../Card";
 import { Link } from "react-router-dom";
-import Ajay_patidar from '../../assets/team/Ajay_Patidar_IT (1).jpg'
+import Ajay_patidar from '../../assets/team/Ajay.jpg'
 import anupam_sharma from '../../assets/team/anupam_sharma_cse.jpg'
 import NimishMittal from '../../assets/team/NimishMittal_IT.jpg'
 
@@ -13,7 +13,7 @@ const data = [
     {
         image_src: anupam_sharma,
         member_name: "Anupam Sharma",
-        designation: "Head",
+        designation: "Lead",
         insta_link:
             "https://www.instagram.com/the_anupamsharma7?igsh=M29wNHE0eDJkZXM1",
         linkedin_link: "https://www.linkedin.com/in/anupam-sharma7/ ",
@@ -21,14 +21,14 @@ const data = [
     {
         image_src: NimishMittal,
         member_name: "Nimish Mittal",
-        designation: "CO-HEAD",
+        designation: "Co-Lead",
         insta_link: "https://www.instagram.com/dev.nimishmittal/",
         linkedin_link: "https://www.linkedin.com/in/nimishmittaldev/",
     },
     {
         image_src: Ajay_patidar,
         member_name: "Ajay Patidar",
-        designation: "Team manager",
+        designation: "Team Manager",
         insta_link: "https://www.instagram.com/ajay_.patidar/",
         linkedin_link: "https://www.linkedin.com/in/ajay-patidarit/",
     },
@@ -52,10 +52,10 @@ function Events() {
     };
 
     return (
-        <div className="text-white min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-10 relative">
+        <div className="text-white min-h-screen flex flex-col items-center justify-center p-4 md:p-6 lg:p-10 relative">
             {/* Title */}
-            <div className="w-full md:w-3/4 lg:w-2/5 px-4 md:px-6 lg:px-10 mb-5 lg:ml-40">
-                <h2 className="font-jersey-25 text-4xl md:text-5xl lg:text-7xl">Team Page</h2>
+            <div className="w-full md:w-3/4 lg:w-2/5 px-4 md:px-6 lg:px-10 mb-10 ">
+                <h2 className="font-jersey-25 text-4xl md:text-5xl lg:text-7xl text-nowrap">Meet Our Team</h2>
             </div>
             {/* Grid Container for Images */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 w-full max-w-6xl px-4">

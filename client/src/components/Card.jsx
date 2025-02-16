@@ -33,10 +33,10 @@ const Cards = ({ pinkPrimary, member_name, designation, image_src, insta_link, l
             <p className="text-gray-600 text-sm mb-4">{designation}</p>
             <div className="flex justify-between items-center">
               <div className="flex justify-start space-x-3">
-                <a href={insta_link}>
+                <a href={insta_link} target='_blank'>
                   <Instagram className="w-6 h-6 text-pink-500 cursor-pointer hover:text-pink-700 transition" />
                 </a>
-                <a href={linkedin}>
+                <a href={linkedin} target='_blank'>
                   <Linkedin className="w-6 h-6 text-blue-500 cursor-pointer hover:text-pink-700 transition" />
                 </a>
                 {/* <Instagram className="w-6 h-6 text-pink-500 cursor-pointer hover:text-pink-700 transition" /> */}

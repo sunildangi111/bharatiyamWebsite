@@ -3,7 +3,12 @@ import { motion } from "framer-motion";
 import about_bhartiyam from "../../assets/landing_page/about_bhartiyam.png";
 import View_more from "../../assets/landing_page/View_more.png";
 import Cards from "../EvenCard";
-import event1 from "../../assets/events/event1.jpg"
+import event1 from "../../assets/events/cultural.webp"
+import event2 from "../../assets/events/euphoria.jpeg"
+import event3 from "../../assets/events/arcade.jpeg"
+import event4 from "../../assets/events/lc.jpg"
+import event5 from "../../assets/events/start.jpg"
+import event6 from "../../assets/events/think.jpg"
 import { useNavigate } from "react-router-dom";
 
 function Events() {
@@ -28,45 +33,45 @@ function Events() {
 
   const event_data = [
     {
-      title: "Event 1",
+      title: "Cultural Night",
       date: "Feb 28, 2025",
       location: "Location 1",
       image: event1,
       description: "Description 1",
     },
     {
-      title: "Event 2",
-      date: "March 1, 2025",
+      title: "Fashion Euphoria",
+      date: "FEB 28, 2025",
       location: "Location 2",
-      image: event1,
+      image: event2,
       description: "Description 2",
     },
     {
-      title: "Event 3",
+      title: "Arcade",
       date: "March 2, 2025",
       location: "Location 3",
-      image: event1,
+      image: event3,
       description: "Description 3",
     },
     {
-      title: "Event 4",
+      title: "Bayaan",
       date: "March 3, 2025",
       location: "Location 4",
-      image: event1,
+      image: event4,
       description: "Description 4",
     },
     {
-      title: "Event 5",
+      title: "Startup PitchFest",
       date: "March 4, 2025",
       location: "Location 5",
-      image: event1,
+      image: event5,
       description: "Description 5",
     },
     {
-      title: "Event 6",
+      title: "Think in a Blink",
       date: "March 5, 2025",
       location: "Location 6",
-      image: event1,
+      image: event6,
       description: "Description 6",
     },
   ]
@@ -74,8 +79,8 @@ function Events() {
   return (
     <div className="text-white min-h-screen flex flex-col items-center p-4 md:p-6 lg:p-10 relative">
       {/* Title */}
-      <div className="w-full md:w-3/4 lg:w-2/5 px-4 md:px-6 lg:px-10 mb-5 lg:ml-40">
-        <h2 className="font-jersey-25 text-4xl md:text-5xl lg:text-7xl">Event's</h2>
+      <div className="w-full md:w-3/4 lg:w-2/5 px-4 md:px-6 lg:px-10 mb-5 lg:ml-0">
+        <h2 className="font-jersey-25 text-4xl md:text-5xl lg:text-7xl text-center">Events</h2>
       </div>
 
       {/* Grid Container for Images */}
@@ -90,9 +95,8 @@ function Events() {
               variants={cardVariants}
               className="group relative flex justify-center"
             >
-              <Cards title={_.title} description={_.description} 
-              img_url={_.image} date={_.date}
-              location={_.location}
+              <Cards title={_.title} 
+              img_url={_.image} 
               />
             </motion.div>
           ))}
