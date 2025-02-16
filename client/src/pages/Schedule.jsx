@@ -1,20 +1,219 @@
-import React from 'react'
-import group74 from "../assets/images/TeamPage/Group 74.png";
-import RetroSnakeGame from './RetroSnakeGame';
+import React, { useState, useEffect } from "react";
+import { supabase } from "../supabase/supabaseClient";
+import Loading from "../components/Loading";
+
+const useMediaQuery = (query) => {
+  const [matches, setMatches] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    setMatches(media.matches);
+
+    const listener = (e) => setMatches(e.matches);
+    media.addEventListener("change", listener);
+
+    return () => media.removeEventListener("change", listener);
+  }, [query]);
+
+  return matches;
+};
 
 const Schedule = () => {
-    return (
-        <div className='text-center font-jersey-25 text-2xl mt-24'>
-            <RetroSnakeGame />;
-            {/* <div className="flex justify-center mt-[-20%]">
-                <img
-                    src={group74}
-                    alt="Above Footer Image"
-                    className="w-full h-full object-cover mb-[-2%]"
-                />
-            </div> */}
-        </div>
-    )
-}
+  const [events, setEvents] = useState([]);
+  const [filteredEvents, setFilteredEvents] = useState([]);
+  const [selectedDate, setSelectedDate] = useState('');
+  const [selectedType, setSelectedType] = useState('');
+  const [loading, setLoading] = useState(true);
 
-export default Schedule
+  const isMobile = useMediaQuery('(max-width: 768px)');
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("events1")
+          .select("*");
+          
+        if (error) {
+          console.error("Error fetching events:", error);
+          return;
+        }
+        
+        setEvents(data);
+        setFilteredEvents(data);
+      } catch (error) {
+        console.error("Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
+  }, []);
+
+  const handleDateFilter = (date) => {
+    setSelectedDate(date);
+    filterEvents(date, selectedType);
+  };
+
+  const handleTypeFilter = (type) => {
+    setSelectedType(type);
+    filterEvents(selectedDate, type);
+  };
+
+  const filterEvents = (date, type) => {
+    let filtered = events;
+
+    if (date) {
+      filtered = filtered.filter((event) => event.date === date);
+    }
+
+    if (type) {
+      filtered = filtered.filter((event) => event.category === type);
+    }
+
+    setFilteredEvents(filtered);
+  };
+
+  const dates = ['All', '2025-02-28', '2025-03-01', '2025-03-02', '2025-03-3', '2025-03-4'];
+  const types = ['All', 'Cultural', 'Technical'];
+
+  if (loading) {
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-[#0f0f17]">
+        <Loading />
+      </div>
+    );
+  }
+
+  return (
+    <div className='bg-gradient-to-b from-purple-900 min-h-screen to-pink-800 font-sans'>
+      <div className="container mx-auto px-4 py-8">
+        <h1 className="text-3xl md:text-5xl text-white font-jersey-25 font-bold text-center mb-8 mt-10 md:mt-20">
+          Schedule
+        </h1>
+
+        {/* Unified Filter Section */}
+        <div className="mb-8">
+          {/* Date Filters */}
+          <div className={`grid ${isMobile ? 'grid-cols-1 gap-4' : 'grid-cols-6 gap-4'} mb-8`}>
+            {isMobile ? (
+              <select
+                value={selectedDate}
+                onChange={(e) => handleDateFilter(e.target.value)}
+                className="w-full px-4 py-3 rounded-md border border-gray-300 bg-white font-bold text-base"
+              >
+                <option value="">Select Date</option>
+                {dates.map((date, index) => (
+                  <option key={date} value={date === 'All' ? '' : date}>
+                    {date === 'All' ? 'All Days' : `Day ${index}`}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              dates.map((date, index) => (
+                <button
+                  key={date}
+                  onClick={() => handleDateFilter(date === 'All' ? '' : date)}
+                  className={`px-4 py-3 rounded-md transition-colors ${
+                    (date === 'All' ? !selectedDate : selectedDate === date)
+                      ? 'bg-white font-bold text-pink-800'
+                      : 'bg-pink-600 text-white font-bold hover:bg-gray-100 hover:text-pink-800'
+                  }`}
+                >
+                  {date === 'All' ? 'All Days' : `Day ${index}`}
+                </button>
+              ))
+            )}
+          </div>
+
+          <div className={`${isMobile ? 'flex flex-col gap-4' : 'flex gap-6'}`}>
+            {/* Event Type Filters */}
+            <div className={`${isMobile ? 'w-full' : 'w-48'} mb-4`}>
+              {isMobile ? (
+                <select
+                  value={selectedType}
+                  onChange={(e) => handleTypeFilter(e.target.value)}
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 bg-white font-bold text-base"
+                >
+                  <option value="">Select Event Type</option>
+                  {types.map((type) => (
+                    <option key={type} value={type === 'All' ? '' : type}>
+                      {type} Event
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  {types.map((type) => (
+                    <button
+                      key={type}
+                      onClick={() => handleTypeFilter(type === 'All' ? '' : type)}
+                      className={`w-full px-6 py-3 rounded-md transition-colors ${
+                        (type === 'All' ? !selectedType : selectedType === type)
+                          ? 'bg-white font-bold text-pink-800'
+                          : 'bg-pink-600 text-white font-bold hover:bg-gray-100 hover:text-pink-800'
+                      }`}
+                    >
+                      {type} Event
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Unified Table */}
+            <div className="flex-1 overflow-x-auto">
+              {filteredEvents.length > 0 ? (
+                <div className="w-full">
+                  <table className="min-w-full bg-white rounded-xl border-collapse">
+                    <thead>
+                      <tr>
+                        <th className="py-3 px-4 border-b text-left">Date/Time</th>
+                        <th className="py-3 px-4 border-b text-left">Event Name</th>
+                        <th className="py-3 px-4 border-b text-left">Event Type</th>
+                        <th className="py-3 px-4 border-b text-left">Venue</th>
+                        <th className="py-3 px-4 border-b text-center">Details</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredEvents.map((event, index) => (
+                        <tr key={index} className="hover:bg-gray-50">
+                          <td className="py-3 px-4 border-b">
+                            <div>{event.date}</div>
+                            <div className="text-gray-600 text-sm">{event.time}</div>
+                          </td>
+                          <td className="py-3 px-4 border-b">{event.title}</td>
+                          <td className="py-3 px-4 border-b">{event.type}</td>
+                          <td className="py-3 px-4 border-b">{event.location}</td>
+                          <td className="py-3 px-4 border-b text-center">
+                            <button className="bg-purple-800 px-4 py-2 rounded-xl hover:bg-purple-700 transition-colors">
+                              <a
+                                href={event.detailsLink}
+                                className="text-white text-sm md:text-base whitespace-nowrap"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {isMobile ? 'View' : 'View Details'}
+                              </a>
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="text-center py-8 text-white font-bold text-xl">
+                  No events found
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Schedule;
