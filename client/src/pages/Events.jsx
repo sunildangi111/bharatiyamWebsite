@@ -13,6 +13,10 @@ const mixedData = [
   { type: "department", src: "/images/events_poster/raqs_supernova.jpg", link: "/clubs" },
   { type: "department", src: "/images/events_poster/euphoria.jpeg", link: "/clubs" },
   { type: "department", src: "/images/events_poster/arcade.jpeg", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/Chemical_Perfume.jpg", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/ArthAarambh_.png", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/raag_rang.jpeg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/BitBlaze_logo.png", link: "/departments" },
   
 ];
 

@@ -7,8 +7,8 @@ import event1 from "../../assets/events/cultural.webp"
 import event2 from "../../assets/events/euphoria.jpeg"
 import event3 from "../../assets/events/arcade.jpeg"
 import event4 from "../../assets/events/lc.jpg"
-import event5 from "../../assets/events/start.jpg"
-import event6 from "../../assets/events/think.jpg"
+import event5 from "../../assets/events/raag_rang_poster.png"
+import event6 from "../../assets/events/BitBlaze_Poster.jpg"
 import { useNavigate } from "react-router-dom";
 
 function Events() {
@@ -61,14 +61,14 @@ function Events() {
       description: "Description 4",
     },
     {
-      title: "Startup PitchFest",
+      title: "Raag Rang",
       date: "March 4, 2025",
       location: "Location 5",
       image: event5,
       description: "Description 5",
     },
     {
-      title: "Think in a Blink",
+      title: "BitBlaze",
       date: "March 5, 2025",
       location: "Location 6",
       image: event6,

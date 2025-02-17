@@ -1,0 +1,52 @@
+{
+    "events": [
+      {
+        "name": "Cultural Dance Performance",
+        "date": "2025-02-10",
+        "time": "14:00",
+        "type": "Cultural",
+        "venue": "Main Auditorium",
+        "details": "Traditional dance performances from various regions"
+      },
+      {
+        "name": "Tech Workshop",
+        "date": "2025-02-10",
+        "time": "10:00",
+        "type": "Technical",
+        "venue": "Lab 101",
+        "details": "Introduction to React Development"
+      },
+      {
+        "name": "Music Festival",
+        "date": "2025-02-11",
+        "type": "Cultural",
+        "time": "16:00",
+        "venue": "Open Air Theater",
+        "details": "Live performances by local bands"
+      },
+      {
+        "name": "Coding Competition",
+        "date": "2025-02-12",
+        "type": "Technical",
+        "time": "09:00",
+        "venue": "Computer Center",
+        "details": "Competitive programming challenge"
+      },
+      {
+        "name": "Art Exhibition",
+        "date": "2025-02-13",
+        "type": "Cultural",
+        "time": "11:00",
+        "venue": "Art Gallery",
+        "details": "Display of student artwork"
+      },
+      {
+        "name": "Tech Talk",
+        "date": "2025-02-14",
+        "type": "Technical",
+        "time": "15:00",
+        "venue": "Conference Hall",
+        "details": "Latest trends in AI and Machine Learning"
+      }
+    ]
+  }
