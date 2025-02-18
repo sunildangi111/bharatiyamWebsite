@@ -72,13 +72,17 @@ const router = createBrowserRouter([
       {
         path: '/departments',
         element: (
+          <AuthLayout authentication={true}>
           <Department />
+          </AuthLayout>
         ),
       },
       {
         path: '/clubs',
         element: (
+          <AuthLayout authentication={true}>
           <Clubs />
+          </AuthLayout>
         ),
       },
       {
