@@ -12,6 +12,8 @@ export const AdminDashboard = () => {
     time: "",
     location: "",
     description: "",
+    type: "",
+    category: "",
     image_url: "",
     banner_url: "",
     iframe_url: "",
@@ -143,6 +145,8 @@ export const AdminDashboard = () => {
       time: formData.time,
       location: formData.location,
       description: formData.description,
+      type: formData.type,
+      category:formData.category,
       image_url,
       banner_url,
       iframe_url: formData.iframe_url,
@@ -184,6 +188,8 @@ export const AdminDashboard = () => {
       time: "",
       location: "",
       description: "",
+      type: "",
+      category: "",
       image_url: "",
       banner_url: "",
       iframe_url: "",
@@ -211,6 +217,8 @@ export const AdminDashboard = () => {
       date: event.date,
       time: event.time,
       location: event.location,
+      type: event.type,
+      category: event.category,
       description: event.description || "",
       image_url: event.image_url || "",
       banner_url: event.banner_url || "",
@@ -304,6 +312,26 @@ export const AdminDashboard = () => {
               <textarea
                 name="description"
                 value={formData.description}
+                onChange={handleChange}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Event TYPE</label>
+              <textarea
+                name="description"
+                value={formData.type}
+                onChange={handleChange}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Event Category </label>
+              <textarea
+                name="description"
+                value={formData.category}
                 onChange={handleChange}
                 className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
               />
