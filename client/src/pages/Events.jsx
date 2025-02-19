@@ -3,7 +3,7 @@ import React from "react";
 const mixedData = [
   { type: "department", src: "/images/events_poster/csbs_zez.png", link: "/departments" },
   { type: "department", src: "/images/events_poster/ECSA_poster.jpg", link: "/departments" },
-  { type: "department", src: "/images/events_poster/ETSA_ciphir x.png", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/ETSA_ciphir x.jpg", link: "/departments" }, 
   { type: "department", src: "/images/events_poster/Tech_Carnival_Logo.png", link: "/departments" }, 
   { type: "department", src: "/images/events_poster/Izhaar.jpg", link: "/clubs" },
   { type: "department", src: "/images/events_poster/irshaad.jpg", link: "/clubs" },
@@ -36,17 +36,27 @@ const Header = () => {
             key={index}
             className="w-28 h-14 sm:w-44 sm:h-22 md:w-48 md:h-24 lg:w-52 lg:h-28 bg-contain bg-center bg-no-repeat"
             style={{ backgroundImage: "url('/images/eventsHeaderBox.png')" }}
-            onClick={() => handleScrollToSection(index === 0 ? 'events-section' : 'concerts-section')}
+            onClick={() => handleScrollToSection(
+              index === 0 ? 'events-section' :
+              index === 1 ? 'concerts-section' :
+              'podcast-section'
+            )}
           >
             {index === 0 && (
               <div className="h-full flex items-center justify-center cursor-pointer">
-                <span className="text-[2.5vw] sm:text-xl lg:text-3xl font-jersey-25 text-white">COMPETITION</span>
+                <span className="text-[2.5vw] sm:text-xl lg:text-3xl font-jersey-25 text-white">COMPETITIONS</span>
               </div>
             )}
             
             {index === 1 && (
               <div className="h-full flex items-center justify-center cursor-pointer">
                 <span className="text-[2.5vw] sm:text-xl lg:text-3xl font-jersey-25 text-white">HUMOR FEST</span>
+              </div>
+            )}
+
+            {index === 2 && (
+              <div className="h-full flex items-center justify-center cursor-pointer">
+                <span className="text-[2.5vw] sm:text-xl lg:text-3xl font-jersey-25 text-white">PODCAST</span>
               </div>
             )}
             
@@ -105,6 +115,21 @@ const Events = () => {
     // { type: "department", src: "/images/dept.jpg", link: "/departments" }, 
   ];
 
+  const PodcastData = [
+    { type: "club", src: "/images/events_poster/Podcast.png", link: "/clubs" },  
+    
+   
+    
+    // { type: "club", src: "/images/background.png", link: "/clubs" }, 
+    // { type: "department", src: "../../assets/dept.jpg", link: "/departments" }, 
+    // { type: "club", src: "/images/background.png", link: "/clubs" }, 
+    // { type: "department", src: "/images/dept.jpg", link: "/departments" }, 
+    // { type: "club", src: "/images/background.png", link: "/clubs" }, 
+    // { type: "department", src: "/images/dept.jpg", link: "/departments" }, 
+    // { type: "club", src: "/images/background.png", link: "/clubs" }, 
+    // { type: "department", src: "/images/dept.jpg", link: "/departments" }, 
+  ];
+
   return (
     <div className="relative bg-cover bg-center min-h-screen py-10" style={{ backgroundImage: "url('/images/background.png')" }}>
       <div className="absolute inset-0 bg-black/40 backdrop-brightness-105"></div>
@@ -112,7 +137,8 @@ const Events = () => {
         <Header />
         <div className="mt-4 sm:mt-8">
           <Section id="concerts-section" title="HUMOR FEST" data={concertsData} />
-          <Section id="events-section" title="COMPETITION" data={mixedData} />
+          <Section id="events-section" title="COMPETITIONS" data={mixedData} />
+          <Section id="podcast-section" title="PODCAST" data={PodcastData} />
         </div>
       </div>
     </div>
