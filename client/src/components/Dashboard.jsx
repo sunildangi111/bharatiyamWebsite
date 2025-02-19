@@ -12,6 +12,7 @@ function Dashboard() {
     const user = useSelector((state) => state.userAuth.user);
     const navigate = useNavigate();
     console.log("User Offline: ",user.role)
+    
     return (
         <div>
             <h1>Dashboard</h1>

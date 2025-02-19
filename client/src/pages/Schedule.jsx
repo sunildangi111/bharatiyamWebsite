@@ -75,7 +75,7 @@ const Schedule = () => {
     setFilteredEvents(filtered);
   };
 
-  const dates = ['All', '2025-02-28', '2025-03-01', '2025-03-02', '2025-03-3', '2025-03-4'];
+  const dates = ['All', '2025-02-24' , '2025-02-25' , '2025-02-26', '2025-02-28', '2025-03-01'];
   const types = ['All', 'Cultural', 'Technical'];
 
   if (loading) {
