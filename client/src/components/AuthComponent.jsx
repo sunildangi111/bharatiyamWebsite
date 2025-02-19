@@ -32,12 +32,10 @@ const AuthComponent = () => {
     const user = useSelector((state) => state.userAuth.user);
     const navigate = useNavigate();
 
-
     useEffect(() => {
         // authService.signOut()
         setLoading(true)
     }, [])
-
 
     const signInWithGoogle = async () => {
         try {
@@ -68,8 +66,6 @@ const AuthComponent = () => {
     };
 
     const checkUserProfile = async (userId) => {
-
-        console.log("Checking profile for userId:", userId);
 
         if (!userId) {
             console.error("User ID is undefined or null.");
@@ -125,7 +121,6 @@ const AuthComponent = () => {
 
             try {
                 const { data: { user: fetchedUser }, error: authError } = await supabase.auth.getUser();
-                console.log("Retrieved user: ", fetchedUser);
             } catch (err) {
                 console.error("Error fetching user profile:", err.message);
             }

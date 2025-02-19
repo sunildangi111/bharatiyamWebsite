@@ -4,6 +4,7 @@ const mixedData = [
   { type: "department", src: "/images/events_poster/csbs_zez.png", link: "/departments" },
   { type: "department", src: "/images/events_poster/ECSA_poster.jpg", link: "/departments" },
   { type: "department", src: "/images/events_poster/ETSA_ciphir x.png", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/Tech_Carnival_Logo.png", link: "/departments" }, 
   { type: "department", src: "/images/events_poster/Izhaar.jpg", link: "/clubs" },
   { type: "department", src: "/images/events_poster/irshaad.jpg", link: "/clubs" },
   { type: "department", src: "/images/events_poster/lc_AmongThem.jpg", link: "/clubs" },
@@ -11,8 +12,14 @@ const mixedData = [
   { type: "department", src: "/images/events_poster/Rangbhoomi.png", link: "/clubs" },
   { type: "department", src: "/images/events_poster/raqs_feet_and_fleet.jpg", link: "/clubs" },
   { type: "department", src: "/images/events_poster/raqs_supernova.jpg", link: "/clubs" },
-  { type: "department", src: "/images/events_poster/euphoria.jpeg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/fashion_euphoria_logo.png", link: "/clubs" },
   { type: "department", src: "/images/events_poster/arcade.jpeg", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/Chemical_Perfume.jpg", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/ArthAarambh_.png", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/raag_rang.jpeg", link: "/clubs" },
+  { type: "department", src: "/images/events_poster/BitBlaze_logo.png", link: "/departments" },
+  { type: "department", src: "/images/events_poster/Techno-Kshetra.jpg", link: "/departments" },
+  { type: "department", src: "/images/events_poster/VRcade.jpg", link: "/departments" },
   
 ];
 
@@ -84,7 +91,10 @@ const Section = ({ title, data, id }) => {
 
 const Events = () => {
   const concertsData = [
-    // { type: "club", src: "/images/background.png", link: "/clubs" }, 
+    { type: "club", src: "/images/events_poster/gfg_logo.jpeg", link: "/clubs" },  
+    
+   
+    
     // { type: "club", src: "/images/background.png", link: "/clubs" }, 
     // { type: "department", src: "../../assets/dept.jpg", link: "/departments" }, 
     // { type: "club", src: "/images/background.png", link: "/clubs" }, 
@@ -101,8 +111,8 @@ const Events = () => {
       <div className="relative z-10">
         <Header />
         <div className="mt-4 sm:mt-8">
+          <Section id="concerts-section" title="HUMOR FEST" data={concertsData} />
           <Section id="events-section" title="COMPETITION" data={mixedData} />
-          <Section id="concerts-section" title="" data={concertsData} />
         </div>
       </div>
     </div>
