@@ -128,6 +128,9 @@ const Header = () => {
         </svg>
 
         <div className="hidden md:flex h-min-full left-14 absolute items-center pr-32 justify-evenly w-[50%]">
+        <Link to="/" className="text-white font-semibold hover:underline">
+            Home
+          </Link>
           <Link to="/about" className="text-white font-semibold hover:underline">
             About
           </Link>
@@ -198,6 +201,9 @@ const Header = () => {
           </div>
         </div>
 
+        <Link to="/" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
+          Home
+        </Link>
         <Link to="/about" className="hover:underline" onClick={() => setIsMenuOpen(false)}>
           About
         </Link>
