@@ -12,7 +12,6 @@ const Login = () => {
 
     useEffect(() => {
         if (user?.id) {
-            console.log("User authenticated, navigating to /profile...");
             navigate("/profile");
         }
     }, [user, navigate]);
@@ -27,8 +26,6 @@ const Login = () => {
                 return;
             }
 
-            console.log("Google Auth Response:", data);
-
             if (!data || !data.user) {
                 console.error("Sign-in failed: User data is missing.");
                 setIsLoading(false);
@@ -40,7 +37,6 @@ const Login = () => {
             localStorage.setItem("isAuthenticated", "true");
             localStorage.setItem("user", JSON.stringify(user));
             dispatch(setUser(user));
-            console.log("User dispatched to Redux:", user);
 
         } catch (error) {
             console.error("Sign-in Error:", error.message);

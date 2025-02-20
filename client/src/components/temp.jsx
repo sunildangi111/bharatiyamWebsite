@@ -18,17 +18,17 @@ const ProfilePage = () => {
         setIsLoading(true); // Show loader when fetching profile
         try {
             const user = await userService.getAuthenticatedUser(); // Assuming this function gets the current authenticated user
-            console.log("user: ", user);
+
 
             if (user) {
                 // Fetch user profile from the database
                 const data = await userService.getUserProfile(user.id);
-                console.log(data); // Should be an object now
+
                 console.log(data ? data.user_id : "No profile found");
 
                 if (data) {
                     // Profile exists, redirect to home page
-                    console.log("Profile exists, redirecting to home...");
+
                     navigate("/");
                 } else {
                     console.log("Profile does not exist or no data returned");

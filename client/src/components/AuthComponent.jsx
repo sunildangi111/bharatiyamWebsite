@@ -75,7 +75,6 @@ const AuthComponent = () => {
         try {
             const profile = await userService.getUserProfile(userId);
             if (profile) {
-                console.log("Profile found:", profile);
                 dispatch(setUser(profile))
                 dispatch(setProfile())
                 navigate("/user-dashboard");  // Navigate to homepage if profile exists

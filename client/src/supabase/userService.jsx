@@ -25,8 +25,6 @@ class UserService {
     async getUserProfile(userId) {
         const formattedUserId = uuidv4(userId);
 
-        console.log("Fetching profile for user_id:", userId);
-        console.log("Fetching profile for user_id:", userId, typeof userId);
 
         const isValidUUID = (uuid) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId);
         console.log(isValidUUID(userId)); // This should return true if it's a valid UUID
@@ -41,8 +39,6 @@ class UserService {
             console.error("Supabase error:", error.message);
             throw new Error(error.message);
         }
-
-        console.log("Query result:", data); // Log the fetched data
 
         // Ensure that data is an array and handle accordingly
         if (!data || data.length === 0) {
@@ -63,7 +59,7 @@ class UserService {
                 console.error("Supabase error:", error);
                 throw new Error(error.message);
             }
-            console.log("Fetched data:", data);
+
             return data;
         } catch (error) {
             console.error("Error in listAllUsers:", error);
