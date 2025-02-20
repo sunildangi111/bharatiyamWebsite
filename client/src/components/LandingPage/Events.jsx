@@ -140,12 +140,10 @@ function Events() {
         role="button"
         tabIndex={0}
         onClick={() => {
-          console.log("Button clicked!")
           navigate("/events");
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
-            console.log("Button clicked!");
             navigate("/events");
           }
         }}

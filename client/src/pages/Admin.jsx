@@ -48,7 +48,6 @@ const AdminLogin = () => {
     } else if (data.length > 0) {
       setSuccess(true);
       setError(null);
-      console.log('Login successful!');
       const token = generateRandomToken();
       localStorage.setItem('authToken', token);
       navigate("/admin/dashboard");
