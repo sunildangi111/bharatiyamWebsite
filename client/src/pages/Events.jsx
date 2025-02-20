@@ -3,7 +3,7 @@ import React from "react";
 const mixedData = [
   { type: "department", src: "/images/events_poster/csbs_zez.png", link: "/departments" },
   { type: "department", src: "/images/events_poster/ECSA_poster.jpg", link: "/departments" },
-  { type: "department", src: "/images/events_poster/ETSA_ciphir x.jpg", link: "/departments" }, 
+  { type: "department", src: "/images/events_poster/logoetsa.jpg", link: "/departments" }, 
   { type: "department", src: "/images/events_poster/Tech_Carnival_Logo.png", link: "/departments" }, 
   { type: "department", src: "/images/events_poster/Izhaar.jpg", link: "/clubs" },
   { type: "department", src: "/images/events_poster/irshaad.jpg", link: "/clubs" },
