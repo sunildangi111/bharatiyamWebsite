@@ -16,11 +16,8 @@ export default function Protected({ children, authentication = true }) {
         console.log("authStatus: ", authStatus);
         console.log("authentication: ", authentication);
         if (authentication && !authStatus) {
-            console.log("hey Pappu 2");
             navigate("/login"); // Redirect to login if not authenticated
         } else if (!authentication && authStatus) {
-            console.log("hey Pappu");
-            
             navigate("/"); // Redirect home if already authenticated
         }
 

@@ -1,15 +1,12 @@
-// Clubs.jsx
-"use client"
-
-import { createClient } from "@supabase/supabase-js"
-import { useEffect, useState } from "react"
-import group74 from "../assets/images/TeamPage/Group 74.png"
+import React, { useEffect, useState } from "react";
+import { createClient } from "@supabase/supabase-js";
+import group74 from "../assets/images/TeamPage/Group 74.png";
 import Loading from '../components/Loading';
-const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+
+const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY);
 
 const ClubEvents = () => {
-  const [clubEvents, setClubEvents] = useState({})
-
+  const [clubEvents, setClubEvents] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -19,40 +16,51 @@ const ClubEvents = () => {
           .from("events1")
           .select("*")
           .not("club", "is", null)
-          .eq("events", "club")
+          .eq("events", "club");
 
-        if (error) throw error
+        if (error) throw error;
 
         const eventsByClub = data.reduce((acc, event) => {
           if (event.club) {
             if (!acc[event.club]) {
-              acc[event.club] = []
+              acc[event.club] = [];
             }
-            acc[event.club].push(event)
+            acc[event.club].push(event);
           }
-          return acc
-        }, {})
+          return acc;
+        }, {});
 
-        setClubEvents(eventsByClub)
+        setClubEvents(eventsByClub);
       } catch (error) {
-        console.error("Error fetching events:", error.message)
+        console.error("Error fetching events:", error.message);
       } finally {
         setLoading(false);
       }
-    }
-    fetchEvents()
-  }, [])
+    };
+    fetchEvents();
+  }, []);
 
   const getDummyImage = () => {
-    return "/api/placeholder/80/80"
-  }
+    return "/api/placeholder/80/80";
+  };
+
+  const handleRegistration = (urls) => {
+    // Split URLs by comma and trim whitespace
+    const urlArray = urls.split(',').map(url => url.trim());
+    
+    // Open each URL in a new tab
+    urlArray.forEach(url => {
+      if (url) {
+        window.open(url, '_blank');
+      }
+    });
+  };
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center bg-[#0f0f17]">
       <Loading />
     </div>
   );
-
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-purple-900 via-purple-800 to-pink-800 py-16">
@@ -90,9 +98,9 @@ const ClubEvents = () => {
                       alt={event.title}
                       className="w-full h-full object-cover transition-all duration-300 hover:scale-110"
                       onError={(e) => {
-                        e.target.src = "/api/placeholder/80/80"
+                        e.target.src = "/api/placeholder/80/80";
                       }}
-                      lazy="loading"
+                      loading="lazy"
                     />
                   </div>
 
@@ -117,7 +125,7 @@ const ClubEvents = () => {
 
                 <div className="flex justify-end mt-3">
                   <button
-                    onClick={() => window.open(event.iframe_url, "_blank")}
+                    onClick={() => handleRegistration(event.iframe_url)}
                     className="bg-gradient-to-r from-pink-500 to-purple-600 text-white 
                            font-jersey-25 py-1 px-5 rounded-full text-xs font-medium 
                            transition-all duration-300 hover:shadow-[4px_4px_0_rgb(0,0,0)] 
@@ -139,7 +147,7 @@ const ClubEvents = () => {
         />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ClubEvents
+export default ClubEvents;
