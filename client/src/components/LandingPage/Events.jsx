@@ -13,11 +13,6 @@ import event7 from "../../assets/events/malang-rangotsav.png"
 import event8 from "../../assets/events/tech_carnival_poster.png"
 import event9 from "../../assets/events/Copy_of_The_Debate_Arena.png"
 import event10 from "../../assets/events/gdg_poster.jpeg"
-<<<<<<< HEAD
-import event11 from "../../assets/events/techno_poster.jpg"
-import event12 from "../../assets/events/research_poster.jpg"
-=======
->>>>>>> c3a9a71ef01db8c6dfcb6f72e9d752f8a10c6b7f
 import { useNavigate } from "react-router-dom";
 
 function Events() {
@@ -111,23 +106,6 @@ function Events() {
       image: event10,
       description: "Description 6",
     },
-<<<<<<< HEAD
-    {
-      title: "Techno Kshetra",
-      date: "March 5, 2025",
-      location: "Location 6",
-      image: event11,
-      description: "Description 6",
-    },
-    {
-      title: "Research Paper",
-      date: "March 5, 2025",
-      location: "Location 6",
-      image: event12,
-      description: "Description 6",
-    },
-=======
->>>>>>> c3a9a71ef01db8c6dfcb6f72e9d752f8a10c6b7f
   ]
 
   return (

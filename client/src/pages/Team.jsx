@@ -25,7 +25,6 @@ import Aadarsh_Shekhar from "../assets/team/aadarsh.jpg"
 import palak from "../assets/team/PalakMishra_CE.jpg"
 import ayush from "../assets/team/Ayush_Kumar_IT.png"
 import Goutam from "../assets/team/goutamprofile.jpg"
-import Aakriti from "../assets/team/Aakriti.jpg"
 import { motion } from "framer-motion"; // Correct
 
 const Team = () => {
@@ -175,15 +174,8 @@ const Team = () => {
       image_src: Goutam,
       member_name: "Goutam Sahu" ,
       designation: "Designer",
-      insta_link: " https://www.instagram.com/goutamsahu.in?igsh=ZWlmZG5tZzlld3dy",
-      linkedin_link: "https://www.linkedin.com/in/g0utam/",
-    },
-    {
-      image_src: Aakriti,
-      member_name: "Aakriti Jha",
-      designation: "Designer",
-      insta_link: "https://www.instagram.com/_aakritijha?igsh=YjA0Z3ZzYzBoYWRr",
-      linkedin_link: " https://www.linkedin.com/in/aakriti-jha-694ab6337/",
+      insta_link: "https://www.linkedin.com/in/g0utam/",
+      linkedin_link: " https://www.instagram.com/goutamsahu.in?igsh=ZWlmZG5tZzlld3dy",
     },
     
   ]
