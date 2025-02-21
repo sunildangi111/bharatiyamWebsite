@@ -12,6 +12,7 @@ import event6 from "../../assets/events/BitBlaze_Poster.jpg"
 import event7 from "../../assets/events/malang-rangotsav.png"
 import event8 from "../../assets/events/tech_carnival_poster.png"
 import event9 from "../../assets/events/Copy_of_The_Debate_Arena.png"
+import event10 from "../../assets/events/gdg_poster.jpeg"
 import { useNavigate } from "react-router-dom";
 
 function Events() {
@@ -96,6 +97,13 @@ function Events() {
       date: "March 5, 2025",
       location: "Location 6",
       image: event9,
+      description: "Description 6",
+    },
+    {
+      title: "Code With Comedy",
+      date: "March 5, 2025",
+      location: "Location 6",
+      image: event10,
       description: "Description 6",
     },
   ]
