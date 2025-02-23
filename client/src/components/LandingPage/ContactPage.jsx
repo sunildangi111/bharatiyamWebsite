@@ -7,6 +7,8 @@ import { Link } from "react-router-dom";
 import shaleen from '../../assets/team/shaleen.jpg'
 import rishika from '../../assets/team/rishika.jpg'
 import mayuresh from '../../assets/team/mayur.jpg'
+import Rohan_Deshpande from '../../assets/team/Rohan_Deshpande.jpeg'
+import Atul_Raj from "../../assets/team/Atul_Raj.jpeg"
 
   const data = [
     
@@ -30,6 +32,19 @@ import mayuresh from '../../assets/team/mayur.jpg'
       designation: "Central Treasurer",
       insta_link: "https://www.instagram.com/mayuresh_khilari?igsh=bDNia2czdnRkano0/",
       linkedin_link: "https://www.linkedin.com/in/mayuresh-khilari-a6770a249/",
+    },
+    {
+      image_src: Rohan_Deshpande,
+      member_name: "Rohan Deshpande",
+      designation: "Art Circle ( Deputy Joint Secretary)",
+      insta_link: "https://www.instagram.com/musical_.rohan/",
+      linkedin_link: "https://www.linkedin.com/in/rohan-deshpande-6763802a1/",
+    },
+    {
+      image_src: Atul_Raj,
+      member_name: "Atul Raj",
+      designation: "Art Circle ( Deputy Joint Secretary)",
+      linkedin_link: "https://www.linkedin.com/in/atul-raj-a1238225a/",
     },
   ];
 
