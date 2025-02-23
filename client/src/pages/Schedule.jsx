@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { supabase } from "../supabase/supabaseClient";
 import Loading from "../components/Loading";
+import Events from "../assets/events_data/events";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -92,36 +93,60 @@ const Schedule = () => {
     });
   };
 
-  useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const { data, error } = await supabase.from("events1").select("*");
+ // Normalize static events data structure to match Supabase events
+ const normalizeEventData = (event) => {
+  return {
+    id: event.id,
+    date: event.date,
+    title: event.title,
+    club: event.club,
+    location: event.venue, // map venue to location
+    time: event.timing, // map timing to time
+    category: "Cultural", // default category for static events
+    department: null, // static events use club instead of department
+  };
+};
 
-        if (error) {
-          console.error("Error fetching events:", error);
-          return;
-        }
+useEffect(() => {
+  const fetchEvents = async () => {
+    try {
+      const { data: supabaseEvents, error } = await supabase.from("events1").select("*");
 
-        // Log the first event to see its structure
-        if (data.length > 0) {
-          console.log("Sample event data:", data[0]);
-        }
-
-        const sortedData = sortEvents(data);
-        setEvents(sortedData);
-        if (flag) {
-          setFilteredEvents(sortedData);
-          setFlag(false);
-        }
-      } catch (error) {
-        console.error("Error:", error);
-      } finally {
-        setLoading(false);
+      if (error) {
+        console.error("Error fetching events:", error);
+        return;
       }
-    };
 
-    fetchEvents();
-  }, [index]);
+      // Normalize static Events data
+      const normalizedStaticEvents = Events.map(normalizeEventData);
+      
+      // Merge Supabase events with normalized static Events
+      const mergedEvents = [...supabaseEvents, ...normalizedStaticEvents];
+      
+      // Remove duplicates by checking unique combination of date, time, and title
+      const uniqueEvents = mergedEvents.reduce((acc, current) => {
+        const eventKey = `${current.date}-${current.time}-${current.title}`;
+        if (!acc.some(event => `${event.date}-${event.time}-${event.title}` === eventKey)) {
+          acc.push(current);
+        }
+        return acc;
+      }, []);
+
+      const sortedData = sortEvents(uniqueEvents);
+      setEvents(sortedData);
+      if (flag) {
+        setFilteredEvents(sortedData);
+        setFlag(false);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchEvents();
+}, [index]);
 
   setTimeout(() => {
     setIndex(!index);
@@ -155,7 +180,7 @@ const Schedule = () => {
     "2025-02-28",
     "2025-03-01",
   ];
-  const types = ["All", "Cultural", "Technical"];
+  const types = ["All"];
 
   if (loading) {
     return (
@@ -209,38 +234,6 @@ const Schedule = () => {
           </div>
 
           <div className={`${isMobile ? "flex flex-col gap-4" : "flex gap-6"}`}>
-            <div className={`${isMobile ? "w-full" : "w-48"} mb-4`}>
-              {isMobile ? (
-                <select
-                  value={selectedType}
-                  onChange={(e) => handleTypeFilter(e.target.value)}
-                  className="w-full px-4 py-3 rounded-md border border-gray-300 bg-white font-bold text-base"
-                >
-                  <option value="">Select Event Type</option>
-                  {types.map((type) => (
-                    <option key={type} value={type === "All" ? "" : type}>
-                      {type} Event
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <div className="flex flex-col gap-3">
-                  {types.map((type) => (
-                    <button
-                      key={type}
-                      onClick={() => handleTypeFilter(type === "All" ? "" : type)}
-                      className={`w-full px-6 py-3 rounded-md transition-colors ${
-                        (type === "All" ? !selectedType : selectedType === type)
-                          ? "bg-white font-bold text-pink-800"
-                          : "bg-pink-600 text-white font-bold hover:bg-gray-100 hover:text-pink-800"
-                      }`}
-                    >
-                      {type} Event
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
 
             <div className="flex-1 overflow-x-auto">
               {filteredEvents.length > 0 ? (
@@ -250,10 +243,10 @@ const Schedule = () => {
                       <tr>
                         <th className="py-3 px-4 border-b text-left">Date/Time</th>
                         <th className="py-3 px-4 border-b text-left">Event Name</th>
-                        <th className="py-3 px-4 border-b text-left">Event Type</th>
+                        {/* <th className="py-3 px-4 border-b text-left">Event Type</th> */}
                         <th className="py-3 px-4 border-b text-left">Venue</th>
                         <th className="py-3 px-4 border-b text-left">Department/Club</th>
-                        <th className="py-3 px-4 border-b text-center">Details</th>
+                        {/* <th className="py-3 px-4 border-b text-center">Details</th> */}
                       </tr>
                     </thead>
                     <tbody>
@@ -266,22 +259,10 @@ const Schedule = () => {
                             </div>
                           </td>
                           <td className="py-3 px-4 border-b">{event.title}</td>
-                          <td className="py-3 px-4 border-b">{event.type}</td>
+                          {/* <td className="py-3 px-4 border-b">{event.type}</td> */}
                           <td className="py-3 px-4 border-b">{event.location}</td>
                           <td className="py-3 px-4 border-b">
                             {event.department ? event.department : event.club}
-                          </td>
-                          <td className="py-3 px-4 border-b text-center">
-                            <button className="bg-purple-800 px-4 py-2 rounded-xl hover:bg-purple-700 transition-colors">
-                              <a
-                                href={event.detailsLink}
-                                className="text-white text-sm md:text-base whitespace-nowrap"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {isMobile ? "View" : "View Details"}
-                              </a>
-                            </button>
                           </td>
                         </tr>
                       ))}
