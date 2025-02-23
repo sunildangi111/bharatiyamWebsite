@@ -16,6 +16,7 @@ import event10 from "../../assets/events/gdg_poster.jpeg"
 import event11 from "../../assets/events/techno_poster.jpg"
 import event12 from "../../assets/events/research_poster.jpg"
 import event13 from "../../assets/events/vigyanam_poster.png"
+import event14 from "../../assets/events/Unscripted_poster.png"
 import { useNavigate } from "react-router-dom";
 
 function Events() {
@@ -44,6 +45,13 @@ function Events() {
       date: "Feb 28, 2025",
       location: "Location 1",
       image: event1,
+      description: "Description 1",
+    },
+    {
+      title: "Unscripted : Standup Comedy Show",
+      date: "Feb 26, 2025",
+      location: "Location 1",
+      image: event14,
       description: "Description 1",
     },
     {
